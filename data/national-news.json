@@ -1,56 +1,35 @@
 {
-  "generated_at": "2026-11-28T17:59:34.092221+05:45",
-  "updated_at_npt": "28 Nov 17:59 NPT",
+  "generated_at": "2026-11-29T02:03:05.594478+05:45",
+  "updated_at_npt": "29 Nov 02:03 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "एल निनोको प्रभाव : बाढीले इक्वेडरमा ३४ जनाको मृत्यु र ४७ हजार प्रभावित",
+      "title": "मन्त्री श्रेष्ठद्वारा म्याग्दी र पर्वतका बाढी प्रभावित क्षेत्रको निरीक्षण",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608207/el-nino-impact-floods-kill-34-in-ecuador-affect-47000",
-      "published_at": "2026-11-28T17:39:57+05:45",
-      "flash": true
-    },
-    {
-      "title": "यस्ता छन् कांग्रेस केन्द्रीय कार्यसमिति बैठकका निर्णय (पूर्णपाठ)",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608189/these-are-the-decisions-of-the-congress-central-working-committee-meeting-full-text",
-      "published_at": "2026-11-28T16:36:41+05:45",
+      "url": "https://www.ratopati.com/story/608253/minister-shrestha-inspects-flood-affected-areas-of-myagdi-and-parbat",
+      "published_at": "2026-11-29T00:35:39+05:45",
       "flash": false
     },
     {
-      "title": "१२ वर्षे देवीनाच अवलोकन गर्न पुगे राष्ट्रपति पौडेल",
+      "title": "१२ बजे १२ समाचार : मधेसमा दलहरूको दौडधुप, स्वास्थ्य बजेट खुम्चिँदा आधारभूत सेवामै संकट",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608185/president-poudel-visits-12-year-old-devinach",
-      "published_at": "2026-11-28T16:28:33+05:45",
+      "url": "https://www.ratopati.com/story/608251/12-oclock-12-news-political-parties-in-madhesh-crisis-in-basic-services-as-health-budget-shrinks",
+      "published_at": "2026-11-29T00:00:00+05:45",
       "flash": false
     },
     {
-      "title": "भारतीय सहयोग र हवाई मार्गको स्वागत गर्दै कांग्रेसले सोध्यो– ‘सीमाको विषय किन उठेन ?’",
+      "title": "शैक्षिक भ्रमणबाट फर्कने क्रममा नदीमा खसेर १५ वर्षीय बालक बेपत्ता",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608173/welcoming-indian-cooperation-and-airspace-the-congress-asked-why-wasnt-the-border-issue-raised",
-      "published_at": "2026-11-28T15:42:45+05:45",
-      "flash": false
-    },
-    {
-      "title": "नेता, कार्यकर्तालाई रविको निर्देशन—अनुशासित बन्नुहोस्",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608139/ravis-instructions-to-leaders-and-workers-be-disciplined",
-      "published_at": "2026-11-28T12:56:01+05:45",
-      "flash": false
-    },
-    {
-      "title": "झापाको रतुवा खोलामा ल्यान्डमार्क पुल निर्माणको प्रगति ६० प्रतिशत पुग्यो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608133/progress-of-construction-of-landmark-bridge-on-ratuwa-river-in-jhapa-reaches-60-percent",
-      "published_at": "2026-11-28T12:33:30+05:45",
+      "url": "https://www.ratopati.com/story/608240/15-year-old-boy-goes-missing-after-falling-into-river-while-returning-from-educational-trip",
+      "published_at": "2026-11-28T20:39:10+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -63,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 6
+      "flash": 0,
+      "recent": 3
     },
     "Kathmandu Post": {
       "ok": true,

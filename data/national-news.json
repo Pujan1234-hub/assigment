@@ -1,70 +1,21 @@
 {
-  "generated_at": "2026-11-29T23:39:06.859892+05:45",
-  "updated_at_npt": "29 Nov 23:39 NPT",
+  "generated_at": "2026-11-30T05:27:55.956467+05:45",
+  "updated_at_npt": "30 Nov 05:27 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "बाँकेमा ट्याक्टर दुर्घटना, चालकको मृत्यु",
+      "title": "१२ बजे १२ समाचार : सुकुमबासीमाथि अत्याचार, सरकारको कार्यशैलीलाई लिएर रास्वपाभित्र प्रश्न उठ्दै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608447/tractor-accident-in-banke-driver-dies",
-      "published_at": "2026-11-29T22:11:22+05:45",
-      "flash": false
-    },
-    {
-      "title": "१० बजे १० समाचार : संस्थापन पक्षको चेतावनीलाई बेवास्ता गर्दै देउवा पक्ष, उच्चस्तरीय राजनीतिक संयन्त्रको बैठक अनिश्चित",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608446/10-oclock-10-news-deuba-faction-ignoring-establishment-partys-warning-high-level-political-mechanism-meeting-uncertain",
-      "published_at": "2026-11-29T22:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "अमेरिकाको बैंकिङ क्षेत्रमा धक्का, युनाइटेड फिडेलिटी बन्द",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608444/united-fidelity-closes-a-blow-to-the-us-banking-sector",
-      "published_at": "2026-11-29T21:28:42+05:45",
-      "flash": false
-    },
-    {
-      "title": "रुकुम पश्चिममा जीप दुर्घटना : चालकको मृत्यु, पाँच जना घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608440/jeep-accident-in-rukum-west-driver-dies-five-injured",
-      "published_at": "2026-11-29T21:08:08+05:45",
-      "flash": false
-    },
-    {
-      "title": "ट्राफिक प्रहरीको व्यवहार नागरिकमैत्री हुनुपर्नेमा जोड",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608436/emphasis-on-the-behavior-of-traffic-police-to-be-citizen-friendly",
-      "published_at": "2026-11-29T20:51:30+05:45",
-      "flash": false
-    },
-    {
-      "title": "गोप्य सूचना चुहावटमा संलग्न पूर्व तथा बहालवाला प्रहरीलाई कारबाही गर्ने चेतावनी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608427/warning-of-action-against-former-and-current-police-officers-involved-in-leaking-confidential-information",
-      "published_at": "2026-11-29T20:19:41+05:45",
-      "flash": false
-    },
-    {
-      "title": "तीन दशकमा प्रवेश गर्‍यो त्रिविको बाल स्वास्थ्य अनुसन्धान परियोजना ३ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608425/tribhuvan-universitys-child-health-research-project-enters-its-third-decade",
-      "published_at": "2026-11-29T20:09:39+05:45",
-      "flash": false
-    },
-    {
-      "title": "उद्यमीको खुसी र सुरक्षा नै देश सही दिशामा रहेको मापन हो : महामन्त्री आचार्य",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608415/entrepreneurs-happiness-and-security-are-the-measure-of-whether-the-country-is-moving-in-the-right-direction-general-secretary-acharya",
-      "published_at": "2026-11-29T19:18:52+05:45",
+      "url": "https://www.ratopati.com/story/608448/12-oclock-12-news-questions-are-being-raised-within-the-rashtriya-swayamsevak-sangh-rss-regarding-atrocities-on-squatters-and-the-governments-working-style",
+      "published_at": "2026-11-29T23:59:00+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -78,7 +29,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 10
+      "recent": 1
     },
     "Kathmandu Post": {
       "ok": true,

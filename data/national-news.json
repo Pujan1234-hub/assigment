@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-11-29T02:03:05.594478+05:45",
-  "updated_at_npt": "29 Nov 02:03 NPT",
+  "generated_at": "2026-11-29T07:10:27.555447+05:45",
+  "updated_at_npt": "29 Nov 07:10 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "मन्त्री श्रेष्ठद्वारा म्याग्दी र पर्वतका बाढी प्रभावित क्षेत्रको निरीक्षण",
+      "title": "सीमा सुरक्षा र अपराध नियन्त्रण गर्न स्थानीयसँग सहकार्य गर्दै सशस्त्र प्रहरी",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608253/minister-shrestha-inspects-flood-affected-areas-of-myagdi-and-parbat",
-      "published_at": "2026-11-29T00:35:39+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/608270/armed-police-force-collaborating-with-locals-to-secure-borders-and-control-crime",
+      "published_at": "2026-11-29T06:56:43+05:45",
+      "flash": true
     },
     {
-      "title": "१२ बजे १२ समाचार : मधेसमा दलहरूको दौडधुप, स्वास्थ्य बजेट खुम्चिँदा आधारभूत सेवामै संकट",
+      "title": "तनहुँ जलविद्युत् आयोजनाले चमेराका लागि तीनवटा वैकल्पिक बासस्थान बनाउँदै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608251/12-oclock-12-news-political-parties-in-madhesh-crisis-in-basic-services-as-health-budget-shrinks",
-      "published_at": "2026-11-29T00:00:00+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/608268/tanahun-hydropower-project-creating-three-alternative-habitats-for-bats",
+      "published_at": "2026-11-29T06:23:45+05:45",
+      "flash": true
     },
     {
-      "title": "शैक्षिक भ्रमणबाट फर्कने क्रममा नदीमा खसेर १५ वर्षीय बालक बेपत्ता",
+      "title": "आज यी तीन प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608240/15-year-old-boy-goes-missing-after-falling-into-river-while-returning-from-educational-trip",
-      "published_at": "2026-11-28T20:39:10+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/608266/light-rain-and-snowfall-likely-in-these-three-provinces-today",
+      "published_at": "2026-11-29T06:11:46+05:45",
+      "flash": true
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -42,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 3
+      "flash": 5,
+      "recent": 5
     },
     "Kathmandu Post": {
       "ok": true,
@@ -53,7 +53,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 7,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

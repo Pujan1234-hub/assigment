@@ -1,35 +1,84 @@
 {
-  "generated_at": "2026-11-29T07:10:27.555447+05:45",
-  "updated_at_npt": "29 Nov 07:10 NPT",
+  "generated_at": "2026-11-29T14:56:13.053664+05:45",
+  "updated_at_npt": "29 Nov 14:56 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "सीमा सुरक्षा र अपराध नियन्त्रण गर्न स्थानीयसँग सहकार्य गर्दै सशस्त्र प्रहरी",
+      "title": "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थलबाट ७ केजी थाई गाँजासहित ३ जना पक्राउ",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608270/armed-police-force-collaborating-with-locals-to-secure-borders-and-control-crime",
-      "published_at": "2026-11-29T06:56:43+05:45",
+      "url": "https://www.ratopati.com/story/608346/3-arrested-with-7-kg-of-thai-marijuana-at-tribhuvan-international-airport",
+      "published_at": "2026-11-29T14:42:16+05:45",
       "flash": true
     },
     {
-      "title": "तनहुँ जलविद्युत् आयोजनाले चमेराका लागि तीनवटा वैकल्पिक बासस्थान बनाउँदै",
+      "title": "एक वर्षभित्र हाक्पारा पुलकाे निर्माण कार्य पूरा गर्न मुख्यमन्त्रीको निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608268/tanahun-hydropower-project-creating-three-alternative-habitats-for-bats",
-      "published_at": "2026-11-29T06:23:45+05:45",
+      "url": "https://www.ratopati.com/story/608341/chief-minister-directs-to-complete-construction-of-hakpara-bridge-within-a-year",
+      "published_at": "2026-11-29T14:19:19+05:45",
       "flash": true
     },
     {
-      "title": "आज यी तीन प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
+      "title": "पशुपतिमा बाला चतुर्दशीको तयारी र सुरक्षा व्यवस्थापन अघि बढाइयो १ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608266/light-rain-and-snowfall-likely-in-these-three-provinces-today",
-      "published_at": "2026-11-29T06:11:46+05:45",
-      "flash": true
+      "url": "https://www.ratopati.com/story/608334/preparations-and-security-management-for-bala-chaturdashi-at-pashupati-moved-forward",
+      "published_at": "2026-11-29T13:48:11+05:45",
+      "flash": false
+    },
+    {
+      "title": "दंगा नियन्त्रण गर्न ‘द्रुत कारबाही गण’ स्थापना गर्नुपर्ने प्रहरी हेडक्वार्टरको प्रस्ताव",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608329/police-headquarters-proposes-establishment-of-rapid-action-team-to-control-riots",
+      "published_at": "2026-11-29T13:19:26+05:45",
+      "flash": false
+    },
+    {
+      "title": "बाढी प्रभावित पशु चौपायाको उपचार र व्यवस्थापनमा जुट्यो एफएओ, विदुरमा निःशुल्क पशु स्वास्थ्य शिविर",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608325/fao-joins-hands-in-treatment-and-management-of-flood-affected-livestock-organizes-free-animal-health-camp-in-bidur",
+      "published_at": "2026-11-29T12:50:18+05:45",
+      "flash": false
+    },
+    {
+      "title": "दुर्गममा पनि आधुनिक र गुणस्तरीय स्वास्थ्य पूर्वाधार पु-याउँदै याङवरक",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608324/yangwarak-providing-modern-and-quality-health-infrastructure-even-in-remote-areas",
+      "published_at": "2026-11-29T12:47:10+05:45",
+      "flash": false
+    },
+    {
+      "title": "प्रधानमन्त्रीको चीन भ्रमण तयारी भइरहेको छ, तर मिति तोकिएको छैन : परराष्ट्रमन्त्री खनाल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608316/preparations-are-underway-for-prime-ministers-visit-to-china-but-the-date-has-not-been-set-foreign-minister-khanal",
+      "published_at": "2026-11-29T12:13:11+05:45",
+      "flash": false
+    },
+    {
+      "title": "गण्डकीमा शतप्रतिशत विद्युतीकरण गर्ने लक्ष्य छ : मन्त्री श्रेष्ठ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608313/goal-is-to-achieve-100-electrification-in-gandaki-minister-shrestha",
+      "published_at": "2026-11-29T12:01:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "इनम सापकोटा प्रकरणमा उठेका आरोपको छानबिन गर्न संसदीय छानबिन समिति गठन गर्न कांग्रेसको माग",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608292/congress-demands-formation-of-parliamentary-inquiry-committee-to-investigate-allegations-raised-in-inam-sapkota-case",
+      "published_at": "2026-11-29T10:20:41+05:45",
+      "flash": false
+    },
+    {
+      "title": "४. एमबीबीएस र नर्सिङमा विद्यार्थीको ओइरो, जनस्वास्थ्यमा खडेरी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608282/the-influx-of-students-into-mbbs-and-nursing-a-drought-in-public-health",
+      "published_at": "2026-11-29T09:00:00+05:45",
+      "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 15,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     },
@@ -42,8 +91,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 5,
-      "recent": 5
+      "flash": 2,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,

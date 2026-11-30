@@ -3,8 +3,8 @@ const pages='https://pujan1234-hub.github.io/assigment';
 const publicPath=p=>/^\/(?:assets\/portfolio\/|floodsafe-nepal\/|team-tracker\/|fixcheck\/|marketplace\/)[A-Za-z0-9_./-]*$/.test(p)&&!p.split('/').some(s=>s.startsWith('.')||s==='..')&&!/\.(?:apk|aab|zip|env|sql|pem|key|jks|keystore)$/i.test(p);
 export default {async fetch(req,env){
  const u=new URL(req.url);const p=u.pathname;
- if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
- if(p==='/api'||p.startsWith('/api/')||p.startsWith('/pj-ai-admin'))return Response.json({error:'Backend not included in website recovery'},{status:503});
+ const isProduction=u.hostname==='pjbuilts.com';
+ if(p==='/api'||p.startsWith('/api/')||p.startsWith('/pj-ai-admin')||!['GET','HEAD'].includes(req.method))return isProduction?fetch(req):Response.json({error:'Backend not included in website recovery'},{status:503});
  if(p==='/'||p==='/index.html'||p==='/pjbuilts-home-apkdoctor.html'){u.pathname='/index.html';return env.ASSETS.fetch(new Request(u,req));}
  if(p==='/favicon.ico'){u.pathname='/favicon.svg';return env.ASSETS.fetch(new Request(u,req));}
  if(/^\/(?:floodsafe-nepal|team-tracker|fixcheck|marketplace)$/.test(p)){u.pathname+='/';return Response.redirect(u.href,302);}
@@ -18,5 +18,5 @@ export default {async fetch(req,env){
    const h=new Headers(upstream.headers);h.delete('set-cookie');h.set('X-Content-Type-Options','nosniff');
    return new Response(upstream.body,{status:upstream.status,headers:h});
  }
- return new Response('Page not available in website recovery',{status:404});
+ return isProduction?fetch(req):new Response('Page not available in website recovery',{status:404});
 }};

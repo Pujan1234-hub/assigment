@@ -1,0 +1,11 @@
+{
+  "name": "pjbuilts-web-recovery",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  }
+}

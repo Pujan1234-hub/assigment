@@ -7,5 +7,11 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "none"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "pjbuilts.com/*",
+      "zone_name": "pjbuilts.com"
+    }
+  ]
 }

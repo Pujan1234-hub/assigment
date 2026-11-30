@@ -1,0 +1,94 @@
+/* PJ AI / PJBUILTS premium cream-gold assistant. Scoped to its own component. */
+#pjai-launcher,#pjai-panel{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box}
+#pjai-launcher *,#pjai-panel *{box-sizing:border-box}
+#pjai-launcher{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:10px;border:1px solid #d3b57b;border-radius:999px;padding:10px 16px 10px 11px;background:linear-gradient(135deg,#15372f,#0b221e);color:#fff7e6;box-shadow:0 16px 50px #071c19a6,0 0 0 2px #e9ce9455;cursor:pointer;font-size:14px;font-weight:750;letter-spacing:.01em;transition:transform .2s,box-shadow .2s}
+/* Until the portfolio intro finishes, the button must be absent visually and from interaction. */
+#pjai-launcher.pjai-await-intro{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#pjai-launcher.pjai-open{display:none!important}
+#pjai-launcher:hover,#pjai-launcher:focus-visible{transform:translateY(-2px);box-shadow:0 19px 52px #071c19bf,0 0 0 3px #e9ce9488}
+#pjai-launcher .pjai-monogram{display:grid;place-items:center;width:33px;height:33px;border:1px solid #edcf91;border-radius:10px;background:linear-gradient(130deg,#fdf0cc,#cb9d4e);color:#12342d;font-weight:900;letter-spacing:-.06em;font-size:16px}
+#pjai-launcher .pjai-presence{width:7px;height:7px;border-radius:50%;background:#93efbc;box-shadow:0 0 9px #93efbc}
+#pjai-panel[hidden]{display:none!important}
+#pjai-panel{position:fixed;right:22px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:2147483001;width:min(410px,calc(100vw - 28px));height:min(600px,calc(100dvh - 138px));min-height:320px;padding:0!important;margin:0!important;display:flex;flex-direction:column;overflow:hidden;border-radius:23px;border:1px solid #ead8b7;background:#fcf8ee;box-shadow:0 22px 82px #031a19b8,0 2px 22px #15332366;animation:pjai-in .18s ease-out}
+@keyframes pjai-in{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:none}}
+#pjai-panel .pjai-head{flex:0 0 auto;padding:15px 16px 13px;background:linear-gradient(135deg,#0f352b,#17473d);color:#f8edd0;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px #163a2528}
+#pjai-panel .pjai-logo{border:1px solid #debd77;background:linear-gradient(130deg,#f5e4b9,#bf9346);width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#123a2d;font-size:19px;font-weight:900;letter-spacing:-.06em;flex:none}
+#pjai-panel .pjai-brand{flex:1;min-width:0}
+#pjai-panel .pjai-brand strong{font-size:17px;font-weight:850;letter-spacing:.02em;display:block;color:#fff5da}
+#pjai-panel .pjai-brand small{font-size:11px;color:#c2dbc6;display:block;line-height:1.5}
+#pjai-panel .pjai-iconbutton{border:1px solid #e9e0c933;border-radius:9px;background:#ffffff11;color:#f6edda;cursor:pointer;padding:7px 9px;min-width:33px;font-size:17px;line-height:1}
+#pjai-panel .pjai-iconbutton:hover{background:#ffffff28}
+#pjai-panel .pjai-messages{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:17px 15px 20px;background:radial-gradient(450px 370px at 100% 0%,#f1e5cd6b,transparent),#fcf8ee;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+#pjai-panel .pjai-bubble{max-width:90%;padding:11px 13px;border-radius:16px;font-size:13.7px;line-height:1.57;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:450}
+#pjai-panel .pjai-bubble.ai{align-self:flex-start;color:#18372f;background:#ffffff;border:1px solid #e9dac4;border-bottom-left-radius:5px;box-shadow:0 4px 14px #153b1e0b}
+#pjai-panel .pjai-bubble.visitor{align-self:flex-end;color:#fff7df;background:#175244;border:1px solid #1b5044;border-bottom-right-radius:5px}
+#pjai-panel .pjai-bubble.system{align-self:center;color:#815c37;background:transparent;font-size:12px;text-align:center;padding:3px 8px}
+#pjai-panel .pjai-inputrow{display:flex;gap:9px;padding:12px 13px 9px;align-items:flex-end;background:#fffbf4;border-top:1px solid #eee0c8}
+#pjai-panel textarea{display:block;resize:none!important;flex:1;min-height:43px;max-height:115px;resize:vertical;border-radius:13px;border:1px solid #d7c4a4;background:#fffefd;color:#1b3a31;font:400 14px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;padding:10px 11px;outline:none;box-shadow:none}
+#pjai-panel textarea:focus{border-color:#b98b47;box-shadow:0 0 0 2px #e5cc9a80}
+#pjai-panel textarea::placeholder{color:#8b8172}
+#pjai-panel .pjai-send{flex:none;display:grid;place-items:center;border:none;border-radius:12px;background:#1a5545;color:#fff3d6;font-size:16px;cursor:pointer;width:45px;height:45px;font-weight:800}
+#pjai-panel .pjai-send:hover{background:#104132}
+#pjai-panel .pjai-send:disabled,#pjai-panel textarea:disabled{opacity:.55;cursor:not-allowed}
+#pjai-panel .pjai-footnote{font-size:10.5px;line-height:1.4;padding:0 14px 13px;background:#fffbf4;text-align:center;color:#756d62}
+#pjai-panel .pjai-footnote b{color:#346b56}
+#pjai-panel .pjai-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4eddf;padding:8px 14px;font-size:10px;color:#7f7563;border-bottom:1px solid #eee1cb}
+#pjai-panel .pjai-clear{border:0;background:transparent;color:#5b7768;cursor:pointer;font-size:11px;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){#pjai-launcher{right:13px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:8px 12px 8px 8px;font-size:12px;gap:7px}
+#pjai-launcher .pjai-monogram{width:30px;height:30px;font-size:15px}
+#pjai-panel{width:calc(100vw - 20px);right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));height:min(590px,calc(100dvh - 112px));border-radius:20px}
+#pjai-panel .pjai-head{padding:12px 13px}
+#pjai-panel .pjai-messages{padding:13px 10px 16px}
+}
+@media(prefers-reduced-motion:reduce){#pjai-launcher,#pjai-panel{animation:none!important;transition:none!important}}
+
+/* Defensive reset against generic portfolio section/header selectors. */
+#pjai-panel .pjai-head{margin:0!important;min-height:0;max-height:none;position:static;text-transform:none}
+#pjai-panel .pjai-inputrow{margin:0!important}
+#pjai-panel .pjai-actions,#pjai-panel .pjai-footnote{margin:0!important;flex-shrink:0}
+
+/* V2: PJBUILTS premium minted-gold AI identity. No external graphic/image request. */
+#pjai-launcher .pjai-emblem,#pjai-panel .pjai-emblem{
+ position:relative;display:grid;place-items:center;flex:0 0 auto;
+ width:36px;height:36px;padding:2px;border-radius:13px;
+ border:1px solid rgba(255,242,195,.85);
+ background:conic-gradient(from 30deg,#a67932,#ffe9ac 16%,#ad7a34 35%,#f5d894 55%,#a97d36 76%,#f9e7b3);
+ box-shadow:0 3px 11px rgba(0,0,0,.3),inset 0 1px 0 #fff5d7;
+}
+#pjai-launcher .pjai-crest,#pjai-panel .pjai-crest{
+ display:grid;place-items:center;width:100%;height:100%;border-radius:10px;
+ font-size:15px;font-weight:950;letter-spacing:-.075em;color:#0f4335;
+ background:linear-gradient(140deg,#fff7d9 4%,#e3be78 53%,#c89f54 100%);
+ box-shadow:inset 0 1px #fff9e8,inset 0 -1px rgba(125,85,28,.19);
+ text-shadow:0 1px 0 #fff3c0;
+}
+#pjai-launcher .pjai-spark,#pjai-panel .pjai-spark{
+ position:absolute;right:-6px;top:-7px;display:grid;place-items:center;
+ width:17px;height:17px;font-size:16px;line-height:1;color:#fff1bd;
+ filter:drop-shadow(0 1px 3px #070e0bb3);
+}
+#pjai-panel .pjai-emblem-large{width:49px;height:49px;border-radius:16px;box-shadow:0 5px 15px #07191188,inset 0 1px #fef2c9}
+#pjai-panel .pjai-emblem-large .pjai-crest{font-size:21px;border-radius:12px}
+#pjai-panel .pjai-brand strong{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pjai-panel .pjai-ai-badge{display:inline-flex;align-items:center;
+ font-size:8px;font-weight:850;letter-spacing:.1em;line-height:1.2;
+ padding:4px 5px;border:1px solid #e7cb8a66;background:#f8d99815;color:#f1d79c;border-radius:6px}
+#pjai-panel .pjai-head{background:linear-gradient(112deg,#092e27 0%,#0c3f35 64%,#19594c 100%);border-bottom:1px solid #d8ad6c7a}
+#pjai-launcher{background:linear-gradient(120deg,#0b3028,#144e40);border-color:#deb979;box-shadow:0 15px 45px #051a16a8,0 0 0 2px #eed29955}
+#pjai-panel{border-color:#d6b97b;box-shadow:0 21px 78px #041f1dbd,0 0 0 1px #f4e3c5a3}
+#pjai-panel .pjai-send{background:linear-gradient(130deg,#185745,#0d3d32)}
+#pjai-panel .pjai-inputrow textarea{min-width:0;resize:none!important;overscroll-behavior:contain}
+#pjai-panel .pjai-inputrow textarea:focus{outline:none}
+#pjai-panel.pjai-keyboard-open{min-height:0!important;transition:none!important;animation:none!important}
+#pjai-panel.pjai-keyboard-open .pjai-head{padding:10px 13px;flex-shrink:0}
+#pjai-panel.pjai-keyboard-open .pjai-actions{padding:5px 12px;flex-shrink:0}
+#pjai-panel.pjai-keyboard-open .pjai-messages{padding:8px 11px;min-height:0}
+#pjai-panel.pjai-keyboard-open .pjai-inputrow{padding:8px 9px 8px}
+#pjai-panel.pjai-keyboard-open .pjai-footnote{display:none}
+@media(max-width:720px){
+ #pjai-panel.pjai-keyboard-open{right:6px;left:6px;width:auto;border-radius:15px}
+ #pjai-panel.pjai-keyboard-open .pjai-emblem-large{width:37px;height:37px;border-radius:12px}
+ #pjai-panel.pjai-keyboard-open .pjai-emblem-large .pjai-crest{border-radius:10px;font-size:16px}
+ #pjai-panel.pjai-keyboard-open .pjai-brand strong{font-size:15px}
+ #pjai-panel.pjai-keyboard-open .pjai-brand small{font-size:10px}
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Pujan Chapagain is an independent software developer from Jhapa, Nepal. He studied Computer Science at Hrit Academy and completed a Bachelor's degree in Computer Science at the University of Wolverhampton. PJBUILTS is his personal developer brand and portfolio.">
+<meta name="theme-color" content="#f7f3eb">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261001">
+<link rel="shortcut icon" href="./favicon.svg?v=20261001">
+<title>Pujan Chapagain | Software Developer</title>
+<style>
+:root{
+  --bg:#070a10;--bg2:#0b1019;--panel:#0f1623;--panel2:#121b2a;--text:#f4f7fb;--muted:#94a0b2;
+  --line:rgba(255,255,255,.10);--cyan:#46e7ff;--blue:#6e8cff;--purple:#b77cff;--green:#52f2a8;
+  --orange:#ffad66;--red:#ff6f91;--max:1240px;--mx:50%;--my:20%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:
+ radial-gradient(900px circle at var(--mx) var(--my),rgba(70,231,255,.10),transparent 44%),
+ radial-gradient(650px circle at 14% 76%,rgba(183,124,255,.08),transparent 48%),
+ linear-gradient(180deg,#070a10 0%,#080d15 45%,#070a10 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit;text-decoration:none}
+button,a{tap-highlight-color:transparent;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));z-index:100;box-shadow:0 0 18px var(--cyan)}
+.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(70,231,255,.11),transparent 68%);filter:blur(8px);left:var(--mx);top:var(--my)}
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;padding:14px 0;transition:.3s ease}
+.nav.scrolled{background:rgba(7,10,16,.76);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navin{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.03em}
+.brandmark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#061018;font-weight:1000;box-shadow:0 0 30px rgba(70,231,255,.18)}
+.navlinks{display:flex;align-items:center;gap:20px;color:#aab5c5;font-size:.86rem;font-weight:700}
+.navlinks a{position:relative;transition:.2s}.navlinks a:hover,.navlinks a.active{color:white}
+.navlinks a:after{content:"";position:absolute;height:2px;left:50%;right:50%;bottom:-7px;background:var(--cyan);transition:.25s;border-radius:10px}.navlinks a:hover:after,.navlinks a.active:after{left:0;right:0}
+.status-pill{display:flex;align-items:center;gap:8px;border:1px solid rgba(82,242,168,.26);background:rgba(82,242,168,.07);color:#b9ffd9;padding:9px 13px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.status-pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(82,242,168,.5);animation:pulse 2s infinite}
+.hero{min-height:100svh;display:flex;align-items:center;padding:126px 0 80px;position:relative;overflow:hidden}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.58}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:62px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:8px 12px;border-radius:999px;color:#b7c3d4;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(12px)}
+.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+h1{font-size:clamp(3.6rem,8vw,7.8rem);line-height:.86;letter-spacing:-.07em;margin:0;font-weight:900;max-width:880px}
+h1 .grad{display:block;background:linear-gradient(95deg,#fff 5%,#aef5ff 35%,#a6a8ff 64%,#d3a8ff 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .thin{display:block;color:#8c98a9;font-weight:500;font-size:.39em;line-height:1.15;letter-spacing:-.035em;margin-top:24px}
+.hero-copy{color:#9aa7b9;font-size:clamp(1rem,1.45vw,1.15rem);max-width:720px;margin:24px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);font-size:.88rem;font-weight:850;transition:transform .2s,border-color .2s,background .2s;overflow:hidden;position:relative}
+.btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transition:.5s}.btn:hover:before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-3px);border-color:rgba(70,231,255,.35)}
+.btn.primary{background:linear-gradient(135deg,#33dffb,#887bff);color:#071019;border:0;box-shadow:0 14px 40px rgba(70,231,255,.16)}
+.hero-stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;padding-top:24px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-size:1.25rem;letter-spacing:-.04em}.stat span{display:block;color:#7f8b9d;font-size:.76rem;margin-top:2px}
+.hero-visual{position:relative;min-height:560px;display:grid;place-items:center;perspective:1200px}
+.orbit{position:absolute;border:1px solid rgba(112,151,255,.15);border-radius:50%;animation:spin 18s linear infinite}.orbit.one{width:480px;height:480px}.orbit.two{width:350px;height:350px;animation-direction:reverse;animation-duration:13s;border-style:dashed}.orbit.three{width:220px;height:220px;animation-duration:9s}
+.orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 24px var(--cyan);left:50%;top:-5px}.orbit.two i{background:var(--purple);box-shadow:0 0 24px var(--purple)}.orbit.three i{background:var(--green);box-shadow:0 0 24px var(--green)}
+.dev-card{width:min(390px,88%);border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(17,26,40,.88),rgba(8,13,22,.82));border-radius:28px;padding:24px;backdrop-filter:blur(20px);box-shadow:0 35px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);position:relative;z-index:2;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+.dev-card:before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(145deg,rgba(70,231,255,.55),transparent 38%,rgba(183,124,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dev-top{display:flex;justify-content:space-between;align-items:center}.mini-dots{display:flex;gap:6px}.mini-dots i{width:7px;height:7px;border-radius:50%;background:#465267}.mini-dots i:first-child{background:var(--red)}.mini-dots i:nth-child(2){background:var(--orange)}.mini-dots i:nth-child(3){background:var(--green)}
+.code-label{font-size:.72rem;color:#6d7b90;font-weight:800}
+.code{margin-top:28px;font:600 .86rem/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#a9b4c5}.code .c1{color:#77e7ff}.code .c2{color:#d4a4ff}.code .c3{color:#7ff0ba}.code .c4{color:#ffd08a}.code .dim{color:#647188}
+.live-line{display:flex;gap:10px;align-items:center;margin-top:20px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);font-size:.78rem;color:#9cabbd}.live-line i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+.float-chip{position:absolute;z-index:3;border:1px solid var(--line);background:rgba(11,17,27,.8);backdrop-filter:blur(16px);border-radius:16px;padding:12px 14px;box-shadow:0 15px 50px rgba(0,0,0,.3);font-size:.76rem;font-weight:800;color:#c8d3df;animation:bob 5s ease-in-out infinite}.float-chip b{color:white;display:block;font-size:.88rem;margin-top:2px}.fc1{left:-4%;top:19%;animation-delay:-.6s}.fc2{right:-1%;top:32%;animation-delay:-2s}.fc3{left:8%;bottom:16%;animation-delay:-3.2s}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.015)}
+.marquee-track{display:flex;width:max-content;gap:42px;padding:15px 0;animation:marquee 24s linear infinite}.marquee span{color:#748195;font-size:.77rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.marquee b{color:var(--cyan);font-size:.65rem}
+section{padding:112px 0;scroll-margin-top:80px}
+.section-head{display:grid;grid-template-columns:.55fr 1.45fr;gap:30px;align-items:end;margin-bottom:48px}.section-index{font:800 .78rem ui-monospace,monospace;color:#647187;letter-spacing:.16em}.section-title small{display:block;color:var(--cyan);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;margin-bottom:9px}.section-title h2{font-size:clamp(2.6rem,5.6vw,5rem);line-height:.95;letter-spacing:-.055em;margin:0}.section-title p{max-width:720px;color:#8f9caf;margin:17px 0 0}
+.project-list{display:grid;gap:30px}
+.project{--accent:var(--cyan);position:relative;display:grid;grid-template-columns:.88fr 1.12fr;gap:0;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,rgba(17,25,39,.88),rgba(10,15,24,.94));min-height:580px;box-shadow:0 28px 90px rgba(0,0,0,.22);transform-style:preserve-3d}
+.project:before{content:"";position:absolute;inset:0;background:radial-gradient(700px circle at 70% 50%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 48%);pointer-events:none}
+.project-copy{padding:46px;display:flex;flex-direction:column;position:relative;z-index:2}.project-no{font:800 .75rem ui-monospace,monospace;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}.project h3{font-size:clamp(2.2rem,4vw,4rem);letter-spacing:-.055em;line-height:.95;margin:14px 0 10px}.status{display:inline-flex;width:max-content;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);color:color-mix(in srgb,var(--accent) 70%,white);padding:7px 10px;border-radius:999px;font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em}.status i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.project-copy>p{color:#929fb1;font-size:.96rem;margin:20px 0 0;max-width:560px}.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}.feature{padding:11px 12px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:13px;color:#a9b4c4;font-size:.78rem}.feature b{color:white;margin-right:6px}.project-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px}.project-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);font-size:.78rem;font-weight:850;transition:.2s}.project-links a:hover{border-color:var(--accent);transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.project-visual{position:relative;display:grid;place-items:center;min-height:580px;border-left:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.018),transparent)}
+.visual-grid{position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,black)}
+.browser{width:min(520px,88%);border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(7,12,20,.91);box-shadow:0 30px 80px rgba(0,0,0,.38);overflow:hidden;position:relative;z-index:2;transform:rotateY(-5deg) rotateX(2deg);transition:.4s}.project:hover .browser{transform:rotateY(0) rotateX(0) translateY(-5px)}
+.browserbar{height:42px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#66758a;font-size:.68rem}.browserdots{display:flex;gap:5px}.browserdots i{width:7px;height:7px;border-radius:50%;background:#344054}.browserdots i:first-child{background:var(--red)}.browserdots i:nth-child(2){background:var(--orange)}.browserdots i:nth-child(3){background:var(--green)}
+.browserbody{padding:18px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.metric span{display:block;color:#68778c;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:1rem;margin-top:5px}.metric strong em{font-style:normal;color:var(--accent)}
+.fake-map{height:210px;margin-top:10px;border:1px solid var(--line);border-radius:15px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 55%),linear-gradient(135deg,#0b1421,#0b1018)}.fake-map:before{content:"";position:absolute;inset:-30%;background:linear-gradient(90deg,transparent 49%,color-mix(in srgb,var(--accent) 22%,transparent) 50%,transparent 51%),linear-gradient(transparent 49%,color-mix(in srgb,var(--accent) 16%,transparent) 50%,transparent 51%);background-size:52px 52px;transform:rotate(12deg);opacity:.65}.radar{position:absolute;width:140px;height:140px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}.radar:before,.radar:after{content:"";position:absolute;inset:24%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}.radar:after{inset:-1px;border:0;background:conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 25%,transparent),transparent 22%);animation:spin 4s linear infinite}.map-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 14%,transparent),0 0 25px var(--accent)}.d1{left:24%;top:34%}.d2{right:22%;top:28%;animation:pulse2 1.8s infinite}.d3{left:62%;bottom:20%;animation:pulse2 2.2s infinite}
+.task-list{display:grid;gap:8px;margin-top:10px}.task{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:11px;color:#95a2b4;font-size:.7rem;background:rgba(255,255,255,.02)}.task b{color:var(--accent)}
+.scan{height:250px;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 36%,rgba(110,140,255,.11),transparent 48%),#0a111b}.scan:before{content:"";position:absolute;left:8%;right:8%;height:2px;top:10%;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 18px var(--accent);animation:scan 2.7s ease-in-out infinite}.network-nodes span{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent)}.network-nodes span:nth-child(1){left:18%;top:27%}.network-nodes span:nth-child(2){left:48%;top:40%}.network-nodes span:nth-child(3){right:18%;top:23%}.network-nodes span:nth-child(4){left:31%;bottom:22%}.network-nodes span:nth-child(5){right:28%;bottom:20%}.network-lines{position:absolute;inset:0;background:linear-gradient(28deg,transparent 49.5%,color-mix(in srgb,var(--accent) 20%,transparent) 50%,transparent 50.5%),linear-gradient(-28deg,transparent 49.5%,color-mix(in srgb,var(--accent) 18%,transparent) 50%,transparent 50.5%);opacity:.9}.scan-result{position:absolute;left:16px;right:16px;bottom:14px;padding:11px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);background:rgba(4,9,16,.7);display:flex;justify-content:space-between;font-size:.7rem;color:#8f9bad}.scan-result b{color:var(--accent)}
+.phone-stage{position:relative;width:100%;height:100%;min-height:580px;display:grid;place-items:center}.phone-shell{width:min(280px,64%);padding:9px;border-radius:38px;background:#05080d;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px rgba(0,0,0,.48);position:relative;z-index:3;animation:float 6s ease-in-out infinite}.phone-shell:before{content:"";display:block;position:absolute;top:15px;left:50%;transform:translateX(-50%);width:68px;height:18px;border-radius:99px;background:#05080d;z-index:5}.phone-screen{border-radius:30px;overflow:hidden;background:#f2f5f8;min-height:500px}.phone-screen img{width:100%;height:500px;object-fit:cover;object-position:top;display:block}.float-expiry{position:absolute;z-index:4;padding:11px 13px;border-radius:14px;background:rgba(9,15,24,.88);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:.72rem;color:#8897aa;animation:bob 5s ease-in-out infinite}.float-expiry b{display:block;color:white;font-size:.84rem}.e1{left:7%;top:24%}.e2{right:7%;top:44%;animation-delay:-1.5s}.e3{left:11%;bottom:18%;animation-delay:-3s}
+.shot-stack{position:relative;width:100%;height:100%;min-height:580px}.shot{position:absolute;width:44%;border:1px solid rgba(255,255,255,.13);border-radius:20px;overflow:hidden;background:#0b111a;box-shadow:0 30px 70px rgba(0,0,0,.4);transition:.4s;animation:float 7s ease-in-out infinite}.shot img{display:block;width:100%;height:auto}.shot.s1{left:8%;top:11%;transform:rotate(-5deg)}.shot.s2{right:8%;top:16%;transform:rotate(5deg);animation-delay:-1.6s}.shot.s3{left:28%;bottom:8%;transform:rotate(1deg);animation-delay:-3s}.project:hover .shot.s1{transform:rotate(-2deg) translateY(-8px)}.project:hover .shot.s2{transform:rotate(2deg) translateY(-8px)}.project:hover .shot.s3{transform:rotate(0) translateY(-12px)}
+.river-stage{position:relative;width:100%;height:100%;min-height:580px;overflow:hidden}.river-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(82,242,168,.08),transparent 45%),linear-gradient(145deg,#07121b,#09131d)}.river{position:absolute;width:70%;height:150%;left:16%;top:-25%;border-left:20px solid color-mix(in srgb,var(--accent) 18%,transparent);border-right:4px solid color-mix(in srgb,var(--accent) 44%,transparent);border-radius:50%;transform:rotate(22deg);filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 15%,transparent));animation:riverMove 7s ease-in-out infinite}.station{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 12%,transparent),0 0 28px var(--accent)}.st1{left:29%;top:27%}.st2{right:25%;top:39%;animation:pulse2 2s infinite}.st3{left:39%;bottom:24%;animation:pulse2 2.4s infinite}.river-card{position:absolute;z-index:4;width:250px;padding:15px;border:1px solid var(--line);background:rgba(7,12,19,.82);backdrop-filter:blur(16px);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.36)}.river-card.top{right:7%;top:12%}.river-card.bottom{left:7%;bottom:10%}.river-card small{color:#6f7d91;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em}.river-card strong{display:block;margin-top:5px}.river-card .reading{font-size:1.65rem;color:var(--accent);letter-spacing:-.04em}.bar{height:5px;border-radius:9px;background:#182434;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--accent),#fff);border-radius:9px;animation:bar 3s ease-in-out infinite}
+.os-stage{position:relative;width:100%;height:100%;min-height:580px;display:grid;place-items:center}.os-core{width:230px;height:230px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 45% 35%,rgba(255,255,255,.12),rgba(183,124,255,.09) 40%,rgba(7,12,20,.9) 72%);border:1px solid rgba(183,124,255,.28);box-shadow:0 0 80px rgba(183,124,255,.13),inset 0 0 40px rgba(183,124,255,.08);position:relative;z-index:2}.os-core:before,.os-core:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(183,124,255,.18);inset:-35px;animation:spin 13s linear infinite}.os-core:after{inset:-72px;border-style:dashed;animation-direction:reverse;animation-duration:17s}.os-core b{font-size:2.1rem;letter-spacing:-.06em}.orbit-card{position:absolute;width:180px;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(12,18,29,.9);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}.orbit-card small{display:block;color:#708094;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em}.orbit-card strong{display:block;margin-top:4px}.oc1{left:7%;top:18%}.oc2{right:7%;top:23%;animation-delay:-1.4s}.oc3{left:11%;bottom:16%;animation-delay:-2.8s}.oc4{right:10%;bottom:15%;animation-delay:-4s}.money{color:var(--green)!important}.due{color:var(--orange)!important}
+.ai-stage{position:relative;width:100%;height:100%;min-height:580px;display:grid;place-items:center;overflow:hidden}.ai-orb{width:255px;height:255px;border-radius:50%;position:relative;background:radial-gradient(circle at 36% 30%,#d8fbff 0 3%,#58e9ff 8%,#5c7cff 28%,#7e55df 45%,#0b1019 72%);box-shadow:0 0 35px rgba(70,231,255,.25),0 0 100px rgba(121,92,255,.2);animation:orb 5s ease-in-out infinite;z-index:2}.ai-orb:before{content:"";position:absolute;inset:-25px;border-radius:50%;border:1px solid rgba(70,231,255,.22);animation:pulseRing 2.7s ease-out infinite}.ai-orb:after{content:"SATHI";position:absolute;inset:0;display:grid;place-items:center;font-size:1.1rem;font-weight:1000;letter-spacing:.26em;text-indent:.26em;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.voice{position:absolute;left:8%;right:8%;bottom:9%;height:82px;display:flex;align-items:center;justify-content:center;gap:5px}.voice i{width:4px;border-radius:9px;background:linear-gradient(var(--cyan),var(--purple));height:18%;animation:wave .9s ease-in-out infinite}.voice i:nth-child(2n){animation-delay:-.2s}.voice i:nth-child(3n){animation-delay:-.42s}.voice i:nth-child(4n){animation-delay:-.6s}
+.ai-chip{position:absolute;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(8,14,23,.83);backdrop-filter:blur(14px);font-size:.72rem;color:#7f90a6;animation:bob 5s ease-in-out infinite}.ai-chip b{color:white;display:block}.a1{left:8%;top:18%}.a2{right:7%;top:25%;animation-delay:-1.6s}.a3{left:12%;bottom:28%;animation-delay:-3.1s}
+.gallery{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b1119;position:relative}.gallery img{display:block;width:100%;height:240px;object-fit:contain;background:#0b1119;transition:.35s}.gallery figure:hover img{transform:scale(1.025)}.gallery figcaption{padding:10px 12px;color:#78879a;font-size:.7rem;border-top:1px solid var(--line)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.process-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(145deg,rgba(18,27,42,.7),rgba(9,14,22,.75));min-height:210px;position:relative;overflow:hidden}.process-card:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-55px;top:-55px;background:radial-gradient(circle,var(--cyan),transparent 65%);opacity:.07}.process-card b{font:900 .75rem ui-monospace,monospace;color:var(--cyan);letter-spacing:.12em}.process-card h3{font-size:1.2rem;margin:28px 0 8px}.process-card p{font-size:.82rem;color:#8390a3;margin:0}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:stretch}.about-card,.contact-card{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(17,26,40,.82),rgba(8,13,21,.9));padding:32px}.about-card .big{font-size:clamp(2.2rem,4vw,4.2rem);line-height:.95;letter-spacing:-.055em;margin:0}.about-card .big span{color:var(--cyan)}.about-card p,.contact-card p{color:#8e9baf}.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.skills span{padding:8px 10px;border:1px solid var(--line);border-radius:999px;color:#a0adbf;font-size:.72rem;font-weight:800}.contact-card{display:flex;flex-direction:column;justify-content:space-between}.contact-email{font-size:clamp(1.2rem,2.3vw,2.1rem);letter-spacing:-.04em;font-weight:800;word-break:break-word}.contact-email:hover{color:var(--cyan)}
+footer{padding:28px 0 40px}.foot{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#667488;font-size:.75rem}.footlinks{display:flex;gap:15px;flex-wrap:wrap}.footlinks a:hover{color:white}
+.reveal{opacity:0;transform:translateY(30px) scale(.99);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}.reveal[data-delay="1"]{transition-delay:.08s}.reveal[data-delay="2"]{transition-delay:.16s}.reveal[data-delay="3"]{transition-delay:.24s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(82,242,168,.45)}70%{box-shadow:0 0 0 9px rgba(82,242,168,0)}100%{box-shadow:0 0 0 0 rgba(82,242,168,0)}}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent),0 0 20px var(--accent)}50%{box-shadow:0 0 0 15px transparent,0 0 34px var(--accent)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes scan{0%,100%{top:10%;opacity:.5}50%{top:82%;opacity:1}}
+@keyframes riverMove{0%,100%{transform:rotate(22deg) translateX(0)}50%{transform:rotate(21deg) translateX(10px)}}
+@keyframes bar{0%,100%{width:58%}50%{width:78%}}
+@keyframes orb{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.04) rotate(6deg)}}
+@keyframes pulseRing{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.28);opacity:0}}
+@keyframes wave{0%,100%{height:18%}50%{height:84%}}
+@media(max-width:1050px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding-top:120px}.hero-visual{min-height:500px}.project{grid-template-columns:1fr}.project-visual{border-left:0;border-top:1px solid var(--line);min-height:520px}.process{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.section-head{grid-template-columns:1fr}.section-index{margin-bottom:-12px}.float-chip.fc1{left:5%}.float-chip.fc2{right:5%}}
+@media(max-width:700px){.wrap{width:min(var(--max),calc(100% - 24px))}.nav{padding:10px 0}.status-pill{display:none}.brand{font-size:.9rem}.hero{padding:105px 0 58px;min-height:auto}.hero-grid{gap:36px}h1{font-size:clamp(3.2rem,16vw,5rem)}h1 .thin{font-size:.32em;margin-top:18px}.hero-actions{display:grid;grid-template-columns:1fr}.btn{width:100%}.hero-stats{gap:18px}.hero-visual{min-height:390px}.orbit.one{width:340px;height:340px}.orbit.two{width:250px;height:250px}.orbit.three{width:160px;height:160px}.dev-card{width:84%;padding:18px}.code{font-size:.7rem}.float-chip{padding:9px 10px;font-size:.64rem}.fc1{left:1%;top:13%}.fc2{right:1%;top:25%}.fc3{left:3%;bottom:8%}section{padding:78px 0}.section-title h2{font-size:2.7rem}.project{border-radius:22px;min-height:auto}.project-copy{padding:27px 22px}.project h3{font-size:2.45rem}.features{grid-template-columns:1fr}.project-visual,.phone-stage,.shot-stack,.river-stage,.os-stage,.ai-stage{min-height:430px}.browser{width:92%}.metric-row{grid-template-columns:1fr 1fr}.metric:last-child{display:none}.fake-map{height:175px}.phone-shell{width:61%}.phone-screen,.phone-screen img{min-height:0;height:390px}.float-expiry{font-size:.62rem;padding:8px 9px}.e1{left:2%}.e2{right:2%}.e3{left:3%}.shot{width:49%}.shot.s1{left:2%}.shot.s2{right:2%}.shot.s3{left:25%}.river-card{width:180px;padding:10px}.river-card.top{right:3%;top:8%}.river-card.bottom{left:3%;bottom:8%}.river-card .reading{font-size:1.25rem}.os-core{width:160px;height:160px}.os-core:before{inset:-24px}.os-core:after{inset:-48px}.orbit-card{width:132px;padding:9px;font-size:.67rem}.oc1{left:2%;top:13%}.oc2{right:2%;top:18%}.oc3{left:3%;bottom:11%}.oc4{right:3%;bottom:10%}.ai-orb{width:180px;height:180px}.ai-chip{font-size:.62rem;padding:8px 9px}.a1{left:2%;top:12%}.a2{right:2%;top:20%}.a3{left:3%;bottom:25%}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:180px}.gallery figure:last-child{display:none}.process{grid-template-columns:1fr}.process-card{min-height:170px}.about-card,.contact-card{padding:24px}.foot{flex-direction:column;align-items:flex-start}.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.marquee-track{transform:none}.cursor-glow{display:none}}
+</style>
+<link rel="stylesheet" href="./portfolio-premium-ui.css?v=20261019-editorial-layout-v4">
+<link rel="stylesheet" href="./pjbuilts-team-fix-preview-v1.css?v=20261019-two-previews-v1">
+<link rel="stylesheet" href="./pjbuilts-netsathi-dispatch-preview-v1.css?v=20261019-isp-motion-v1">
+<link rel="stylesheet" href="./pjbuilts-original-intro.css?v=20261019-golden-video-v2">
+<script type="application/ld+json" id="pujan-profile-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://pjbuilts.com/",
+  "name": "PJBUILTS | Pujan Chapagain",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://pjbuilts.com/#pujan-chapagain",
+    "name": "Pujan Chapagain",
+    "url": "https://pjbuilts.com/",
+    "jobTitle": "Software Developer",
+    "description": "Independent software developer from Jhapa, Nepal. Studied Computer Science at Hrit Academy and completed a Bachelor's degree in Computer Science at the University of Wolverhampton. PJBUILTS is his personal developer brand and portfolio.",
+    "alumniOf": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Hrit Academy",
+        "description": "Studied Computer Science"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Wolverhampton",
+        "description": "Completed a Bachelor's degree in Computer Science"
+      }
+    ],
+    "knowsAbout": ["Computer Science", "Android development", "Web development", "Realtime systems", "Software product development"]
+  }
+}
+</script>
+<style id="portfolio-base-light-v7">
+:root{--bg:#f7f3eb!important;--bg2:#eee8dd!important;--panel:#fffdf8!important;--panel2:#f5f0e7!important;--text:#171b23!important;--muted:#667085!important;--line:rgba(26,32,44,.12)!important;--cyan:#0d9fb4!important;--blue:#4967e8!important;--purple:#7b5ce1!important;--green:#168a68!important;--orange:#d77b2c!important;--red:#d94f70!important}
+html,body{background:#f7f3eb!important;color:#171b23!important;color-scheme:light!important}
+body:before{background:radial-gradient(850px circle at var(--mx) var(--my),rgba(73,103,232,.075),transparent 46%),radial-gradient(680px circle at 12% 76%,rgba(13,159,180,.07),transparent 50%),linear-gradient(180deg,#fbf8f2 0%,#f4efe6 48%,#f8f4ed 100%)!important}
+body:after{opacity:.46!important;background-image:linear-gradient(rgba(40,48,62,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(40,48,62,.035) 1px,transparent 1px)!important}
+.nav.scrolled{background:rgba(250,247,240,.94)!important;border-bottom-color:rgba(26,32,44,.10)!important;box-shadow:0 8px 30px rgba(30,35,45,.06)!important}.brand{color:#171b23!important}.navlinks{color:#616b7b!important}.navlinks a:hover,.navlinks a.active{color:#171b23!important}.status-pill{background:#edf8f3!important;border-color:#b9e5d3!important;color:#166b50!important}
+h1{color:#171b23!important}h1 .grad{background:linear-gradient(95deg,#171b23 5%,#3157d5 46%,#7655d6 92%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}h1 .thin,.hero-copy{color:#596476!important}.stat span{color:#697486!important}.hero-stats{border-top-color:rgba(26,32,44,.11)!important}.eyebrow{background:rgba(255,255,255,.78)!important;border-color:rgba(26,32,44,.12)!important;color:#505b6c!important}
+.btn{background:#fff!important;border-color:rgba(26,32,44,.13)!important;color:#202632!important}.btn.primary{background:linear-gradient(135deg,#39c8dc,#7581f2)!important;color:#071019!important;border:0!important}
+.marquee{background:rgba(255,255,255,.42)!important;border-color:rgba(26,32,44,.10)!important}.marquee span{color:#687385!important}.section-index{color:#7b8492!important}.section-title small{color:#3157d5!important}.section-title h2{color:#171b23!important}.section-title p{color:#667085!important}
+.project{background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(250,247,241,.96))!important;border-color:rgba(26,32,44,.12)!important;box-shadow:0 22px 60px rgba(34,40,52,.08)!important}.project h3{color:#171b23!important}.project-copy>p{color:#5e6879!important}.feature{background:rgba(255,255,255,.78)!important;border-color:rgba(26,32,44,.10)!important;color:#596476!important}.feature b{color:#202632!important}.project-links a{background:#fff!important;border-color:rgba(26,32,44,.12)!important;color:#202632!important}.project-visual{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(238,242,248,.64))!important;border-left-color:rgba(26,32,44,.10)!important}
+.gallery figure,.process-card,.about-card,.contact-card{background:linear-gradient(145deg,#fffdf8,#f7f2e9)!important;border-color:rgba(26,32,44,.11)!important;color:#171b23!important}.gallery figcaption,.process-card p,.about-card p,.contact-card p{color:#616c7d!important}.process-card h3,.about-card .big,.contact-card h3{color:#171b23!important}.skills span{background:rgba(255,255,255,.75)!important;color:#505b6c!important;border-color:rgba(26,32,44,.11)!important}.contact-email{color:#202632!important}.foot{border-top-color:rgba(26,32,44,.10)!important;color:#697486!important}
+/* Product mockups stay dark, but every label/value stays readable. */
+.dev-card,.browser,.scan,.fake-map,.river-bg,.river-card,.orbit-card,.float-expiry,.ai-chip{color:#eef4fb!important}.browserbar,.metric span,.river-card small,.orbit-card small,.scan-result{color:#9aa8ba!important}.metric strong,.river-card strong,.orbit-card strong,.os-core b{color:#f7f9fc!important}.metric strong em,.browser .task b,.river-card .reading,.river-card .task b,.scan-result b{color:var(--accent)!important}.browser .task,.river-card .task{color:#bdc7d4!important;background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.09)!important}.float-expiry b,.ai-chip b{color:#f7f9fc!important}
+@media(max-width:700px){body:before{background:linear-gradient(180deg,#fbf8f2 0%,#f5f0e7 52%,#faf7f1 100%)!important}.project{box-shadow:0 14px 34px rgba(34,40,52,.075)!important}.project-copy{background:rgba(255,253,248,.74)!important}.project-visual{border-left:0!important;border-top:1px solid rgba(26,32,44,.09)!important}.section-title p,.project-copy>p{color:#556071!important}.feature{color:#4f5b6c!important}#work .reveal{opacity:1!important;transform:none!important}}
+</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><style id="pj-apkdoctor-static">
+/* Self-contained featured card: does not alter other portfolio products. */
+#work #apkdoctor{--accent:#168b69;scroll-margin-top:110px;}
+#work #apkdoctor .apkdoctor-stage{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:400px;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 40%,#f2fff8,#e9f5ed 66%,#e1efe6);}
+#work #apkdoctor .apkdoctor-orbit{position:absolute;z-index:0;width:310px;height:310px;border:1px solid rgba(34,137,102,.2);border-radius:50%;animation:pjApkSpin 19s linear infinite;}
+#work #apkdoctor .apkdoctor-orbit.orb-b{width:415px;height:415px;border-style:dashed;animation-duration:30s;animation-direction:reverse;}
+#work #apkdoctor .apkdoctor-preview{position:relative;z-index:2;width:min(235px,56%);background:#fffefa;border:7px solid #102921;border-radius:25px;overflow:hidden;box-shadow:0 22px 55px rgba(8,58,38,.22);animation:pjApkFloat 6s ease-in-out infinite;}
+#work #apkdoctor .apkdoctor-preview img{display:block;width:100%;height:auto;}
+#work #apkdoctor .apkdoctor-chip{position:absolute;z-index:3;padding:10px 13px;border:1px solid #b0decd;background:rgba(255,255,255,.96);box-shadow:0 12px 24px rgba(34,100,74,.10);border-radius:11px;color:#166449;font:800 .67rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.03em;animation:pjApkFloat 5s ease-in-out infinite;}
+#work #apkdoctor .apkdoctor-chip i{display:inline-block;background:#1c9c71;width:7px;height:7px;border-radius:50%;vertical-align:middle;margin-right:6px;}
+#work #apkdoctor .chip-a{left:6%;top:23%;}.apkdoctor-chip.chip-b{right:6%;bottom:21%;animation-delay:-2.5s!important;}
+#work #apkdoctor .apkdoctor-scan{position:absolute;z-index:2;top:18%;width:56%;height:2px;background:linear-gradient(90deg,transparent,#20b67d,transparent);box-shadow:0 0 14px #33aa78;opacity:.45;pointer-events:none;animation:pjApkScan 6s ease-in-out infinite;}
+@keyframes pjApkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes pjApkSpin{to{transform:rotate(360deg)}}
+@keyframes pjApkScan{0%,100%{top:20%;opacity:0}50%{top:80%;opacity:.65}}
+html[data-pj-layout="editorial-v4"] body #work #apkdoctor.project{grid-column:1/-1!important;}
+@media(min-width:920px){
+html[data-pj-layout="editorial-v4"] body #work #apkdoctor.project{display:grid!important;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)!important;min-height:490px!important;}
+html[data-pj-layout="editorial-v4"] body #work #apkdoctor .project-copy{order:0!important;padding:35px 42px!important;}
+html[data-pj-layout="editorial-v4"] body #work #apkdoctor .project-visual{order:1!important;min-height:490px!important;height:auto!important;border-left:1px solid #d7ebdf!important;border-bottom:0!important;padding:0!important;}
+}
+@media(max-width:919px){
+html[data-pj-layout="editorial-v4"] body #work #apkdoctor .project-visual{min-height:370px!important;height:370px!important;padding:0!important;}
+#work #apkdoctor .apkdoctor-stage{min-height:370px;}
+#work #apkdoctor .apkdoctor-preview{width:min(174px,58%);}
+#work #apkdoctor .chip-a{left:3%;}#work #apkdoctor .chip-b{right:3%;}
+}
+@media(prefers-reduced-motion:reduce){#work #apkdoctor .apkdoctor-preview,#work #apkdoctor .apkdoctor-orbit,#work #apkdoctor .apkdoctor-chip,#work #apkdoctor .apkdoctor-scan{animation:none!important;}}
+</style>
+
+<style id="pj-tass-house-feature">
+#work #tasshouse{--accent:#c3935b;scroll-margin-top:110px}
+#work #tasshouse .tasshouse-stage{min-height:375px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 50% 42%,#f8e3b9 0,#f3e7d5 46%,#e7cc9c 100%)}
+#work #tasshouse .tasshouse-felt{position:relative;width:min(440px,85%);height:255px;background:radial-gradient(ellipse at center,#895669,#4d263b 78%);border:13px solid #bd945c;border-radius:50%;box-shadow:inset 0 0 0 3px #ffe8ae,inset 0 0 48px #2c142684,0 26px 38px #67492b4a;display:grid;place-items:center;animation:pjTassFloat 6s ease-in-out infinite}
+#work #tasshouse .tasshouse-felt:before{content:'♛';position:absolute;font:95px Georgia,serif;color:#f1d3a649}
+#work #tasshouse .tasshouse-card{position:absolute;top:50%;left:50%;width:71px;height:103px;padding:7px;background:#fffdf5;border:2px solid #d5b88b;border-radius:10px;box-shadow:0 10px 15px #20132268;color:#44352d;font:700 22px Georgia,serif;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--rot));transition:transform .4s}
+#work #tasshouse .tasshouse-card.red{color:#b7314b}
+#work #tasshouse .tasshouse-card span{display:block;text-align:center;font-size:42px;line-height:1.2;margin-top:4px}
+#work #tasshouse .tasshouse-pill{position:absolute;z-index:3;padding:8px 11px;border-radius:9px;border:1px solid #c9a46e;background:#fffbefec;color:#81552e;font-size:10px;font-weight:800;box-shadow:0 10px 22px #77582d30;letter-spacing:.07em}
+#work #tasshouse .tasshouse-pill.top{top:14%;left:6%}
+#work #tasshouse .tasshouse-pill.bottom{bottom:13%;right:6%}
+#work #tasshouse .tasshouse-pill:before{content:'●';color:#48a56f;margin-right:6px;font-size:9px}
+@keyframes pjTassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+html[data-pj-layout="editorial-v4"] body #work #tasshouse.project{grid-column:1/-1!important}
+@media(max-width:700px){#work #tasshouse .tasshouse-stage{min-height:315px}#work #tasshouse .tasshouse-felt{height:200px;border-width:10px}#work #tasshouse .tasshouse-card{width:55px;height:80px;font-size:17px}#work #tasshouse .tasshouse-card span{font-size:31px}}
+@media(prefers-reduced-motion:reduce){#work #tasshouse .tasshouse-felt{animation:none}}
+</style>
+<style id="pj-tass-house-preview-fix-20261021">
+#work #tasshouse .tasshouse-real-preview{
+width:100%!important;max-width:none!important;min-height:520px!important;height:auto!important;
+display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+overflow:hidden!important;position:relative!important;gap:15px!important;
+padding:23px 12px!important;background:linear-gradient(150deg,#fff9ec,#f0dfc5)!important;
+clip-path:none!important;transform:none!important;opacity:1!important
+}
+#work #tasshouse .tasshouse-phone-frame{width:234px!important;height:420px!important;display:block!important;position:relative!important;
+background:#fffaf1!important;border:7px solid #6b4734!important;border-radius:25px!important;overflow:hidden!important;
+box-shadow:0 19px 45px #75513d55,0 0 0 1px #d4b07e!important;flex-shrink:0!important;transform:none!important}
+#work #tasshouse .tasshouse-phone-viewport{width:220px!important;height:406px!important;overflow:hidden!important;position:relative!important;display:block!important}
+#work #tasshouse .tasshouse-phone-viewport iframe{border:0!important;background:#fff9ec!important;width:390px!important;height:725px!important;
+position:absolute!important;left:0!important;top:0!important;max-width:none!important;min-width:390px!important;
+transform:scale(.5641)!important;transform-origin:top left!important;pointer-events:none!important}
+#work #tasshouse .tasshouse-live-title{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;color:#60422f!important}
+#work #tasshouse .tasshouse-live-title span{font:700 25px Georgia,serif!important;letter-spacing:.07em!important}
+#work #tasshouse .tasshouse-live-title small,#work #tasshouse .tasshouse-live-footer{
+font-size:10px!important;font-weight:850!important;letter-spacing:.08em!important;color:#977347!important;text-align:center!important}
+@media(max-width:680px){#work #tasshouse .tasshouse-real-preview{min-height:490px!important;padding:17px 10px!important}}
+</style><link rel="stylesheet" href="/pj-ai/widget.css?v=20261125-keyboard-v3">
+</head>
+<body id="top">
+<div id="pjbuilts-original-intro" aria-label="PJBUILTS original opening animation">
+  <span class="pj-orig-gold-streak pj-orig-top" aria-hidden="true"></span>
+  <span class="pj-orig-gold-streak pj-orig-bottom" aria-hidden="true"></span>
+  <div class="pj-orig-brand" aria-hidden="true">
+    <div class="pj-orig-pj"><span class="pj-orig-metal pj-orig-metal-pj">PJ</span></div>
+    <div class="pj-orig-builts"><span class="pj-orig-metal pj-orig-metal-builts">BUILTS</span></div>
+    <div class="pj-orig-tagline">IDEA &nbsp;•&nbsp; BUILD &nbsp;•&nbsp; INNOVATE</div>
+  </div>
+  <div class="pj-orig-pujan" aria-hidden="true"><span class="pj-orig-metal pj-orig-metal-pujan">PUJAN</span></div>
+  <button type="button" class="pj-orig-skip" aria-label="Skip the opening animation">Skip intro</button>
+</div>
+<div class="progress" id="progress"></div><div class="cursor-glow"></div>
+<nav class="nav" id="nav"><div class="wrap navin"><a class="brand" href="#top"><span class="brandmark">P</span><span>Pujan Chapagain</span></a><div class="navlinks"><a href="#work">Projects</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div><div class="status-pill"><i></i> Building & shipping</div></div></nav>
+
+<header class="hero" id="home"><canvas id="fx" class="hero-canvas"></canvas><div class="wrap hero-grid"><div class="reveal on"><div class="eyebrow"><span></span> Software developer · United Kingdom</div><h1><span class="grad">Pujan</span>Chapagain <span class="thin">I build useful software for real people — web, Android, AI and real-time products.</span></h1><p class="hero-copy">My portfolio is built around working ideas, not decorative case studies. From team operations and diagnostics to expiry tracking, flood awareness and AI assistants, each product starts with a real problem and gets refined through hands-on testing.</p><div class="hero-actions"><a class="btn primary" href="#work">Explore projects <span>↓</span></a><a class="btn" href="mailto:pujanchapagain.software@gmail.com">Start a conversation <span>↗</span></a></div><div class="hero-stats"><div class="stat"><strong>10</strong><span>featured products</span></div><div class="stat"><strong>Web + Android</strong><span>multi-platform builds</span></div><div class="stat"><strong>AI + realtime</strong><span>practical product focus</span></div></div></div><div class="hero-visual reveal on" data-delay="2"><div class="orbit one"><i></i></div><div class="orbit two"><i></i></div><div class="orbit three"><i></i></div><div class="dev-card tilt"><div class="dev-top"><span class="mini-dots"><i></i><i></i><i></i></span><span class="code-label">pujan.dev</span></div><div class="code"><div><span class="c2">const</span> developer = {</div><div>&nbsp;&nbsp;name: <span class="c3">"Pujan Chapagain"</span>,</div><div>&nbsp;&nbsp;focus: [<span class="c1">"Android"</span>, <span class="c1">"Web"</span>, <span class="c1">"AI"</span>],</div><div>&nbsp;&nbsp;style: <span class="c4">"build → test → improve"</span>,</div><div>&nbsp;&nbsp;goal: <span class="c3">"make useful things"</span></div><div>};</div><div class="dim">// shipping practical software</div></div><div class="live-line"><i></i><span>Currently building and improving real products</span></div></div><div class="float-chip fc1">REAL-TIME<b>Team systems</b></div><div class="float-chip fc2">MOBILE<b>Android apps</b></div><div class="float-chip fc3">INTELLIGENCE<b>AI workflows</b></div></div></div></header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Android Studio</span><b>◆</b><span>Web Apps</span><b>◆</b><span>Real-time Data</span><b>◆</b><span>Supabase</span><b>◆</b><span>AI Assistants</span><b>◆</b><span>Product Design</span><b>◆</b><span>Testing</span><b>◆</b><span>Android Studio</span><b>◆</b><span>Web Apps</span><b>◆</b><span>Real-time Data</span><b>◆</b><span>Supabase</span><b>◆</b><span>AI Assistants</span><b>◆</b><span>Product Design</span><b>◆</b><span>Testing</span><b>◆</b></div></div>
+
+<section id="work"><div class="wrap"><div class="section-head reveal"><div class="section-index">01 / SELECTED WORK</div><div class="section-title"><small>Flagship projects</small><h2>Every app gets its own identity.</h2><p>Ten products, each presented around the experience it is designed to create. Hover, scroll and explore — the motion is part of the story, not decoration for decoration’s sake.</p></div></div><div class="project-list">
+<article class="project reveal on" id="apkdoctor" style="--accent:#168b69">
+  <div class="project-copy">
+    <div class="project-no">FEATURED · WEB TOOL · ANDROID DIAGNOSTICS</div>
+    <h3>APKDoctor</h3>
+    <div class="status"><i></i> Free browser-based static analysis</div>
+    <p>Upload an APK or Android project ZIP to inspect common issues before releasing your app. APKDoctor reviews package structure, Android manifests, permissions, native libraries, Gradle configuration, possible secrets and release blockers. Checks run in your browser — your file stays on your device. Runtime installation and crash testing are not part of this browser scan.</p>
+    <div class="features">
+      <div class="feature"><b>01</b> APK & ZIP inspection</div>
+      <div class="feature"><b>02</b> Manifest & permissions</div>
+      <div class="feature"><b>03</b> Security & exposed secrets</div>
+      <div class="feature"><b>04</b> Gradle & release checks</div>
+    </div>
+    <div class="project-links"><a href="https://apkdoctor-pujan7.vercel.app/" target="_blank" rel="noopener noreferrer">Open APKDoctor ↗</a></div>
+  </div>
+  <div class="project-visual" aria-label="APKDoctor website preview">
+    <div class="apkdoctor-stage">
+      <span class="apkdoctor-orbit orb-a" aria-hidden="true"></span><span class="apkdoctor-orbit orb-b" aria-hidden="true"></span>
+      <span class="apkdoctor-chip chip-a"><i></i> BROWSER-BASED</span>
+      <div class="apkdoctor-preview"><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/apkdoctor-preview.svg" alt="Actual APKDoctor website screenshot provided by the project owner" width="270" height="551" loading="lazy"></div>
+      <span class="apkdoctor-chip chip-b"><i></i> APK · PROJECT ZIP</span>
+      <span class="apkdoctor-scan" aria-hidden="true"></span>
+    </div>
+  </div>
+</article>
+
+
+<article class="project reveal on" id="tasshouse" style="--accent:#bd9056">
+  <div class="project-copy">
+    <div class="project-no">10 · GAMING · NEPALI CARD CLUB</div>
+    <h3>Tass House</h3>
+    <div class="status"><i></i> Playable multiplayer web games</div>
+    <p>Bring your friends together for three familiar Nepali card games: 21-card Marriage with Tiplu and Maal, Jutpatti with matching pairs and jokers, and Call Break with bidding and spade trumps. Create a private room, share a six-character code and play on mobile or desktop.</p>
+    <div class="features">
+      <div class="feature"><b>01</b> Marriage · 21 cards</div>
+      <div class="feature"><b>02</b> Jutpatti · pairs &amp; jokers</div>
+      <div class="feature"><b>03</b> Call Break · tricks &amp; bids</div>
+      <div class="feature"><b>04</b> Private multiplayer rooms</div>
+    </div>
+    <div class="project-links"><a href="./tass-house/">Play Tass House ↗</a></div>
+  </div>
+  <div class="project-visual" aria-label="Tass House cream and gold Nepali card room preview">
+    <div class="tasshouse-stage tasshouse-real-preview" aria-label="Actual Tass House homepage live preview">
+      <div class="tasshouse-live-title"><span>♛ TASS HOUSE</span><small>ACTUAL WEBSITE PREVIEW</small></div>
+      <div class="tasshouse-phone-frame">
+        <div class="tasshouse-phone-viewport">
+          <iframe title="Tass House homepage preview" src="/tass-house/" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+      <div class="tasshouse-live-footer">CREAM & GOLD · MARRIAGE · JUTPATTI · CALL BREAK</div>
+    </div>
+    </div>
+  </div>
+</article>
+
+<article class="project reveal tilt" id="teamtracker" style="--accent:#46e7ff"><div class="project-copy"><div class="project-no">01 · Team operations</div><h3>Team Tracker</h3><div class="status"><i></i> Interactive web build</div><p>A live operations workspace for busy teams: active staff, assigned tasks, completion status and location context in one control-room view instead of scattered updates.</p><div class="features"><div class="feature"><b>01</b>Live shift status</div><div class="feature"><b>02</b>Task flow</div><div class="feature"><b>03</b>Map context</div><div class="feature"><b>04</b>Role-based views</div></div><div class="project-links"><a href="./team-tracker/">Open web app ↗</a><a href="#contact">Discuss project</a></div></div><div class="project-visual"><div class="visual-grid"></div><div class="browser"><div class="browserbar"><span class="browserdots"><i></i><i></i><i></i></span><span>CONTROL ROOM · LIVE</span></div><div class="browserbody"><div class="metric-row"><div class="metric"><span>Online</span><strong><em>24</em> staff</strong></div><div class="metric"><span>Tasks</span><strong>08 active</strong></div><div class="metric"><span>Completed</span><strong><em>91%</em></strong></div></div><div class="fake-map"><div class="radar"></div><i class="map-dot d1"></i><i class="map-dot d2"></i><i class="map-dot d3"></i></div><div class="task-list"><div class="task"><span>Area check · Zone C</span><b>ASSIGNED</b></div><div class="task"><span>Support request · Level 1</span><b>ACK</b></div><div class="task"><span>Routine inspection</span><b>DONE</b></div></div></div></div></div></article>
+
+<article class="project reveal tilt" id="fixcheck" style="--accent:#6e8cff"><div class="project-copy"><div class="project-no">02 · Diagnostics</div><h3>FixCheck</h3><div class="status"><i></i> In development</div><p>A no-nonsense diagnostic utility designed for the moment something stops working. It turns browser-visible network signals into a plain-language answer and a concrete next step.</p><div class="features"><div class="feature"><b>01</b>No login wall</div><div class="feature"><b>02</b>Network signals</div><div class="feature"><b>03</b>Plain explanations</div><div class="feature"><b>04</b>Actionable next step</div></div><div class="project-links"><a href="./fixcheck/">Open web app ↗</a></div></div><div class="project-visual"><div class="visual-grid"></div><div class="browser"><div class="browserbar"><span class="browserdots"><i></i><i></i><i></i></span><span>FIXCHECK · DIAGNOSTIC ENGINE</span></div><div class="browserbody"><div class="scan"><div class="network-lines"></div><div class="network-nodes"><span></span><span></span><span></span><span></span><span></span></div><div class="scan-result"><span>Likely issue</span><b>Target service response</b></div></div><div class="task-list"><div class="task"><span>Internet connection</span><b>PASS</b></div><div class="task"><span>DNS resolver</span><b>PASS</b></div><div class="task"><span>Target endpoint</span><b>CHECKING</b></div></div></div></div></div></article>
+
+<article class="project reveal tilt" id="datemate" style="--accent:#52f2a8"><div class="project-copy"><div class="project-no">03 · Android · Expiry tracking</div><h3>DateMate</h3><div class="status"><i></i> Android build</div><p>A smart expiry companion for groceries and household items. The core idea is simple: add items quickly, understand what needs attention first and get reminders before useful products become waste.</p><div class="features"><div class="feature"><b>01</b>Smart scan flow</div><div class="feature"><b>02</b>Expiry reminders</div><div class="feature"><b>03</b>Freshness dashboard</div><div class="feature"><b>04</b>Archive & restore</div></div><div class="project-links"><a href="#datemate-gallery">View real screens ↓</a></div></div><div class="project-visual"><div class="visual-grid"></div><div class="phone-stage"><div class="phone-shell"><div class="phone-screen"><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/datemate-home.svg" alt="DateMate Android home dashboard" loading="lazy"></div></div><div class="float-expiry e1">EXPIRING SOON<b>Milk · 2 days</b></div><div class="float-expiry e2">SMART SCAN<b>Item detected</b></div><div class="float-expiry e3">REMINDER<b>Before it is too late</b></div></div></div></article>
+
+<div class="gallery reveal" id="datemate-gallery"><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/datemate-home.svg" alt="DateMate home and smart scan screen" loading="lazy"><figcaption>DateMate · Home dashboard / Smart Scan</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/datemate-archive.svg" alt="DateMate archive and history screen" loading="lazy"><figcaption>DateMate · Archive / History</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/datemate-home.svg" alt="DateMate smart expiry interface" loading="lazy"><figcaption>DateMate · Reminder-first mobile experience</figcaption></figure></div>
+
+<article class="project reveal tilt" id="floodsafe" style="--accent:#46e7ff"><div class="project-copy"><div class="project-no">04 · Public safety · Nepal</div><h3>FloodSafe Nepal</h3><div class="status"><i></i> Active build</div><p>A Nepal-first flood awareness product built around local relevance: nearby river stations, visible data freshness, weather context, warning states and a map that prioritises the place the user actually cares about.</p><div class="features"><div class="feature"><b>01</b>River stations</div><div class="feature"><b>02</b>Local risk context</div><div class="feature"><b>03</b>Rain & weather</div><div class="feature"><b>04</b>Location-aware alerts</div></div><div class="project-links"><a href="https://pujan1234-hub.github.io/assigment/floodsafe-nepal/v25/" target="_blank" rel="noopener noreferrer">Open latest web app ↗</a><a href="#flood-gallery">View screens ↓</a></div></div><div class="project-visual"><div class="river-stage"><div class="river-bg"></div><div class="river"></div><i class="station st1"></i><i class="station st2"></i><i class="station st3"></i><div class="river-card top"><small>Nearby station</small><strong>Latest river level</strong><div class="reading">4.28 m</div><div class="bar"><i></i></div></div><div class="river-card bottom"><small>Local context</small><strong>Fresh reading · Area aware</strong><div class="task-list"><div class="task"><span>Station feed</span><b>LIVE</b></div><div class="task"><span>Rain context</span><b>SYNCED</b></div></div></div></div></div></article>
+
+<div class="gallery reveal" id="flood-gallery"><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-map.svg" alt="FloodSafe Nepal river map" loading="lazy"><figcaption>FloodSafe Nepal · Live river map</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-station.svg" alt="FloodSafe Nepal station details" loading="lazy"><figcaption>FloodSafe Nepal · Station reading</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-weather.svg" alt="FloodSafe Nepal rainfall forecast" loading="lazy"><figcaption>FloodSafe Nepal · Rain / weather</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-human.svg" alt="FloodSafe Nepal human impact screen" loading="lazy"><figcaption>FloodSafe Nepal · Human impact</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-alert.svg" alt="FloodSafe Nepal alert screen" loading="lazy"><figcaption>FloodSafe Nepal · Location-aware alerts</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/assets/portfolio/floodsafe-poster.svg" alt="FloodSafe Nepal showcase poster" loading="lazy"><figcaption>FloodSafe Nepal · Project showcase</figcaption></figure></div>
+
+<article class="project reveal tilt" id="lifeos" style="--accent:#b77cff"><div class="project-copy"><div class="project-no">05 · Personal AI · Finance</div><h3>LifeOS AI</h3><div class="status"><i></i> Complete web build</div><p>A personal organisation workspace that reduces day-to-day admin. Its finance area brings bills, payment activity and Gmail-assisted signals into one structured dashboard instead of spreading them across notes, inboxes and spreadsheets.</p><div class="features"><div class="feature"><b>01</b>Finance overview</div><div class="feature"><b>02</b>Upcoming bills</div><div class="feature"><b>03</b>Gmail-assisted capture</div><div class="feature"><b>04</b>Activity history</div></div><div class="project-links"><a href="#contact">Project enquiry ↗</a></div></div><div class="project-visual"><div class="visual-grid"></div><div class="os-stage"><div class="os-core"><b>LifeOS</b></div><div class="orbit-card oc1"><small>Upcoming bills</small><strong class="due">Organised</strong></div><div class="orbit-card oc2"><small>Paid</small><strong class="money">Updated</strong></div><div class="orbit-card oc3"><small>Inbox signals</small><strong>Structured</strong></div><div class="orbit-card oc4"><small>Activity</small><strong>Clear history</strong></div></div></div></article>
+
+<article class="project reveal tilt" id="sathi" style="--accent:#8a7cff"><div class="project-copy"><div class="project-no">06 · AI assistant · Android</div><h3>Sathi AI</h3><div class="status"><i></i> Active prototype</div><p>A Nepali-first personal AI assistant for Android with voice interaction, background-assistant ambitions and an education experience for Nepal Classes 8–12. The goal is fast, natural help without making the interface feel complicated.</p><div class="features"><div class="feature"><b>01</b>Nepali voice</div><div class="feature"><b>02</b>Roman Nepali input</div><div class="feature"><b>03</b>Education assistant</div><div class="feature"><b>04</b>Photo / text questions</div></div><div class="project-links"><a href="#contact">Discuss Sathi AI ↗</a></div></div><div class="project-visual"><div class="visual-grid"></div><div class="ai-stage"><div class="ai-orb"></div><div class="ai-chip a1">VOICE<b>Nepali-first</b></div><div class="ai-chip a2">STUDY<b>Classes 8–12</b></div><div class="ai-chip a3">INPUT<b>Voice · Text · Photo</b></div><div class="voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></article>
+
+</div></div></section>
+
+<section id="process"><div class="wrap"><div class="section-head reveal"><div class="section-index">02 / HOW I BUILD</div><div class="section-title"><small>Working method</small><h2>Problem first. Polish after proof.</h2><p>The visual finish matters, but only after the workflow makes sense. I build in short loops: understand the problem, ship something usable, test the weak points, then refine.</p></div></div><div class="process"><div class="process-card reveal"><b>01 / DEFINE</b><h3>Find the real friction</h3><p>Start with the frustrating moment the user actually experiences, not a feature wishlist.</p></div><div class="process-card reveal" data-delay="1"><b>02 / BUILD</b><h3>Make a working version</h3><p>Get the flow into a usable product quickly enough to learn what is wrong.</p></div><div class="process-card reveal" data-delay="2"><b>03 / TEST</b><h3>Break the weak points</h3><p>Use real devices, awkward states and edge cases instead of testing only the happy path.</p></div><div class="process-card reveal" data-delay="3"><b>04 / REFINE</b><h3>Make it feel obvious</h3><p>Remove unnecessary steps, improve feedback and make the useful action easier to reach.</p></div></div></div></section>
+
+<section id="about"><div class="wrap"><div class="section-head reveal"><div class="section-index">03 / ABOUT</div><div class="section-title"><small>The developer</small><h2>Hands-on from idea to test.</h2></div></div><div class="about"><div class="about-card reveal"><p class="big">I like software that makes a real task feel <span>simpler.</span></p><p><strong>Pujan Chapagain</strong> is an independent software developer from <strong>Jhapa, Nepal</strong>. He studied <strong>Computer Science at Hrit Academy</strong> and completed a <strong>Bachelor's degree in Computer Science</strong> at the <strong>University of Wolverhampton</strong>.</p><p><strong>PJBUILTS</strong> is his personal developer brand and portfolio. He independently builds, tests and maintains web, Android, AI and real-time software products, including FloodSafe Nepal.</p><div class="skills"><span>Android</span><span>Web apps</span><span>Realtime</span><span>Supabase</span><span>AI workflows</span><span>UI/UX</span><span>Testing</span></div></div><div class="contact-card reveal" id="contact" data-delay="1"><div><div class="project-no">AVAILABLE FOR SOFTWARE & PRODUCT CONVERSATIONS</div><h3 style="font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.055em;margin:18px 0 12px">Have something useful to build?</h3><p>For software, prototypes, product collaboration or project enquiries.</p></div><a class="contact-email" href="mailto:pujanchapagain.software@gmail.com">pujanchapagain.software@gmail.com ↗</a></div></div></div></section>
+
+<footer><div class="wrap foot"><span>© 2026 Pujan Chapagain · Software Developer Portfolio</span><div class="footlinks"><a href="#top">Top</a><a href="#teamtracker">Team Tracker</a><a href="#datemate">DateMate</a><a href="#floodsafe">FloodSafe</a><a href="#sathi">Sathi AI</a></div></div></footer>
+
+<script>
+(()=>{
+ const root=document.documentElement,nav=document.getElementById('nav'),progress=document.getElementById('progress');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
+ const onScroll=()=>{const y=scrollY,doc=document.documentElement.scrollHeight-innerHeight;progress.style.width=(doc?y/doc*100:0)+'%';nav.classList.toggle('scrolled',y>20)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.on)').forEach(el=>io.observe(el));
+ const navLinks=[...document.querySelectorAll('.navlinks a')];const sections=[...document.querySelectorAll('section[id]')];const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>sio.observe(s));
+ if(!reduced&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.tilt').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1200px) rotateX(${(-y*2.4).toFixed(2)}deg) rotateY(${(x*2.8).toFixed(2)}deg) translateY(-2px)`});card.addEventListener('mouseleave',()=>card.style.transform='')})}
+ const c=document.getElementById('fx');if(c&&!reduced){const ctx=c.getContext('2d');let w,h,dpr,pts=[];function resize(){dpr=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(54,Math.floor(w/24));pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.4,v:(Math.random()*.18+.06),a:Math.random()*.5+.16}))}function frame(){ctx.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}ctx.beginPath();ctx.fillStyle=`rgba(110,180,255,${p.a})`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(frame)}resize();addEventListener('resize',resize,{passive:true});frame()}
+})();
+</script>
+<script src="https://pujan1234-hub.github.io/assigment/portfolio-festival-greeting-2026.js?v=20261019-music-close-guard-v4" defer></script>
+<script src="./pjbuilts-original-intro.js?v=20261019-afterintro-event-v2" defer></script>
+<script src="./auto-update.js" defer></script>\n<script src="./portfolio-layout-v4.js?v=20261019-editorial-v4" defer></script>
+<script src="./pjbuilts-team-fix-preview-v1.js?v=20261019-two-previews-v1" defer></script>
+<script src="./pjbuilts-netsathi-dispatch-preview-v1.js?v=20261019-isp-motion-v1" defer></script>
+
+<script src="./portfolio-floodsafe.js?v=4"></script><script src="./portfolio-motion.js?v=7"></script><script src="./portfolio-i18n.js?v=6"></script><script src="./portfolio-content-fix.js?v=20260922-mobile2"></script><script src="./portfolio-netsathi.js?v=20260920-io3"></script><script src="./auto-update.js?v=4"></script><script src="/pj-ai/widget.js?v=20261125-keyboard-v3" defer></script>
+</body>
+</html>

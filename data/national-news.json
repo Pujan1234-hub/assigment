@@ -1,21 +1,77 @@
 {
-  "generated_at": "2026-11-30T05:27:55.956467+05:45",
-  "updated_at_npt": "30 Nov 05:27 NPT",
+  "generated_at": "2026-11-30T10:16:36.620883+05:45",
+  "updated_at_npt": "30 Nov 10:16 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "१२ बजे १२ समाचार : सुकुमबासीमाथि अत्याचार, सरकारको कार्यशैलीलाई लिएर रास्वपाभित्र प्रश्न उठ्दै",
+      "title": "मादक पदार्थ सेवन गरी प्रहरीको आँखा छलेर भाग्दै हुनुहुन्छ ? होसियार !",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608448/12-oclock-12-news-questions-are-being-raised-within-the-rashtriya-swayamsevak-sangh-rss-regarding-atrocities-on-squatters-and-the-governments-working-style",
-      "published_at": "2026-11-29T23:59:00+05:45",
+      "url": "https://www.ratopati.com/story/608484/are-you-drunk-and-trying-to-evade-the-police-be-careful",
+      "published_at": "2026-11-30T09:24:07+05:45",
+      "flash": true
+    },
+    {
+      "title": "मन्त्रिपरिषद्को बैठक बस्दै १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608478/cabinet-meeting-underway",
+      "published_at": "2026-11-30T08:37:49+05:45",
+      "flash": false
+    },
+    {
+      "title": "कार्यालयभित्रै तास खेलेको तस्बिर सार्वजनिक भएपछि प्रहरीमाथि विभागीय कारबाही प्रक्रिया सुरु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608477/departmental-action-against-police-begins-after-photo-of-card-game-inside-office-goes-public",
+      "published_at": "2026-11-30T08:34:57+05:45",
+      "flash": false
+    },
+    {
+      "title": "रोहिंग्या नरसंहारसम्बन्धी अन्तर्राष्ट्रिय अदालतको फैसलाविरुद्ध म्यानमारमा राष्ट्रवादीहरूको प्रदर्शन २ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608472/nationalists-protest-in-myanmar-against-international-court-of-justice-ruling-on-rohingya-genocide",
+      "published_at": "2026-11-30T07:37:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "दक्षिणपन्थी दल बहुमततर्फ उन्मुख, स्पेनका प्रधानमन्त्री सान्चेजद्वारा चुनावमा हार स्वीकार",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608463/right-wing-party-heads-for-majority-spanish-pm-sanchez-admits-election-defeat",
+      "published_at": "2026-11-30T06:33:48+05:45",
+      "flash": false
+    },
+    {
+      "title": "पशुचौपाया गुमाएका भोजपुरका किसानलाई राहत, आवेदन माग",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608458/relief-for-bhojpur-farmers-who-lost-livestock-applications-sought",
+      "published_at": "2026-11-30T06:02:43+05:45",
+      "flash": false
+    },
+    {
+      "title": "सात सय वर्ष पुरानो मार्फाको साँघुरो गल्लीमा रमाउँदै पर्यटक, छायाङ्कन गन्तव्यसमेत बन्दै",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608455/tourists-enjoy-the-narrow-streets-of-700-year-old-marfa-which-is-also-becoming-a-filming-destination",
+      "published_at": "2026-11-30T05:53:05+05:45",
+      "flash": false
+    },
+    {
+      "title": "राजापुरमा मिनी ट्रकको ठक्करबाट एकको मृत्यु, पूर्वसांसद शान्ति चौधरीसहित तीन घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608452/one-killed-three-injured-including-former-mp-shanti-chaudhary-in-mini-truck-accident-in-rajapur",
+      "published_at": "2026-11-30T05:45:03+05:45",
+      "flash": false
+    },
+    {
+      "title": "चार प्रदेशको हिमाली भेगमा हल्का हिमपात र वर्षाको सम्भावना",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/608450/light-snowfall-and-rain-likely-in-mountainous-regions-of-four-provinces",
+      "published_at": "2026-11-30T05:38:51+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -28,8 +84,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 1
+      "flash": 2,
+      "recent": 13
     },
     "Kathmandu Post": {
       "ok": true,
@@ -39,7 +95,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 5,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

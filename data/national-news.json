@@ -1,63 +1,49 @@
 {
-  "generated_at": "2026-12-01T12:30:24.727740+05:45",
-  "updated_at_npt": "01 Dec 12:30 NPT",
+  "generated_at": "2026-12-02T09:25:36.804730+05:45",
+  "updated_at_npt": "02 Dec 09:25 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "इनमको मोबाइल प्रधानमन्त्रीका सल्लाहकारको घरमा पुर्‍याएकोबारे सांसदहरूले भने, ‘यो राजनीतिक हस्तक्षेप हो’",
+      "title": "विमानस्थलमा बढी भाडा असुल्ने ट्याक्सी र राइड सेयरिङविरुद्ध कारबाही सुरु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608770/mps-say-this-is-political-interference-after-inams-mobile-phone-was-taken-to-the-prime-ministers-advisors-house",
-      "published_at": "2026-12-01T12:04:06+05:45",
+      "url": "https://www.ratopati.com/story/608992/action-initiated-against-taxis-and-ride-sharing-companies-charging-high-fares-at-the-airport",
+      "published_at": "2026-12-02T09:03:16+05:45",
       "flash": true
     },
     {
-      "title": "भोटेकोशी बाढीपछि फड्के पुल बन्यो स्थानीयको जीवनरेखा (तस्बिरहरू)",
+      "title": "दक्षिणी क्यालिफोर्नियामा भीषण वर्षापछि बाढी, उद्धार कार्य जारी; ८० लाखभन्दा बढी जोखिममा",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608761/after-the-bhotekoshi-flood-the-floating-bridge-became-a-lifeline-for-locals-photos",
-      "published_at": "2026-12-01T11:41:39+05:45",
+      "url": "https://www.ratopati.com/story/608991/flooding-after-heavy-rains-in-southern-california-rescue-efforts-underway-more-than-8-million-at-risk",
+      "published_at": "2026-12-02T09:00:08+05:45",
       "flash": true
     },
     {
-      "title": "संसदीय समितिको प्रभावकारिताबारे रास्वपामा छलफल २ घण्टा अगाडि",
+      "title": "भोटेकोशी बाढीले क्षतिग्रस्त जलविद्युत् आयोजनाको पुनर्निर्माण अन्योलमा",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608740/discussion-in-the-rsvp-on-the-effectiveness-of-parliamentary-committees",
-      "published_at": "2026-12-01T10:02:46+05:45",
+      "url": "https://www.ratopati.com/story/608980/reconstruction-of-hydropower-project-damaged-by-bhotekoshi-flood-in-doubt",
+      "published_at": "2026-12-02T07:30:10+05:45",
       "flash": false
     },
     {
-      "title": "जेनजी आन्दोलनमा क्षतिग्रस्त पोखराका होटल पुनर्निर्माणकै चरणमा (तस्बिरहरू)",
+      "title": "भीमदत्त राजमार्गअन्तर्गत बुढीतोला खण्ड तीन वर्ष बित्दा पनि कालोपत्रे भएन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608737/hotels-in-pokhara-damaged-in-genji-movement-in-the-process-of-reconstruction-photos",
-      "published_at": "2026-12-01T09:28:37+05:45",
+      "url": "https://www.ratopati.com/story/608976/budhitola-section-of-bhimdatta-highway-not-blacktopped-even-after-three-years",
+      "published_at": "2026-12-02T07:00:00+05:45",
       "flash": false
     },
     {
-      "title": "दुर्गम निशेलढोरमा विद्युत् पुग्ने आश",
+      "title": "आज तीन वटा संसदीय समितिको बैठक बस्दै, यस्ता छन् कार्यसूची",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608735/hope-for-electricity-to-reach-remote-nisheldhor",
-      "published_at": "2026-12-01T09:24:20+05:45",
-      "flash": false
-    },
-    {
-      "title": "पर्यटकीय गन्तव्य बन्दै नरपानी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608734/narpani-becoming-a-tourist-destination",
-      "published_at": "2026-12-01T09:13:58+05:45",
-      "flash": false
-    },
-    {
-      "title": "एड्सका कारण हुने मृत्युदरमा ७५ प्रतिशतले कमी, सन् २०२५ मा ५६९ जनाको मृत्यु ५ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/608719/aids-related-mortality-rate-reduced-by-75-percent-569-deaths-in-2025",
-      "published_at": "2026-12-01T06:59:34+05:45",
+      "url": "https://www.ratopati.com/story/608978/three-parliamentary-committees-are-meeting-today-here-is-the-agenda",
+      "published_at": "2026-12-02T06:46:25+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -71,7 +57,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 2,
-      "recent": 8
+      "recent": 5
     },
     "Kathmandu Post": {
       "ok": true,
@@ -81,7 +67,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

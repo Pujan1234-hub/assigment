@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:57:38.858336Z",
+  "generated_at": "2026-12-03T18:00:35.590475Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -12,7 +12,7 @@
   "sources": {
     "RONB Post": {
       "ok": true,
-      "items": 1
+      "items": 0
     },
     "Radio Nepal": {
       "ok": true,
@@ -23,12 +23,5 @@
       "items": 0
     }
   },
-  "items": [
-    {
-      "title": "भोटेकोशी बाढीमा बेपत्ता ३ हजार ९१५ जना मृतक घोषणा",
-      "url": "https://www.ronbpost.com/2026/12/21959/",
-      "published_at": "2026-12-02T15:40:07Z",
-      "source": "RONB Post"
-    }
-  ]
+  "items": []
 }

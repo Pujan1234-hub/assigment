@@ -1,49 +1,91 @@
 {
-  "generated_at": "2026-12-03T08:56:03.606382+05:45",
-  "updated_at_npt": "03 Dec 08:56 NPT",
+  "generated_at": "2026-12-04T10:05:57.023318+05:45",
+  "updated_at_npt": "04 Dec 10:05 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "युक्रेन युद्ध अन्य देशहरूमा पनि फैलिन सक्ने अमेरिकी विदेशमन्त्री रुबियोको चेतावनी",
+      "title": "बाढीपछि तङ्ग्रिन खोज्दै ढुङ्गे, त्रिशूली तर्न झोलुङ्गे पुलको सहारा (तस्बिरहरू)",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609240/us-secretary-of-state-rubio-warns-that-the-ukraine-war-could-spread-to-other-countries",
-      "published_at": "2026-12-03T07:07:43+05:45",
+      "url": "https://www.ratopati.com/story/609477/after-the-flood-people-are-trying-to-find-shelter-by-using-a-suspension-bridge-to-cross-the-rocks-and-tridents-photos",
+      "published_at": "2026-12-04T09:58:06+05:45",
+      "flash": true
+    },
+    {
+      "title": "नुवाकोटका बाढी प्रभावितलाई सहयोग",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609476/assistance-to-flood-victims-in-nuwakot",
+      "published_at": "2026-12-04T09:44:47+05:45",
+      "flash": true
+    },
+    {
+      "title": "सङ्घीय संसद् सचिवालयको उपसचिव पदमा सिंह बढुवाका लागि सिफारिस",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609471/recommendation-for-promotion-of-singh-to-the-post-of-deputy-secretary-of-the-federal-parliament-secretariat",
+      "published_at": "2026-12-04T09:20:48+05:45",
+      "flash": true
+    },
+    {
+      "title": "नेपाली सेनामा जागिरको अवसर",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609470/job-opportunities-in-the-nepali-army",
+      "published_at": "2026-12-04T09:15:29+05:45",
+      "flash": true
+    },
+    {
+      "title": "‘हवाई मार्गसम्बन्धी समझदारी कार्यान्वयनमा लैजाने समयसीमा पनि स्पष्ट हुनुपर्छ’",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609468/the-timeline-for-implementing-the-air-route-agreement-should-also-be-clear",
+      "published_at": "2026-12-04T09:07:57+05:45",
+      "flash": true
+    },
+    {
+      "title": "पर्सामा अदालतबाट सजाय तोकिएका ११ सहित १३ फरार प्रतिवादी पक्राउ १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609464/13-absconding-defendants-including-11-sentenced-by-court-arrested-in-parsa",
+      "published_at": "2026-12-04T08:35:22+05:45",
       "flash": false
     },
     {
-      "title": "सेनाको मध्यपृतनाअन्तर्गत आज भूतपूर्व सैनिक सम्मेलन हुँदै",
+      "title": "काठमाडौँ र ललितपुरका विभिन्न क्षेत्रमा विद्युत् आपूर्ति कटौती हुने",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609235/ex-servicemens-conference-to-be-held-today-under-the-auspices-of-the-army",
-      "published_at": "2026-12-03T06:24:25+05:45",
+      "url": "https://www.ratopati.com/story/609460/power-supply-to-be-cut-in-various-areas-of-kathmandu-and-lalitpur",
+      "published_at": "2026-12-04T08:11:02+05:45",
       "flash": false
     },
     {
-      "title": "पश्चिमी वायुको आंशिक प्रभाव : आज यी चार प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
+      "title": "बाढीपहिरोले आठ करोडको क्षति",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609234/partial-influence-of-westerly-winds-light-rain-and-snowfall-likely-in-these-four-provinces-today",
-      "published_at": "2026-12-03T06:14:25+05:45",
+      "url": "https://www.ratopati.com/story/609458/floods-and-landslides-cause-damage-worth-rs-80-million",
+      "published_at": "2026-12-04T07:57:13+05:45",
       "flash": false
     },
     {
-      "title": "तिलिचो पुग्न नसक्ने पर्यटकको वैकल्पिक गन्तव्य बन्दै किचो ताल (आइसलेक)",
+      "title": "महिलाको स्वास्थ्य जोखिम घटाउने गरी काम गर्न निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609230/kicho-lake-ice-lake-is-becoming-an-alternative-destination-for-tourists-who-cannot-reach-tilicho",
-      "published_at": "2026-12-03T05:35:51+05:45",
+      "url": "https://www.ratopati.com/story/609457/instructions-to-work-to-reduce-health-risks-for-women",
+      "published_at": "2026-12-04T07:44:45+05:45",
       "flash": false
     },
     {
-      "title": "बन्दीपुर–छिम्केश्वरीलाई पर्यटन सर्किटका रूपमा विकास गर्ने तयारी",
+      "title": "ईयूको हवाई सुरक्षा सूचीबाट नेपाललाई हटाउन कूटनीतिक र कानुनी पहल तीव्र : मन्त्री पौडेल",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609229/preparations-to-develop-bandipur-chhimkeshwari-as-a-tourism-circuit",
-      "published_at": "2026-12-03T05:32:25+05:45",
+      "url": "https://www.ratopati.com/story/609456/diplomatic-and-legal-initiatives-to-remove-nepal-from-eu-air-safety-list-intensified-minister-poudel",
+      "published_at": "2026-12-04T07:33:51+05:45",
+      "flash": false
+    },
+    {
+      "title": "विदेशका नेपाली स्वास्थ्य विज्ञको सीप स्वदेशमा उपयोग गरिने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609453/skills-of-nepali-health-experts-abroad-will-be-utilized-domestically",
+      "published_at": "2026-12-04T06:59:52+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     },
@@ -56,8 +98,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 6
+      "flash": 7,
+      "recent": 13
     },
     "Kathmandu Post": {
       "ok": true,
@@ -67,7 +109,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 4,
+      "candidates": 7,
       "flash": 0,
       "recent": 0
     }

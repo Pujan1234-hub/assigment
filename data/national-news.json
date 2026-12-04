@@ -1,70 +1,28 @@
 {
-  "generated_at": "2026-12-04T19:40:26.803047+05:45",
-  "updated_at_npt": "04 Dec 19:40 NPT",
+  "generated_at": "2026-12-05T03:37:19.743092+05:45",
+  "updated_at_npt": "05 Dec 03:37 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "सार्वजनिक निकायलाई आर्थिक दायित्व पर्दैमा मध्यस्थको निर्णय ‘सार्वजनिक नीति प्रतिकूल’ नहुने",
+      "title": "अन्नपूर्णका बाढी पहिरो प्रभावितलाई अस्थायी आवास",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609579/if-a-public-body-is-financially-liable-the-arbitrators-decision-will-not-be-contrary-to-public-policy",
-      "published_at": "2026-12-04T19:30:00+05:45",
-      "flash": true
-    },
-    {
-      "title": "जेनजी आन्दोलनका सहिद परिवारलाई रोजगारी दिने ऊर्जामन्त्रीकाे निर्णय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609619/energy-ministers-decision-to-provide-employment-to-the-families-of-genji-movement-martyrs",
-      "published_at": "2026-12-04T19:26:56+05:45",
-      "flash": true
-    },
-    {
-      "title": "तनहुँमा विद्यार्थी र प्रहरीबिच अभियान संवाद कार्यक्रम",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609594/campaign-dialogue-program-between-students-and-police-in-tanahun",
-      "published_at": "2026-12-04T17:45:39+05:45",
+      "url": "https://www.ratopati.com/story/609653/temporary-housing-for-those-affected-by-floods-and-landslides-in-annapurna",
+      "published_at": "2026-12-04T22:20:43+05:45",
       "flash": false
     },
     {
-      "title": "अध्यादेशको दोहोरो दबाबमा राष्ट्रपति, ‘पकेट भिटो’ अभ्यासको आशंका !",
+      "title": "स्वदेशी फूलको प्रवर्द्धनमा सघाउने सुरक्षा पदाधिकारी सम्मानित",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609573/president-under-double-pressure-from-ordinance-fears-of-pocket-veto-exercise",
-      "published_at": "2026-12-04T17:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "६. अदालतको आदेशले राप्रपामा हलचल : तोकिएको मितिमा महाधिवेशन हुन्छ ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609566/court-order-creates-uproar-in-rpp-will-the-general-convention-be-held-on-the-scheduled-date",
-      "published_at": "2026-12-04T16:10:05+05:45",
-      "flash": false
-    },
-    {
-      "title": "महाकाली पुल : वर्षामा क्षति जोगाउन गुहार, हिउँदमा भएन कामको सुरसार",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609555/mahakali-bridge-help-needed-to-prevent-damage-during-rains-work-not-done-in-winter",
-      "published_at": "2026-12-04T15:39:36+05:45",
-      "flash": false
-    },
-    {
-      "title": "४. उच्च अदालतकाे आदेशले रोकियो राप्रपाको महाधिवेशन प्रक्रिया",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609548/rpps-general-convention-process-halted-by-high-court-order",
-      "published_at": "2026-12-04T15:13:22+05:45",
-      "flash": false
-    },
-    {
-      "title": "स्वास्थ्य सेवा सुधार गर्न प्रदेश सरकार प्रतिबद्ध : मुख्यमन्त्री आचार्य",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609536/provincial-government-committed-to-improving-health-services-chief-minister-acharya",
-      "published_at": "2026-12-04T14:23:43+05:45",
+      "url": "https://www.ratopati.com/story/609651/security-official-honored-for-helping-promote-indigenous-flowers",
+      "published_at": "2026-12-04T21:46:00+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -77,8 +35,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 8
+      "flash": 0,
+      "recent": 2
     },
     "Kathmandu Post": {
       "ok": true,

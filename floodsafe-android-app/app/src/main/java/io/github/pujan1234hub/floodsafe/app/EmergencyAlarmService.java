@@ -115,8 +115,9 @@ public final class EmergencyAlarmService extends Service {
                         .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                     .setTransferMode(AudioTrack.MODE_STATIC)
                     .setBufferSizeInBytes(samples.length * 2).build();
-            if (audio.getState() != AudioTrack.STATE_INITIALIZED
-                    || audio.write(samples,0,samples.length) != samples.length)
+            if (audio.getState() == AudioTrack.STATE_UNINITIALIZED
+                    || audio.write(samples,0,samples.length) != samples.length
+                    || audio.getState() != AudioTrack.STATE_INITIALIZED)
                 throw new IllegalStateException("Alarm audio unavailable");
             // Static PCM data is 29 seconds and is never looped. The native
             // playback therefore runs out even if the Java timer is delayed.

@@ -1,56 +1,21 @@
 {
-  "generated_at": "2026-12-05T18:00:41.163544+05:45",
-  "updated_at_npt": "05 Dec 18:00 NPT",
+  "generated_at": "2026-12-06T02:26:35.312057+05:45",
+  "updated_at_npt": "06 Dec 02:26 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "यस्ता छन् आज बसेकाे मन्त्रिपरिषद् बैठकका निर्णय",
+      "title": "मोटरसाइकल दुर्घटनामा एक युवकको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609783/these-are-the-decisions-of-todays-cabinet-meeting",
-      "published_at": "2026-12-05T17:58:12+05:45",
-      "flash": true
-    },
-    {
-      "title": "लगानी सहजीकरणसम्बन्धी अध्यादेश जारी गर्न राष्ट्रपतिसमक्ष सिफारिस गर्ने निर्णय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609780/decision-to-recommend-to-the-president-to-issue-an-ordinance-on-investment-facilitation",
-      "published_at": "2026-12-05T17:21:11+05:45",
-      "flash": true
-    },
-    {
-      "title": "अदालतको आदेशले पूर्वनिर्धारित महाधिवेशनलाई असर पर्दैन : राजेन्द्र लिङ्देन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609779/court-order-will-not-affect-the-scheduled-general-convention-rajendra-lingden",
-      "published_at": "2026-12-05T17:10:31+05:45",
-      "flash": true
-    },
-    {
-      "title": "१०० दिनको पर्खाइ र चिसोको त्रास : देवीघाटका बाढीपीडित पुरिएकै घर खोस्रन थाले",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609769/100-days-of-waiting-and-fear-of-cold-flood-victims-of-devighat-begin-to-dig-up-their-buried-houses",
-      "published_at": "2026-12-05T17:00:00+05:45",
+      "url": "https://www.ratopati.com/story/609812/a-young-man-died-in-a-motorcycle-accident",
+      "published_at": "2026-12-05T22:46:32+05:45",
       "flash": false
     },
     {
-      "title": "स्वास्थ्य क्षेत्रलाई लगानीको प्रमुख गन्तव्य बनाउन उपेन्द्र महतोको आग्रह ३ घण्टा अगाडि",
+      "title": "दाङमा बस र मोटरसाइकल ठोक्किँदा तीन जना घाइते",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609754/upendra-mahato-urges-to-make-health-sector-a-major-investment-destination",
-      "published_at": "2026-12-05T14:51:29+05:45",
-      "flash": false
-    },
-    {
-      "title": "एक बेपत्ताका पिताका सम्झनाहरु–२",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609735/memories-of-a-father-of-a-disappeared-person-2",
-      "published_at": "2026-12-05T14:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "बुधबारे हटियामा ‘देवी ड्रिम पार्क’ निर्माण नगर्न उच्च अदालत इलामको अन्तरिम आदेशलाई निरन्तरता",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609732/ilam-high-courts-interim-order-to-stop-construction-of-devi-dream-park-in-hatia-continues",
-      "published_at": "2026-12-05T13:01:56+05:45",
+      "url": "https://www.ratopati.com/story/609807/three-injured-in-dang-bus-motorcycle-collision",
+      "published_at": "2026-12-05T22:16:09+05:45",
       "flash": false
     }
   ],
@@ -70,8 +35,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 4,
-      "recent": 8
+      "flash": 0,
+      "recent": 3
     },
     "Kathmandu Post": {
       "ok": true,
@@ -80,8 +45,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": false,
-      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Read timed out. (read timeout=12)",
+      "ok": true,
+      "candidates": 7,
       "flash": 0,
       "recent": 0
     }

@@ -95,6 +95,7 @@ final class EmergencyDangerAlerts {
             SharedPreferences.Editor edit = prefs.edit()
                     .putBoolean(PREFIX + id, decision.state.active)
                     .putLong("time:" + id, decision.state.observedAt)
+                    .putString("stage:" + id, decision.state.lastStage.name())
                     .putLong("alarmLevel:" + id, Double.doubleToRawLongBits(decision.state.lastAlarmLevel))
                     .putString("name:" + id, name)
                     .putLong("level:" + id, Double.doubleToRawLongBits(level));
@@ -115,9 +116,13 @@ final class EmergencyDangerAlerts {
     }
 
     private static EmergencyDangerPolicy.State load(SharedPreferences prefs, String id) {
-        return new EmergencyDangerPolicy.State(prefs.getBoolean(PREFIX + id, false),
+        boolean active=prefs.getBoolean(PREFIX+id,false);
+        EmergencyDangerPolicy.Stage stage;
+        try{stage=EmergencyDangerPolicy.Stage.valueOf(prefs.getString("stage:"+id,active?"DANGER":"UNKNOWN"));}
+        catch(IllegalArgumentException e){stage=active?EmergencyDangerPolicy.Stage.DANGER:EmergencyDangerPolicy.Stage.UNKNOWN;}
+        return new EmergencyDangerPolicy.State(active,
                 prefs.getLong("time:" + id, 0L), Double.longBitsToDouble(
-                prefs.getLong("alarmLevel:" + id, Double.doubleToRawLongBits(Double.NaN))));
+                prefs.getLong("alarmLevel:" + id, Double.doubleToRawLongBits(Double.NaN))),stage);
     }
     private static boolean hasActive(SharedPreferences prefs) {
         for (Map.Entry<String, ?> entry : prefs.getAll().entrySet())

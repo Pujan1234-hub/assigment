@@ -9,6 +9,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import androidx.webkit.WebViewAssetLoader;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -18,11 +20,11 @@ import android.widget.TextView;
 
 /**
  * Separate NASA GIBS precipitation and LHASA map.
- * Uses the already maintained PJBUILTS NASA satellite page; it DOES NOT replace
+ * Bundles the NASA satellite page in APK assets; it DOES NOT replace
  * the native DHM/BIPAD river map. Online imagery and internet are required.
  */
 public final class FloodSafeNasaSatelliteActivity extends Activity {
-    private static final String NASA_URL="https://pjbuilts.com/floodsafe-nepal/monitor/satellite.html";
+    private static final String NASA_URL="https://appassets.androidplatform.net/assets/floodsafe-nepal/nasa-local/satellite.html";
     private WebView browser;
     private boolean expanded=false;
     private boolean english;
@@ -72,13 +74,20 @@ public final class FloodSafeNasaSatelliteActivity extends Activity {
         opts.setAllowFileAccess(false);opts.setAllowContentAccess(false);
         opts.setGeolocationEnabled(false);
         opts.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        final WebViewAssetLoader assetLoader=new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
         browser.setWebViewClient(new WebViewClient(){
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest request){
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
                 Uri u=r.getUrl();
                 if(!r.isForMainFrame())return false;
-                if("https".equals(u.getScheme())&&"pjbuilts.com".equalsIgnoreCase(u.getHost())
-                   &&u.getPath()!=null&&u.getPath().startsWith("/floodsafe-nepal/monitor/"))return false;
-                startActivity(new Intent(Intent.ACTION_VIEW,u));
+                if("https".equals(u.getScheme())&&"appassets.androidplatform.net".equalsIgnoreCase(u.getHost())
+                   &&u.getPath()!=null&&u.getPath().startsWith("/assets/floodsafe-nepal/nasa-local/"))return false;
+                if("https".equals(u.getScheme())){
+                    try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception ignored){}
+                }
                 return true;
             }
         });
@@ -86,8 +95,8 @@ public final class FloodSafeNasaSatelliteActivity extends Activity {
         root.addView(browser,new LinearLayout.LayoutParams(-1,0,1));
         SafeInsets.apply(root);
         setContentView(root);
-        if(savedInstanceState!=null)browser.restoreState(savedInstanceState);
-        else browser.loadUrl(NASA_URL);
+        // Always start from the packaged page, not an old remote 404 history.
+        browser.loadUrl(NASA_URL+"?lang="+(english?"en":"ne"));
     }
     @Override protected void onSaveInstanceState(Bundle out){
         if(browser!=null)browser.saveState(out);

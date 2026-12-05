@@ -1,28 +1,35 @@
 {
-  "generated_at": "2026-12-05T03:37:19.743092+05:45",
-  "updated_at_npt": "05 Dec 03:37 NPT",
+  "generated_at": "2026-12-05T09:01:07.305727+05:45",
+  "updated_at_npt": "05 Dec 09:01 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "अन्नपूर्णका बाढी पहिरो प्रभावितलाई अस्थायी आवास",
+      "title": "स्ट्रेट अफ हर्मुज नजिकै अमेरिकी एफ–१६ लडाकु विमान दुर्घटना, पाइलटको सकुशल उद्धार",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609653/temporary-housing-for-those-affected-by-floods-and-landslides-in-annapurna",
-      "published_at": "2026-12-04T22:20:43+05:45",
+      "url": "https://www.ratopati.com/story/609684/us-f-16-fighter-jet-crashes-near-strait-of-hormuz-pilot-rescued-safely",
+      "published_at": "2026-12-05T08:29:38+05:45",
+      "flash": true
+    },
+    {
+      "title": "आज र भोलि उपत्यकाका यी क्षेत्रमा विद्युत् आपूर्ति कटौती हुने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/609675/power-supply-to-be-cut-in-these-areas-of-the-kathmandu-valley-today-and-tomorrow",
+      "published_at": "2026-12-05T06:44:44+05:45",
       "flash": false
     },
     {
-      "title": "स्वदेशी फूलको प्रवर्द्धनमा सघाउने सुरक्षा पदाधिकारी सम्मानित",
+      "title": "पश्चिमी वायुको प्रभाव : आज यी पाँच प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609651/security-official-honored-for-helping-promote-indigenous-flowers",
-      "published_at": "2026-12-04T21:46:00+05:45",
+      "url": "https://www.ratopati.com/story/609672/impact-of-westerly-winds-light-rain-and-snowfall-likely-in-these-five-provinces-today",
+      "published_at": "2026-12-05T06:10:12+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -35,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 2
+      "flash": 1,
+      "recent": 3
     },
     "Kathmandu Post": {
       "ok": true,

@@ -166,12 +166,47 @@ class Monitor:
         self.live=os.getenv("FLOODSAFE_QUAKE_SEND","0")=="1"
         self.topic=os.getenv("FLOODSAFE_QUAKE_TOPIC","floodsafe-earthquake-v101-internal")
         self.creds=None
-        if self.live:
-            # Use credentials provided through the host secret manager, never commit them.
-            from google.oauth2 import service_account
-            self.creds=service_account.Credentials.from_service_account_info(
-                json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"]),
-                scopes=["https://www.googleapis.com/auth/firebase.messaging"])
+        self.fcm_validated=False
+        raw=os.getenv("FIREBASE_SERVICE_ACCOUNT","").strip()
+        if self.topic!="floodsafe-earthquake-v101-internal":
+            raise ValueError("This staging worker is restricted to its internal topic")
+        if raw:
+            try:
+                from google.oauth2 import service_account
+                self.creds=service_account.Credentials.from_service_account_info(
+                    json.loads(raw),scopes=["https://www.googleapis.com/auth/firebase.messaging"])
+                if self.creds.project_id!="floodsafe-nepal":
+                    raise ValueError("Wrong Firebase project")
+            except Exception:
+                self.creds=None
+                LOG.error("Firebase credential could not be initialized; details withheld")
+        if not self.creds:LOG.warning("FCM credentials unavailable; public and internal delivery disabled")
+        if self.live and self.creds is None:
+            raise ValueError("Cannot enable sending without a valid staging credential")
+        LOG.info("Earthquake worker mode: %s", "INTERNAL TOPIC ONLY" if self.live else "DRY RUN / NO DELIVERY")
+    async def validate_fcm(self,session):
+        if self.creds is None:return False
+        try:
+            from google.auth.transport.requests import Request
+            if not self.creds.valid:await asyncio.to_thread(self.creds.refresh,Request())
+            # validate_only never delivers a message. Old timestamp also fails
+            # the Android freshness guard, even if a payload were accidentally replayed.
+            data={"kind":"earthquake_v101","event_id":"validation-only","source":"USGS","source_id":"validation-only",
+                  "occurred_at":"0","lat":"27.7172","lon":"85.3240","magnitude":"4.5","depth_km":"10",
+                  "mmi":"","epicentre":"SYNTHETIC VALIDATION ONLY","catalogue_only":"true"}
+            payload={"validate_only":True,"message":{"topic":self.topic,"data":data,"android":{"priority":"high","ttl":"300s"}}}
+            url=f"https://fcm.googleapis.com/v1/projects/{self.creds.project_id}/messages:send"
+            async with session.post(url,json=payload,headers={"Authorization":"Bearer "+self.creds.token}) as response:
+                self.fcm_validated=response.status==200
+                LOG.info("FCM validate-only HTTP %s; no notification delivered",response.status)
+        except Exception:
+            self.fcm_validated=False
+            LOG.warning("FCM validation unavailable; no notification delivered")
+        return self.fcm_validated
+    async def fcm_health(self,session):
+        while True:
+            await self.validate_fcm(session)
+            await asyncio.sleep(300)
     def accept(self,e):
         if valid(e,self.polygon,int(time.time())):
             eid,fresh=self.store.ingest(e)
@@ -197,6 +232,7 @@ class Monitor:
                     for row in (result or {}).get("features",[]):
                         try:self.accept(normalize_geo(row,source))
                         except (KeyError,TypeError,ValueError,IndexError):continue
+                LOG.info("%s catalogue fetch succeeded",source)
                 delay=interval
             except Exception:
                 LOG.exception("%s source temporarily unavailable",source)
@@ -207,6 +243,7 @@ class Monitor:
         while True:
             try:
                 async with session.ws_connect(EMSC_WS,heartbeat=15,receive_timeout=90) as ws:
+                    LOG.info("EMSC websocket connected")
                     delay=5
                     async for msg in ws:
                         if msg.type!=aiohttp.WSMsgType.TEXT:continue
@@ -229,6 +266,8 @@ class Monitor:
                     if not self.live:
                         LOG.info("DRY RUN: would send %s (%s)",eid,e.source)
                         self.store.delivered(eid);continue
+                    if not self.fcm_validated:
+                        continue
                     from google.auth.transport.requests import Request
                     if not self.creds.valid:await asyncio.to_thread(self.creds.refresh,Request())
                     data={"kind":"earthquake_v101","event_id":eid,"source":e.source,"source_id":e.source_id,
@@ -250,7 +289,7 @@ async def main():
     monitor=Monitor(Store(os.getenv("FLOODSAFE_QUAKE_DB","quake-state.sqlite3")),polygon)
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=25),
         headers={"User-Agent":"FloodSafeNepal/1.0.1 (pjbuilts.com; post-event catalogue)"}) as session:
-        jobs=[monitor.poll(session,"USGS",60),monitor.poll(session,"EMSC",300),monitor.websocket(session),monitor.dispatch(session)]
+        jobs=[monitor.poll(session,"USGS",60),monitor.poll(session,"EMSC",300),monitor.websocket(session),monitor.dispatch(session),monitor.fcm_health(session)]
         # NEMRC does not publish a documented automation cadence. Enable only
         # when operator has confirmed permission/rate with the provider.
         if os.getenv("NEMRC_POLL_ENABLED","0")=="1":

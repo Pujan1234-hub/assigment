@@ -37,7 +37,9 @@ public final class FloodSafeMessagingService extends FirebaseMessagingService {
 
     @Override public void onMessageReceived(RemoteMessage message) {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
-        Map<String,String> data=message.getData(); boolean riverAlert="river_alert".equals(data.get("kind")); boolean serviceNotice="app_notice".equals(data.get("kind")); acceptedRiverDistanceKm=Double.NaN; acceptedByRiverGeometry=false; if(riverAlert&&!acceptNearbyRiver(data))return;
+        Map<String,String> data=message.getData();
+        if("earthquake_v101".equals(data.get("kind"))){NepalEarthquakeAlerts.fromPush(this,data);return;}
+        boolean riverAlert="river_alert".equals(data.get("kind")); boolean serviceNotice="app_notice".equals(data.get("kind")); acceptedRiverDistanceKm=Double.NaN; acceptedByRiverGeometry=false; if(riverAlert&&!acceptNearbyRiver(data))return;
         if(riverAlert && "danger".equals(safe(data.get("stage")))) {
             // Never play from an unverified or delayed push payload. Recheck official data.
             try {

@@ -27,7 +27,7 @@ final class NewsFeedParser {
         JSONArray items=findArray(response);
         if(items==null)return out;
         Set<String> dedup=new HashSet<>();
-        for(int i=0;i<items.length()&&out.size()<15;i++){
+        for(int i=0;i<items.length();i++){
             JSONObject row=items.optJSONObject(i);
             if(row==null)continue;
             String title=value(row,"title","headline","heading","text","name");
@@ -42,16 +42,27 @@ final class NewsFeedParser {
             long timestamp=parseTime(value(row,"published_at","publishedAt","published","published_on","publishedOn","pubDate","created_at","createdAt","date","timestamp","time"));
             if(timestamp<=0 || timestamp>now+5L*60L*1000L || now-timestamp>RECENT_MS)continue;
             // Missing or stale timestamps are never eligible for the strictly live 30m news panel.
-            String key=url.toLowerCase(Locale.ROOT).trim();
+            String key=url.split("#",2)[0].trim();
             if(!dedup.add(key))continue;
             out.add(new Item(title,source,url,timestamp));
         }
         out.sort((a,b)->Long.compare(b.at,a.at));
-        return out;
+        return out.size()>15?new ArrayList<>(out.subList(0,15)):out;
     }
     static boolean hasAvailableSource(JSONObject o){
         JSONArray checks=o.optJSONArray("sourceChecks");
-        if(checks==null)return findArray(o)!=null;
+        if(checks==null){
+            JSONObject sources=o.optJSONObject("sources");
+            if(sources!=null){
+                for(java.util.Iterator<String> it=sources.keys();it.hasNext();){
+                    JSONObject source=sources.optJSONObject(it.next());
+                    if(source!=null&&source.optBoolean("ok",false))return true;
+                }
+                return false;
+            }
+            if("error".equalsIgnoreCase(o.optString("status")))return false;
+            return findArray(o)!=null;
+        }
         for(int i=0;i<checks.length();i++){JSONObject c=checks.optJSONObject(i);if(c!=null&&c.optBoolean("available"))return true;}
         return false;
     }

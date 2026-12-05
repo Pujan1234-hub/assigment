@@ -37,6 +37,16 @@ public class EmergencyDangerPolicyTest {
         assertFalse(d.state.active); assertEquals(Action.ALL_CLEAR, d.action);
         assertEquals(Action.ALARM, observe(d.state, Stage.DANGER, NOW, 5.0).action);
     }
+    @Test public void renewedDangerRearmsWithoutPrematureClear() {
+        Decision d=observe(danger(),Stage.WARNING,NOW-2000,4.90);
+        assertTrue(d.state.active);
+        assertEquals(Action.NONE,d.action);
+        State restored=new State(d.state.active,d.state.observedAt,d.state.lastAlarmLevel,d.state.lastStage);
+        d=observe(restored,Stage.DANGER,NOW-1000,5.0);
+        assertEquals(Action.ALARM,d.action);
+        assertTrue(d.state.active);
+        assertEquals(Action.NONE,observe(d.state,Stage.DANGER,NOW-1000,5.0).action);
+    }
     @Test public void outsideRadiusAndMissingWaterDoNotStartAlarm() {
         State s = State.initial();
         assertEquals(Action.NONE, evaluate(s, Stage.DANGER, true, false, NOW, NOW, 5.0).action);

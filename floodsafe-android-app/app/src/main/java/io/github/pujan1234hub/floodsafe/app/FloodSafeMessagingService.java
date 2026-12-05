@@ -38,12 +38,22 @@ public final class FloodSafeMessagingService extends FirebaseMessagingService {
     @Override public void onMessageReceived(RemoteMessage message) {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         Map<String,String> data=message.getData(); boolean riverAlert="river_alert".equals(data.get("kind")); boolean serviceNotice="app_notice".equals(data.get("kind")); acceptedRiverDistanceKm=Double.NaN; acceptedByRiverGeometry=false; if(riverAlert&&!acceptNearbyRiver(data))return;
+        if(riverAlert && "danger".equals(safe(data.get("stage")))) {
+            // Never play from an unverified or delayed push payload. Recheck official data.
+            try {
+                SharedPreferences monitor=getSharedPreferences(RainAlertWorker.PREFS,Context.MODE_PRIVATE);
+                double lat=Double.longBitsToDouble(monitor.getLong("lat",Double.doubleToRawLongBits(Double.NaN)));
+                double lon=Double.longBitsToDouble(monitor.getLong("lon",Double.doubleToRawLongBits(Double.NaN)));
+                EmergencyDangerAlerts.observeFeed(this,OfficialStationFeeds.rivers(),lat,lon);
+            } catch(Exception ignored) { }
+            return;
+        }
         String title="FloodSafe Nepal alert",body="Open FloodSafe Nepal for current official information.";
         if(message.getNotification()!=null){if(message.getNotification().getTitle()!=null)title=message.getNotification().getTitle();if(message.getNotification().getBody()!=null)body=message.getNotification().getBody();}
         if(data.containsKey("title"))title=data.get("title");if(data.containsKey("body"))body=data.get("body");
         if(riverAlert&&Double.isFinite(acceptedRiverDistanceKm)){String stage=safe(data.get("stage")),river=safe(data.get("river_name")),level=safe(data.get("water_level"));title="danger".equals(stage)?"🚨 नजिकको नदी खतरा चेतावनी":"⚠️ नजिकको नदी चेतावनी";body=(river.isEmpty()?"Official river station":river)+" • "+String.format(Locale.US,"%.1f km",acceptedRiverDistanceKm)+(acceptedByRiverGeometry?" नदी किनारबाट":"")+(level.isEmpty()?"":" • "+level+" m")+" • BIPAD/DHM official";}
         NotificationManager manager=getSystemService(NotificationManager.class);if(manager==null)return;
-        boolean dangerAlarm=riverAlert&&"danger".equals(safe(data.get("stage")))&&acceptedByRiverGeometry&&Double.isFinite(acceptedRiverDistanceKm)&&acceptedRiverDistanceKm<=2d&&confirmCurrentDanger(data);
+        boolean dangerAlarm=false; // danger handled above by the shared dispatcher
         String alertChannel=FloodSafeSounds.channel(this,dangerAlarm,riverAlert);
         Intent launch=new Intent(this, NativeFullActivity.class).putExtra(NativeFullActivity.EXTRA_OPEN_HOME,true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);PendingIntent open=PendingIntent.getActivity(this,0,launch,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);android.app.Notification.Builder builder=Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,alertChannel):new android.app.Notification.Builder(this);android.app.Notification notification=builder.setSmallIcon(R.drawable.ic_floodsafe).setContentTitle(title).setContentText(body).setStyle(new android.app.Notification.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(open).build();manager.notify((int)(System.currentTimeMillis()&0x7fffffff),notification);
     }
@@ -78,6 +88,7 @@ public final class FloodSafeMessagingService extends FirebaseMessagingService {
         String stage=safe(data.get("stage"));if(!("warning".equals(stage)||"danger".equals(stage)))return false;
         String observed=first(data,"measurement_time","measured_at","observed_at","observation_time","water_level_on","timestamp");long measuredAt=parseTime(observed),now=System.currentTimeMillis();if(measuredAt<=0L||now-measuredAt>MAX_RIVER_AGE_MS||measuredAt-now>FUTURE_TOLERANCE_MS)return false;
         String stationId=safe(data.get("station_id"));if(stationId.isEmpty())return false;
+        if("danger".equals(stage)){acceptedRiverDistanceKm=distance;return true;} // central observation-time dedupe
         double currentLevel=number(data.get("water_level"));SharedPreferences guard=getSharedPreferences(PUSH_PREFS,Context.MODE_PRIVATE);String key="river_"+Integer.toHexString(stationId.hashCode()),previousStage=guard.getString(key+"_stage","");double previousLevel=Double.longBitsToDouble(guard.getLong(key+"_level",Double.doubleToRawLongBits(Double.NaN)));long previousAt=guard.getLong(key+"_at",0L);boolean stageChanged=!stage.equals(previousStage),escalated="danger".equals(stage)&&!"danger".equals(previousStage),materiallyRisen=Double.isFinite(currentLevel)&&Double.isFinite(previousLevel)&&currentLevel>=previousLevel+MATERIAL_RISE_METRES;long repeatAfter="danger".equals(stage)?DANGER_REPEAT_MS:WARNING_REPEAT_MS;boolean cooldownExpired=previousAt<=0L||now-previousAt>=repeatAfter;if(!stageChanged&&!materiallyRisen&&!cooldownExpired)return false;if(!escalated&&"warning".equals(stage)&&"danger".equals(previousStage)&&!materiallyRisen&&!cooldownExpired)return false;SharedPreferences.Editor edit=guard.edit().putString(key+"_stage",stage).putLong(key+"_at",now);if(Double.isFinite(currentLevel))edit.putLong(key+"_level",Double.doubleToRawLongBits(currentLevel));edit.apply();acceptedRiverDistanceKm=distance;return true;
     }
 

@@ -1,0 +1,76 @@
+name: FloodSafe v1.0.1 native preflight (no APK or AAB)
+on:
+  push:
+    branches: [dev/floodsafe-v101-emergency-complete]
+    paths:
+      - 'floodsafe-android-app/**'
+      - '.github/workflows/floodsafe-emergency-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/dev/floodsafe-v101-emergency-complete'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install Android platform
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+      - name: Prepare original package metadata for preflight
+        run: |
+          sed -i "s/applicationId 'io.github.pujan1234hub.floodsafe.app'/applicationId 'com.pjbuilts.floodsafenepal'/" floodsafe-android-app/app/build.gradle
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('floodsafe-android-app/app/google-services.json')
+          j=json.loads(p.read_text())
+          for client in j['client']:
+              client['client_info']['android_client_info']['package_name']='com.pjbuilts.floodsafenepal'
+          p.write_text(json.dumps(j,indent=2))
+          PY
+      - name: Unit tests and lint only
+        run: gradle -p floodsafe-android-app :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace
+      - name: Preserve preflight reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloodSafe-v101-preflight-reports
+          path: |
+            floodsafe-android-app/app/build/test-results/testReleaseUnitTest/
+            floodsafe-android-app/app/build/reports/lint-results-release.*
+          if-no-files-found: warn
+  news_probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only live source probe
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          endpoints={
+              'PJBUILTS news':'https://pjbuilts.com/api/floodsafe-news',
+              'Supabase news':'https://camkoacuokffryyrygda.supabase.co/functions/v1/news-live-three',
+              'GitHub news snapshot':'https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/data/floodsafe-news.json',
+              'DHM advisory relay':'https://pjbuilts.com/api/floodsafe-official-weather',
+              'Independent advisory fallback':'https://nirajbhusal.github.io/gati-alerts/data/alerts.json'
+          }
+          for name,url in endpoints.items():
+              try:
+                  req=urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'FloodSafeNepal-Preflight/1.0.1'})
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      data=json.loads(r.read(2_000_001))
+                      items=data.get('items',data.get('alerts',[]))
+                      print(name,'HTTP',r.status,'status',data.get('status','unspecified'),'items',len(items),'generated',data.get('generated_at',data.get('checkedAt','unknown')))
+              except Exception as e:
+                  print(name,'UNAVAILABLE',type(e).__name__,str(e)[:160])
+          PY

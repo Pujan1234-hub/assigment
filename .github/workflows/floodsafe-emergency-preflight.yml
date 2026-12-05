@@ -38,8 +38,23 @@ jobs:
               client['client_info']['android_client_info']['package_name']='com.pjbuilts.floodsafenepal'
           p.write_text(json.dumps(j,indent=2))
           PY
-      - name: Unit tests and lint only
-        run: gradle -p floodsafe-android-app :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace
+      - name: Unit tests and lint only (retry transient dependency rate limits)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Native preflight attempt $attempt/3"
+            if gradle -p floodsafe-android-app :app:testReleaseUnitTest :app:lintRelease --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/floodsafe-preflight.log"; then
+              exit 0
+            fi
+            if ! grep -Eqi 'status code (429|502|503|504)|HTTP (429|502|503|504)|Too Many Requests' "$RUNNER_TEMP/floodsafe-preflight.log"; then
+              echo "Non-transient compilation, lint or test error: fail without retry"
+              exit 1
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Dependency server temporarily unavailable; retry with backoff"
+            sleep "$((attempt * 60))"
+          done
       - name: Preserve preflight reports
         if: always()
         uses: actions/upload-artifact@v4

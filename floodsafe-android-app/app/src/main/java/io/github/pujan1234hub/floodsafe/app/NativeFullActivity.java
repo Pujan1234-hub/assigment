@@ -253,6 +253,10 @@ public final class NativeFullActivity extends Activity implements LocationListen
             showHomeDashboard();
             if(System.currentTimeMillis()-lastRiverFetchAt>=RIVER_FOREGROUND_REFRESH_MS)refreshRivers();
         }
+        if(i!=null&&i.hasExtra("floodsafe_quake_details")){
+            String details=i.getStringExtra("floodsafe_quake_details");i.removeExtra("floodsafe_quake_details");
+            if(details!=null&&!details.isEmpty())new AlertDialog.Builder(this).setTitle(t("नेपालमा भूकम्प","Earthquake in Nepal")).setMessage(details).setPositiveButton("OK",null).show();
+        }
         consumeSathiIntent(i);
     }
     @Override public void onCreate(Bundle state){
@@ -270,6 +274,7 @@ public final class NativeFullActivity extends Activity implements LocationListen
         initTts();
         setContentView(buildScreen());
         enableMonitoring();
+        FirebaseMessaging.getInstance().subscribeToTopic("floodsafe-earthquake-v101-internal");
         // Live MapLibre map owns the Nepal border-clipped geometry; no static overview map.
         refreshAll();
         requestLocation();

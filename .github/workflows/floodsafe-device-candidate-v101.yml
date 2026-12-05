@@ -1,4 +1,4 @@
-name: FloodSafe Nepal v1.0.1 controlled device candidate (no AAB)
+name: FloodSafe Nepal v1.0.1 NASA-fixed device candidate (no AAB)
 on:
   push:
     branches:
@@ -28,7 +28,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
       - name: Set next release version without changing stable source
         run: |
-          sed -i "s/versionCode 121/versionCode 144/" floodsafe-android-app/app/build.gradle
+          sed -i "s/versionCode 121/versionCode 145/" floodsafe-android-app/app/build.gradle
           sed -i "s/versionName '0.9.21-repair-preview'/versionName '1.0.1'/" floodsafe-android-app/app/build.gradle
       - name: Prepare original Play package and approved launcher icon
         shell: bash
@@ -155,6 +155,13 @@ jobs:
             floodsafe-android-app/app/build/reports/lint-results-release.txt
             floodsafe-android-app/app/build/reports/lint-results-release.html
           if-no-files-found: warn
+      - name: Verify packaged NASA page and scripts before APK compilation
+        run: |
+          ROOT=floodsafe-android-app/app/src/main/assets/floodsafe-nepal/nasa-local
+          test -s "$ROOT/satellite.html"
+          node --check "$ROOT/satellite.js"
+          node --check "$ROOT/language-bridge.js"
+          node --check "$ROOT/android-language.js"
       - name: Compile APK candidate only (no AAB, no signing key change)
         run: gradle -p floodsafe-android-app :app:assembleRelease --no-daemon --stacktrace
       - name: Verify original package and collect unsigned candidate
@@ -164,12 +171,12 @@ jobs:
           APK=floodsafe-android-app/app/build/outputs/apk/release/app-release-unsigned.apk
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > badging.txt
-          grep -F "package: name='com.pjbuilts.floodsafenepal' versionCode='144'" badging.txt
+          grep -F "package: name='com.pjbuilts.floodsafenepal' versionCode='145'" badging.txt
           grep -F "versionName='1.0.1'" badging.txt
           grep -F "application-label:'FloodSafe Nepal'" badging.txt
           mkdir -p signing-output
-          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -P 16 -f 4 "$APK" signing-output/FloodSafe-Nepal-v1.0.1-Code144-CANDIDATE-UNSIGNED.apk
-          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 signing-output/FloodSafe-Nepal-v1.0.1-Code144-CANDIDATE-UNSIGNED.apk
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -P 16 -f 4 "$APK" signing-output/FloodSafe-Nepal-v1.0.1-Code145-CANDIDATE-UNSIGNED.apk
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 signing-output/FloodSafe-Nepal-v1.0.1-Code145-CANDIDATE-UNSIGNED.apk
           sha256sum signing-output/* > signing-output/SHA256SUMS.txt
           printf "%s\n" "$GITHUB_SHA" > signing-output/SOURCE-COMMIT.txt
       - name: Archive candidate and test reports for private review

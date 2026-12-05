@@ -171,8 +171,8 @@ async function fetchDistrictForecast(name,layer,town=null){
   const rawFlow=flow.status==='fulfilled'?flow.value.daily?.river_discharge:null;
   const rainfall=Array.isArray(rawRain)&&rawRain.length>=7&&rawRain.slice(0,7).every(valid)?rawRain.slice(0,7):null;
   const series=Array.isArray(rawFlow)&&rawFlow.length>=7&&rawFlow.slice(0,7).every(valid)?rawFlow.slice(0,7):null;
-  const grid=flow.status==='fulfilled'?flow.value:null;
-  const km=grid&&Number.isFinite(grid.latitude)&&Number.isFinite(grid.longitude)?111.1*Math.hypot(grid.latitude-lat,(grid.longitude-lon)*Math.cos(lat*Math.PI/180)):null;
+  const flowGrid=flow.status==='fulfilled'?flow.value:null;
+  const km=flowGrid&&Number.isFinite(flowGrid.latitude)&&Number.isFinite(flowGrid.longitude)?111.1*Math.hypot(flowGrid.latitude-lat,(flowGrid.longitude-lon)*Math.cos(lat*Math.PI/180)):null;
   const d={checkedAt:new Date().toISOString(),
     rain:rainfall?{available:true,daily:rainfall.map(rainMm=>({rainMm})),next48Hours:rainfall[0]+rainfall[1]}:null,
     model:series?{available:true,peak:Math.max(...series),modelPoint:{distanceKm:km}}:null};

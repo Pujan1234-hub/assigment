@@ -1,0 +1,26 @@
+name: FloodSafe v1.0.1 original signing readiness (no build)
+on:
+  push:
+    branches: [dev/floodsafe-v101-emergency-complete]
+    paths: ['.github/workflows/floodsafe-signing-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    if: github.ref == 'refs/heads/dev/floodsafe-v101-emergency-complete'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check availability only; never expose key or passwords
+        env:
+          KEYSTORE_PRESENT: ${{ secrets.FLOODSAFE_KEYSTORE_BASE64 != '' }}
+          STORE_PASSWORD_PRESENT: ${{ secrets.FLOODSAFE_KEYSTORE_PASSWORD != '' }}
+          KEY_ALIAS_PRESENT: ${{ secrets.FLOODSAFE_KEY_ALIAS != '' }}
+          KEY_PASSWORD_PRESENT: ${{ secrets.FLOODSAFE_KEY_PASSWORD != '' }}
+        run: |
+          if [[ "$KEYSTORE_PRESENT" == "true" && "$STORE_PASSWORD_PRESENT" == "true" && "$KEY_ALIAS_PRESENT" == "true" && "$KEY_PASSWORD_PRESENT" == "true" ]]; then
+            echo "Original-signing inputs are present; certificate fingerprint still requires verification."
+          else
+            echo "::notice::Original signing inputs are not all available under the expected GitHub secret names. Use the existing secure local signing process; do not generate a replacement signing key."
+          fi
+          echo "No key read, APK built, AAB built or push delivered."

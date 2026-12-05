@@ -29,7 +29,6 @@ import java.util.Map;
 public final class EarthquakeAlertWorker extends Worker {
     private static final String FEED="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
     private static final long MAX_AGE=2L*60L*60L*1000L;
-    private static final double NEAR_KM=100d;
     private static long lastAttempt=-1L;
     private static NepalRiverBoundary boundary;
     public EarthquakeAlertWorker(@NonNull Context c,@NonNull WorkerParameters p){super(c,p);}
@@ -45,8 +44,6 @@ public final class EarthquakeAlertWorker extends Worker {
         if(boundary==null){try(InputStream in=app.getAssets().open("floodsafe-nepal/v24/nepal-districts.geojson")){boundary=new NepalRiverBoundary(read(in,15_000_000));}}
         JSONObject catalog=fetch();JSONArray events=catalog.optJSONArray("features");if(events==null)throw new IllegalStateException("Earthquake feed unavailable");
         long now=System.currentTimeMillis();
-        double la=Double.longBitsToDouble(monitoring.getLong("device_lat",Double.doubleToRawLongBits(Double.NaN))),lo=Double.longBitsToDouble(monitoring.getLong("device_lon",Double.doubleToRawLongBits(Double.NaN)));
-        boolean gps=(app.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||app.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED)&&MonitoringLocationPolicy.freshDeviceLocation(monitoring.getLong("device_location_time",0L),now,la,lo);
         boolean english=app.getSharedPreferences("floodsafe-native-full",Context.MODE_PRIVATE).getBoolean("lang_en",false);
         SharedPreferences seen=app.getSharedPreferences("floodsafe_earthquake_seen_v1",Context.MODE_PRIVATE);
         SharedPreferences.Editor prune=seen.edit();
@@ -59,15 +56,17 @@ public final class EarthquakeAlertWorker extends Worker {
             if(!Double.isFinite(lon)||!Double.isFinite(lat)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
             long at=p.optLong("time",0);if(at<=0||at>now||now-at>MAX_AGE)continue;
             String id=event.optString("id","");if(id.isEmpty()||seen.contains(id))continue;
-            boolean nepal=boundary.contains(lon,lat);double km=gps?distance(la,lo,lat,lon):Double.NaN;
-            if(!nepal&&(!Double.isFinite(km)||km>NEAR_KM))continue;
-            String district=nepal?boundary.districtAt(lon,lat):"";
-            String where=!district.isEmpty()?district+", Nepal":nepal?"Nepal":p.optString("place",String.format(Locale.US,"%.2f, %.2f",lat,lon));
+            // Epicentre must be inside the Nepal district polygons. Device proximity is irrelevant.
+            if(!boundary.contains(lon,lat))continue;
+            String district=boundary.districtAt(lon,lat);
+            String where=!district.isEmpty()?district+", Nepal":"Nepal";
             double magnitude=p.optDouble("mag",Double.NaN);
             String mag=Double.isFinite(magnitude)?String.format(Locale.US,"M %.1f",magnitude):(english?"Magnitude unavailable":"परिमाण उपलब्ध छैन");
             String title=english?"Earthquake recorded":"भूकम्प रेकर्ड भएको छ";
-            String time=Instant.ofEpochMilli(at).atZone(nepal?ZoneId.of("Asia/Kathmandu"):ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd MMM HH:mm z",Locale.ENGLISH));
-            String body=mag+" • "+where+" • "+time+(Double.isFinite(km)?String.format(Locale.US," • %.0f km",km):"")+" • USGS";
+            String time=Instant.ofEpochMilli(at).atZone(ZoneId.of("Asia/Kathmandu")).format(DateTimeFormatter.ofPattern("dd MMM HH:mm z",Locale.ENGLISH));
+            double depth=xy.optDouble(2,Double.NaN);
+            String depthText=Double.isFinite(depth)?String.format(Locale.US,"%.1f km",depth):(english?"Unknown":"उपलब्ध छैन");
+            String body=mag+" • "+where+" • "+String.format(Locale.US,"%.3f, %.3f",lat,lon)+" • "+(english?"Depth: ":"गहिराइ: ")+depthText+" • "+time+" • USGS\n"+(english?"If shaking: Drop, Cover and Hold On.":"कम्पन भएमा: घुँडा टेकेर बस्नुहोस्, ओत लाग्नुहोस् र समातिरहनुहोस्।");
             int request=0x42000000|(id.hashCode()&0x00ffffff);
             Intent open=new Intent(app,NativeFullActivity.class).putExtra(NativeFullActivity.EXTRA_OPEN_HOME,true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
             PendingIntent pi=PendingIntent.getActivity(app,request,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);

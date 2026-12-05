@@ -17,6 +17,7 @@ import java.nio.charset.StandardCharsets;
  */
 final class OfficialStationFeeds {
     private static final String ROOT = "https://pjbuilts.com/api/";
+    private static final String BACKUP = "https://tbsbocnqaufrlgbsnzrf.supabase.co/functions/v1/official-telemetry-v101?kind=";
     private static final long MAX_AGE_MS = 30L * 60L * 1000L; // Preview source freshness.
     private static final long RIVER_DISPLAY_MAX_AGE_MS = 30L * 60L * 1000L; // Display only, emergency alerts still require <=10 min.
     private OfficialStationFeeds() {}
@@ -31,7 +32,7 @@ final class OfficialStationFeeds {
 
 
     static JSONObject rivers() throws Exception {
-        JSONObject src = get(ROOT + "floodsafe-live-preview?kind=stations");
+        JSONObject src = official("stations");
         if (!"catalog_available".equals(src.optString("status"))) {
             throw new IllegalStateException("Official river observations unavailable");
         }
@@ -220,7 +221,7 @@ final class OfficialStationFeeds {
     }
 
     static JSONObject rainfall() throws Exception {
-        JSONObject src = get(ROOT + "floodsafe-live-preview?kind=rain");
+        JSONObject src = official("rain");
         JSONArray items=src.optJSONArray("items"),results=new JSONArray();
         if(!"live".equals(src.optString("status"))||items==null)
             throw new IllegalStateException("Official rainfall temporarily unavailable");
@@ -257,6 +258,21 @@ final class OfficialStationFeeds {
     private static boolean nepal(double lat,double lon){
         return Double.isFinite(lat)&&Double.isFinite(lon)&&lat>=26.1&&lat<=30.8&&lon>=79.8&&lon<=88.5;
     }
+    private static JSONObject official(String kind)throws Exception{
+        Exception failed=null;
+        // The existing BIPAD-first/DHM-fallback selector is mirrored unchanged
+        // on the active backend. Never convert unavailable data to a normal reading.
+        for(String url:new String[]{BACKUP+kind,ROOT+"floodsafe-live-preview?kind="+kind}){
+            try{
+                JSONObject j=get(url);
+                String status=j.optString("status");
+                if(("stations".equals(kind)&&"catalog_available".equals(status))||
+                   ("rain".equals(kind)&&"live".equals(status)))return j;
+            }catch(Exception e){failed=e;}
+        }
+        throw new IllegalStateException("Official telemetry unavailable",failed);
+    }
+
     private static JSONObject get(String url)throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
         c.setConnectTimeout(10000);c.setReadTimeout(19000);c.setUseCaches(false);

@@ -80,6 +80,7 @@ public final class RiverAlertWorker extends Worker {
 
         try {
             JSONObject root = OfficialStationFeeds.rivers();
+            EmergencyDangerAlerts.observeFeed(app, root, homeLat, homeLon);
             JSONArray rows = root.optJSONArray("results");
             if (rows == null) return Result.retry();
 
@@ -89,7 +90,9 @@ public final class RiverAlertWorker extends Worker {
                 JSONObject row = rows.optJSONObject(i);
                 if (row == null) continue;
                 Hazard hazard = hazard(app, row, homeLat, homeLon, now);
-                if (hazard != null) hazards.add(hazard);
+                // Verified danger playback and all-clear now share one dispatcher.
+                // Preserve the existing warning path, not its duplicate danger alarm.
+                if (hazard != null && !"danger".equals(hazard.stage)) hazards.add(hazard);
             }
             hazards.sort(Comparator
                     .comparingInt((Hazard h) -> "danger".equals(h.stage) ? 0 : 1)

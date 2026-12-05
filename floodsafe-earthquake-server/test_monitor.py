@@ -1,8 +1,9 @@
 import json, tempfile, unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 from shapely.geometry import box
-from monitor import Event, Store, normalize_geo, normalize_nemrc, equivalent, valid, boundary
+from monitor import Event, Store, Monitor, normalize_geo, normalize_nemrc, equivalent, valid, boundary
 
 NOW=1800000000
 class MonitorTests(unittest.TestCase):
@@ -65,4 +66,18 @@ class MonitorTests(unittest.TestCase):
         eid,_=self.store.ingest(self.event())
         self.store.delivered(eid)
         self.assertEqual([],self.store.pending())
+    def test_staging_rejects_other_topics(self):
+        with patch.dict("os.environ",{"FLOODSAFE_QUAKE_TOPIC":"nepal-alerts","FLOODSAFE_QUAKE_SEND":"0"},clear=True):
+            with self.assertRaises(ValueError):
+                Monitor(self.store,box(80,26,88,30))
+    def test_dry_run_without_credential(self):
+        with patch.dict("os.environ",{"FLOODSAFE_QUAKE_SEND":"0"},clear=True):
+            worker=Monitor(self.store,box(80,26,88,30))
+            self.assertFalse(worker.live)
+            self.assertFalse(worker.fcm_validated)
+            self.assertIsNone(worker.creds)
+    def test_sending_requires_credential(self):
+        with patch.dict("os.environ",{"FLOODSAFE_QUAKE_SEND":"1"},clear=True):
+            with self.assertRaises(ValueError):
+                Monitor(self.store,box(80,26,88,30))
 if __name__=="__main__":unittest.main()

@@ -166,7 +166,22 @@ final class EmergencyDangerAlerts {
         return PendingIntent.getBroadcast(app, 9302, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
+    static synchronized void restoreStatus(Context context) {
+        Context app=context.getApplicationContext();
+        if(!canNotify(app))return;
+        SharedPreferences prefs=app.getSharedPreferences(PREFS,Context.MODE_PRIVATE);
+        for(Map.Entry<String,?> entry:prefs.getAll().entrySet()){
+            if(!entry.getKey().startsWith(PREFIX)||!Boolean.TRUE.equals(entry.getValue()))continue;
+            String id=entry.getKey().substring(PREFIX.length());
+            long at=prefs.getLong("time:"+id,0L);
+            double level=Double.longBitsToDouble(prefs.getLong("level:"+id,Double.doubleToRawLongBits(Double.NaN)));
+            if(at>0&&Double.isFinite(level))postDanger(app,id,prefs.getString("name:"+id,"Official river station"),level,at,true);
+        }
+    }
     private static void postDanger(Context app, String id, String name, double level, long at) {
+        postDanger(app,id,name,level,at,false);
+    }
+    private static void postDanger(Context app, String id, String name, double level, long at, boolean restored) {
         if (Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm = app.getSystemService(NotificationManager.class);
         if (nm == null) return;
@@ -177,9 +192,11 @@ final class EmergencyDangerAlerts {
         channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         nm.createNotificationChannel(channel);
         boolean en = english(app);
-        String title = en ? "Nearby river DANGER" : "नजिकको नदीमा खतरा";
+        boolean unconfirmed=restored||System.currentTimeMillis()-at>EmergencyDangerPolicy.MAX_AGE_MS;
+        String title = unconfirmed?(en?"Previous river danger — status unconfirmed":"अघिल्लो नदी खतरा — हाल अपुष्ट"):(en ? "Nearby river DANGER" : "नजिकको नदीमा खतरा");
         String body = name + String.format(Locale.US, " • %.2f m", level)
-                + " • " + localTime(at) + " • DHM/BIPAD";
+                + " • " + localTime(at) + " • DHM/BIPAD"
+                + (unconfirmed?(en?" • Awaiting fresh official confirmation":" • नयाँ आधिकारिक पुष्टि पर्खँदै"):"");
         Notification notification = new Notification.Builder(app, CHANNEL)
                 .setSmallIcon(R.drawable.ic_floodsafe).setContentTitle(title).setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))

@@ -83,7 +83,7 @@ public final class NativeFullActivity extends Activity implements LocationListen
     private static final long RIVER_FRESH_MS=30L*60L*1000L; // Display age, not 10-minute emergency warning safety.
     private static final long EMERGENCY_FRESH_MS=10L*60L*1000L;
     private static final String RIVER_ENDPOINT="https://camkoacuokffryyrygda.supabase.co/functions/v1/sync-bipad-rivers";
-    private static final String NEWS_ENDPOINT="https://camkoacuokffryyrygda.supabase.co/functions/v1/news-live-three";
+    private static final String NEWS_ENDPOINT="https://tbsbocnqaufrlgbsnzrf.supabase.co/functions/v1/news-live-three";
     private static final String BIPAD="https://bipadportal.gov.np/api/v1/";
     private final ExecutorService io=Executors.newFixedThreadPool(4);
     private final Handler main=new Handler(Looper.getMainLooper());

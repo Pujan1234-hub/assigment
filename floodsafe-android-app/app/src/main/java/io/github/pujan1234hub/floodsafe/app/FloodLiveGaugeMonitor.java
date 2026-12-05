@@ -80,7 +80,7 @@ final class FloodLiveGaugeMonitor {
         JSONObject source=OfficialStationFeeds.rivers();
         lastRiverObservationSource=source.optString("activeObservationSource","none");
         String body=source.toString();if(body.isEmpty())return;
-        markPoll("live_gauge_poll_time");int hash=hash(body);if(hash==lastRiverHash)return;lastRiverHash=hash;
+        markPoll("live_gauge_poll_time");int hash=hash(body);if(hash==lastRiverHash){checkNearbyHazards(source);return;}lastRiverHash=hash;
         cacheBody("floodsafe_live_gauges",body,"live_gauge_change_time");
         try{checkNearbyHazards(new JSONObject(body));}catch(Exception ignored){}
     }

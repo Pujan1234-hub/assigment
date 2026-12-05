@@ -95,3 +95,33 @@ jobs:
                   print(name,'UNAVAILABLE',type(e).__name__,str(e)[:160])
           assert live_news_ok, 'Active Supabase news endpoint has no reachable publisher'
           PY
+  telemetry_probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate official source backup without sending an alert
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, concurrent.futures
+          base='https://tbsbocnqaufrlgbsnzrf.supabase.co/functions/v1/official-telemetry-v101?kind='
+          def probe(kind):
+              req=urllib.request.Request(base+kind,headers={'Accept':'application/json','User-Agent':'FloodSafeNepal-Preflight/1.0.1'})
+              with urllib.request.urlopen(req,timeout=90) as r:
+                  data=json.loads(r.read(4_000_001))
+              rows=data.get('stations' if kind=='stations' else 'items',[])
+              observed=data.get('observedCount',0)
+              source=data.get('activeObservationSource')
+              print(kind,'source',source,'status',data.get('status'),'rows',len(rows),'fresh observations',observed,'watch count',data.get('watchCount'),flush=True)
+              assert source in ('bipad','dhm'), 'No verified official upstream for '+kind
+              assert observed>0 and len(rows)>0, 'No current measurements for '+kind
+              assert data.get('measurementVerified') is True
+              for row in rows:
+                  if kind=='stations' and row.get('status')!='observed':continue
+                  timestamp=row.get('observed') or row.get('observedAt')
+                  assert timestamp, 'Missing official observation time'
+                  dt=datetime.datetime.fromisoformat(timestamp.replace('Z','+00:00'))
+                  age=(datetime.datetime.now(datetime.timezone.utc)-dt).total_seconds()
+                  assert -300<=age<=1920, 'Outdated observation in live response'
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              list(ex.map(probe,('stations','rain')))
+          PY

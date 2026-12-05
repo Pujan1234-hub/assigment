@@ -1074,14 +1074,15 @@ public final class NativeFullActivity extends Activity implements LocationListen
             List<NewsFeedParser.Item> articles=new ArrayList<>();
             boolean anyResponse=false;
             for(String endpoint:new String[]{
+                NEWS_ENDPOINT,
                 "https://pjbuilts.com/api/floodsafe-news",
-                NEWS_ENDPOINT
+                "https://raw.githubusercontent.com/Pujan1234-hub/assigment/main/data/floodsafe-news.json"
             }){
                 try{
                     JSONObject root=getJson(endpoint+(endpoint.contains("?")?"&":"?")+"_at="+now);
                     anyResponse=anyResponse||NewsFeedParser.hasAvailableSource(root);
                     List<NewsFeedParser.Item> parsed=NewsFeedParser.parse(root,now);
-                    if(!parsed.isEmpty()){articles=parsed;break;}
+                    if(!parsed.isEmpty()){articles=parsed;anyResponse=true;break;}
                 }catch(Exception ignored){}
             }
             final boolean reached=anyResponse;
@@ -1093,6 +1094,8 @@ public final class NativeFullActivity extends Activity implements LocationListen
                 if(isFinishing()||isDestroyed()||newsList==null)return;
                 newsLastFetchedAt=System.currentTimeMillis();
                 if(!reached){
+                    // Keep still-fresh articles during transient source outages; expiry tick removes old items.
+                    if(!freshNewsOnScreen.isEmpty()&&!newsShowingKnowledge)return;
                     if(!newsShowingKnowledge||!newsKnowledgeDisconnected)showNewsKnowledgeFallback(true);
                     return;
                 }

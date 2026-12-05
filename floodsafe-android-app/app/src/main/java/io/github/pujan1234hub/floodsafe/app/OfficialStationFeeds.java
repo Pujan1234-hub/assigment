@@ -259,17 +259,22 @@ final class OfficialStationFeeds {
         return Double.isFinite(lat)&&Double.isFinite(lon)&&lat>=26.1&&lat<=30.8&&lon>=79.8&&lon<=88.5;
     }
     private static JSONObject official(String kind)throws Exception{
-        Exception failed=null;
-        // The existing BIPAD-first/DHM-fallback selector is mirrored unchanged
-        // on the active backend. Never convert unavailable data to a normal reading.
+        Exception failed=null;JSONObject catalogue=null;
+        // Same official source priority; a catalogue-only response cannot mask
+        // another endpoint with current official measurements.
         for(String url:new String[]{BACKUP+kind,ROOT+"floodsafe-live-preview?kind="+kind}){
             try{
                 JSONObject j=get(url);
-                String status=j.optString("status");
-                if(("stations".equals(kind)&&"catalog_available".equals(status))||
-                   ("rain".equals(kind)&&"live".equals(status)))return j;
+                String status=j.optString("status"),source=j.optString("activeObservationSource");
+                boolean verified=("bipad".equals(source)||"dhm".equals(source))&&j.optInt("observedCount",0)>0;
+                if("stations".equals(kind)&&"catalog_available".equals(status)){
+                    if(verified)return j;
+                    if(catalogue==null)catalogue=j;
+                }
+                if("rain".equals(kind)&&"live".equals(status)&&verified)return j;
             }catch(Exception e){failed=e;}
         }
+        if(catalogue!=null)return catalogue;
         throw new IllegalStateException("Official telemetry unavailable",failed);
     }
 

@@ -78,6 +78,21 @@ for reference in re.findall(r'(?:src|href)="([^"]+)"', entry.read_text()):
         target = (entry.parent / reference.split('?')[0]).resolve()
         if not target.is_relative_to(destination) or not target.is_file():
             raise SystemExit(f'Missing local entry resource: {reference}')
+# The native NASA activity must have a complete local page even if PJBUILTS
+# or GitHub Pages is unavailable. Satellite images still require internet.
+nasa = destination / 'floodsafe-nepal/nasa-local'
+for filename in ('satellite.html', 'satellite.js', 'satellite.css', 'monitor.css',
+                 'android-language.js', 'language-bridge.js', 'nepal-districts.geojson',
+                 'nepal-locations.json'):
+    if not (nasa / filename).is_file():
+        raise SystemExit(f'Missing bundled NASA asset: {filename}')
+if len(json.loads((nasa / 'nepal-districts.geojson').read_text())['features']) != 77:
+    raise SystemExit('NASA district inventory incomplete')
+for reference in re.findall(r'(?:src|href)="([^"]+)"', (nasa / 'satellite.html').read_text()):
+    if reference.startswith(('./', '../')):
+        target = (nasa / reference.split('?')[0]).resolve()
+        if not target.is_relative_to(destination) or not target.is_file():
+            raise SystemExit(f'Missing NASA resource: {reference}')
 manifest = {}
 for path in sorted(destination.rglob('*')):
     if path.is_file():

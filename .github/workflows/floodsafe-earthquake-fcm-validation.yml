@@ -1,0 +1,55 @@
+name: FloodSafe earthquake FCM validation only (no real push)
+on:
+  push:
+    branches: [dev/floodsafe-v101-emergency-complete]
+    paths:
+      - '.github/workflows/floodsafe-earthquake-fcm-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev/floodsafe-v101-emergency-complete'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'google-auth>=2,<3' 'requests>=2.32,<3'
+      - name: Validate FCM credentials and internal topic payload without delivering any notification
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          python - <<'PY'
+          import os,json,sys
+          import requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+          raw=os.environ.get("FIREBASE_SERVICE_ACCOUNT","")
+          if not raw.strip():
+              sys.exit("FIREBASE_SERVICE_ACCOUNT is not configured in GitHub Actions. No message sent.")
+          try:
+              expected=json.load(open("floodsafe-android-app/app/google-services.json"))["project_info"]["project_id"]
+              credentials=service_account.Credentials.from_service_account_info(json.loads(raw),scopes=["https://www.googleapis.com/auth/firebase.messaging"])
+              if credentials.project_id!=expected:
+                  sys.exit("Firebase project mismatch; validation stopped")
+              credentials.refresh(Request())
+          except Exception:
+              sys.exit("Firebase authentication failed. Credential contents deliberately not logged.")
+          # FCM validate_only checks the request without sending it to devices.
+          data={"kind":"earthquake_v101","event_id":"validation-only","source":"USGS","source_id":"validation-only",
+                "occurred_at":"0","lat":"27.7172","lon":"85.3240","magnitude":"4.5","depth_km":"10",
+                "mmi":"","epicentre":"SYNTHETIC VALIDATION ONLY","catalogue_only":"true"}
+          try:
+              response=requests.post("https://fcm.googleapis.com/v1/projects/"+expected+"/messages:send",
+                  headers={"Authorization":"Bearer "+credentials.token},
+                  json={"validate_only":True,"message":{"topic":"floodsafe-earthquake-v101-internal","data":data,"android":{"priority":"high","ttl":"300s"}}},timeout=20)
+          except requests.RequestException:
+              sys.exit("FCM endpoint unreachable; no message sent.")
+          print("FCM validation HTTP status:",response.status_code)
+          if response.status_code!=200:
+              sys.exit("FCM rejected validate-only payload; no message sent.")
+          print("FCM credential and payload validation passed; zero notifications delivered.")
+          PY

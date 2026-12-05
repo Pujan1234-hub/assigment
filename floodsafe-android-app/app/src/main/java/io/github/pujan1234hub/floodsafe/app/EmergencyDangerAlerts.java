@@ -103,8 +103,9 @@ final class EmergencyDangerAlerts {
                 Log.e("FloodSafeEmergency", "Unable to persist emergency state");
                 continue;
             }
-            if (decision.action == EmergencyDangerPolicy.Action.ALARM) {
+            if (decision.state.active && stage == EmergencyDangerPolicy.Stage.DANGER)
                 postDanger(app, id, name, level, observedAt);
+            if (decision.action == EmergencyDangerPolicy.Action.ALARM) {
                 EmergencyAlarmService.start(app);
             } else if (decision.action == EmergencyDangerPolicy.Action.ALL_CLEAR) {
                 postClear(app, id, name, level, observedAt);
@@ -166,6 +167,7 @@ final class EmergencyDangerAlerts {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
     private static void postDanger(Context app, String id, String name, double level, long at) {
+        if (Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm = app.getSystemService(NotificationManager.class);
         if (nm == null) return;
         NotificationChannel channel = new NotificationChannel(CHANNEL, "Verified river danger status",
@@ -189,6 +191,7 @@ final class EmergencyDangerAlerts {
         nm.notify("danger:" + id, NOTIFICATION_ID, notification);
     }
     private static void postClear(Context app, String id, String name, double level, long at) {
+        if (Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm = app.getSystemService(NotificationManager.class);
         if (nm == null) return;
         nm.cancel("danger:" + id, NOTIFICATION_ID);

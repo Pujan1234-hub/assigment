@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 import aiohttp
 from bs4 import BeautifulSoup
 from shapely.geometry import shape, Point
+from shapely import make_valid
 from shapely.ops import unary_union
 
 LOG=logging.getLogger("floodsafe-quake")
@@ -84,8 +85,35 @@ def boundary(path):
     data=json.loads(Path(path).read_text())
     features=data["features"]
     if len(features)<50: raise ValueError("Nepal district polygon data missing")
-    result=unary_union([shape(f["geometry"]) for f in features if f.get("geometry")])
-    if result.is_empty or not result.is_valid: raise ValueError("Invalid boundary")
+    # Repair self-intersections in the original district geometry before union.
+    # Keep polygonal areas only: collapsed line/point artifacts must not qualify
+    # as Nepal epicentres. Never substitute a bounding box or buffer outward.
+    def polygon_parts(geometry):
+        if geometry.geom_type == "Polygon":
+            if not geometry.is_empty and geometry.area > 0:
+                yield geometry
+        elif geometry.geom_type in ("MultiPolygon", "GeometryCollection"):
+            for part in geometry.geoms:
+                yield from polygon_parts(part)
+    polygons=[]
+    district_count=0
+    for feature in features:
+        if not feature.get("geometry"):
+            continue
+        district=shape(feature["geometry"])
+        if not district.is_valid:
+            LOG.warning("Repairing invalid district polygon topology")
+            district=make_valid(district)
+        parts=list(polygon_parts(district))
+        if not parts:
+            raise ValueError("District boundary has no usable polygon area")
+        polygons.extend(parts)
+        district_count+=1
+    if district_count<50:
+        raise ValueError("Insufficient valid Nepal district polygons")
+    result=unary_union(polygons)
+    if result.is_empty or not result.is_valid or result.geom_type not in ("Polygon","MultiPolygon"):
+        raise ValueError("Invalid Nepal polygon union")
     return result
 
 def distance(a,b):

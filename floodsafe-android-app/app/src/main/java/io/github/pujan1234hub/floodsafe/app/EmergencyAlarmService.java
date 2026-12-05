@@ -69,6 +69,7 @@ public final class EmergencyAlarmService extends Service {
     }
 
     private static void fallback(Context app) {
+        if (Build.VERSION.SDK_INT >= 33 && app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         NotificationManager nm = app.getSystemService(NotificationManager.class);
         if (nm == null || !EmergencyDangerAlerts.canNotify(app)) return;
         NotificationChannel channel = new NotificationChannel(FALLBACK_CHANNEL,

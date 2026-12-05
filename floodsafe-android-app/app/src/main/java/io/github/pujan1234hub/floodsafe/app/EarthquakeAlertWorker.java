@@ -30,7 +30,6 @@ public final class EarthquakeAlertWorker extends Worker {
     private static final String FEED="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
     private static final long MAX_AGE=2L*60L*60L*1000L;
     private static long lastAttempt=-1L;
-    private static NepalRiverBoundary boundary;
     public EarthquakeAlertWorker(@NonNull Context c,@NonNull WorkerParameters p){super(c,p);}
     @NonNull @Override public Result doWork(){try{poll(getApplicationContext());return Result.success();}catch(Exception e){return Result.retry();}}
     static synchronized void poll(Context app)throws Exception{
@@ -41,37 +40,15 @@ public final class EarthquakeAlertWorker extends Worker {
         if(nm==null||!nm.areNotificationsEnabled())return;
         long elapsed=SystemClock.elapsedRealtime();
         if(lastAttempt>=0&&elapsed-lastAttempt<60_000L)return;lastAttempt=elapsed;
-        if(boundary==null){try(InputStream in=app.getAssets().open("floodsafe-nepal/v24/nepal-districts.geojson")){boundary=new NepalRiverBoundary(read(in,15_000_000));}}
         JSONObject catalog=fetch();JSONArray events=catalog.optJSONArray("features");if(events==null)throw new IllegalStateException("Earthquake feed unavailable");
-        long now=System.currentTimeMillis();
-        boolean english=app.getSharedPreferences("floodsafe-native-full",Context.MODE_PRIVATE).getBoolean("lang_en",false);
-        SharedPreferences seen=app.getSharedPreferences("floodsafe_earthquake_seen_v1",Context.MODE_PRIVATE);
-        SharedPreferences.Editor prune=seen.edit();
-        for(Map.Entry<String,?> e:seen.getAll().entrySet())if(e.getValue() instanceof Long&&now-(Long)e.getValue()>3L*86400000L)prune.remove(e.getKey());prune.apply();
         for(int i=0;i<events.length();i++){
             JSONObject event=events.optJSONObject(i);if(event==null)continue;
-            JSONObject p=event.optJSONObject("properties"),g=event.optJSONObject("geometry");if(p==null||g==null||!"earthquake".equals(p.optString("type")))continue;
+            JSONObject p=event.optJSONObject("properties"),g=event.optJSONObject("geometry");
+            if(p==null||g==null||!"earthquake".equals(p.optString("type")))continue;
             JSONArray xy=g.optJSONArray("coordinates");if(xy==null||xy.length()<2)continue;
-            double lon=xy.optDouble(0,Double.NaN),lat=xy.optDouble(1,Double.NaN);
-            if(!Double.isFinite(lon)||!Double.isFinite(lat)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
-            long at=p.optLong("time",0);if(at<=0||at>now||now-at>MAX_AGE)continue;
-            String id=event.optString("id","");if(id.isEmpty()||seen.contains(id))continue;
-            // Epicentre must be inside the Nepal district polygons. Device proximity is irrelevant.
-            if(!boundary.contains(lon,lat))continue;
-            String district=boundary.districtAt(lon,lat);
-            String where=!district.isEmpty()?district+", Nepal":"Nepal";
-            double magnitude=p.optDouble("mag",Double.NaN);
-            String mag=Double.isFinite(magnitude)?String.format(Locale.US,"M %.1f",magnitude):(english?"Magnitude unavailable":"परिमाण उपलब्ध छैन");
-            String title=english?"Earthquake recorded":"भूकम्प रेकर्ड भएको छ";
-            String time=Instant.ofEpochMilli(at).atZone(ZoneId.of("Asia/Kathmandu")).format(DateTimeFormatter.ofPattern("dd MMM HH:mm z",Locale.ENGLISH));
-            double depth=xy.optDouble(2,Double.NaN);
-            String depthText=Double.isFinite(depth)?String.format(Locale.US,"%.1f km",depth):(english?"Unknown":"उपलब्ध छैन");
-            String body=mag+" • "+where+" • "+String.format(Locale.US,"%.3f, %.3f",lat,lon)+" • "+(english?"Depth: ":"गहिराइ: ")+depthText+" • "+time+" • USGS\n"+(english?"If shaking: Drop, Cover and Hold On.":"कम्पन भएमा: घुँडा टेकेर बस्नुहोस्, ओत लाग्नुहोस् र समातिरहनुहोस्।");
-            int request=0x42000000|(id.hashCode()&0x00ffffff);
-            Intent open=new Intent(app,NativeFullActivity.class).putExtra(NativeFullActivity.EXTRA_OPEN_HOME,true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            PendingIntent pi=PendingIntent.getActivity(app,request,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-            Notification notification=new Notification.Builder(app,FloodSafeSounds.channel(app,false,false)).setSmallIcon(R.drawable.ic_floodsafe).setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body)).setContentIntent(pi).setAutoCancel(true).build();
-            nm.notify(request,notification);seen.edit().putLong(id,now).apply();
+            NepalEarthquakeAlerts.accept(app,"USGS",event.optString("id"),"",p.optLong("time"),
+                    xy.optDouble(1,Double.NaN),xy.optDouble(0,Double.NaN),p.optDouble("mag",Double.NaN),
+                    xy.optDouble(2,Double.NaN),p.optDouble("mmi",Double.NaN),p.optString("place"));
         }
     }
     private static JSONObject fetch()throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(FEED).openConnection();c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setRequestProperty("Accept","application/geo+json, application/json");try{if(c.getResponseCode()!=200)throw new IllegalStateException("Earthquake feed unavailable");try(InputStream in=c.getInputStream()){return new JSONObject(read(in,4_000_000));}}finally{c.disconnect();}}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T09:06:47.181335Z",
+  "generated_at": "2026-12-05T17:56:15.649922Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -16,31 +16,12 @@
     },
     "Radio Nepal": {
       "ok": true,
-      "items": 3
+      "items": 0
     },
     "News24 Nepal": {
       "ok": true,
       "items": 0
     }
   },
-  "items": [
-    {
-      "title": "रग्बीमा कर्णालीको दोहोरो जित",
-      "url": "https://radionepalonline.com/2026/12/05/753344.html",
-      "published_at": "2026-12-05T09:03:55Z",
-      "source": "Radio Nepal"
-    },
-    {
-      "title": "शिक्षामन्त्री पोखरेलद्वारा कर्णाली स्वास्थ्य विज्ञान प्रतिष्ठानको अवलोकन",
-      "url": "https://radionepalonline.com/2026/12/05/753337.html",
-      "published_at": "2026-12-05T08:40:49Z",
-      "source": "Radio Nepal"
-    },
-    {
-      "title": "‘विदेशमा रहेका नेपाली स्वास्थ्य विज्ञको ज्ञान र सीप नेपालको स्वास्थ्य प्रणालीमा उपयोग गर्नुपर्छ’",
-      "url": "https://radionepalonline.com/2026/12/05/753335.html",
-      "published_at": "2026-12-05T08:38:39Z",
-      "source": "Radio Nepal"
-    }
-  ]
+  "items": []
 }

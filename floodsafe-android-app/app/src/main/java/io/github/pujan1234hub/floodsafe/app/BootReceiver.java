@@ -37,7 +37,16 @@ public final class BootReceiver extends BroadcastReceiver {
                 ExistingPeriodicWorkPolicy.UPDATE, rainWork);
         manager.enqueueUniquePeriodicWork("floodsafe-local-river-alerts",
                 ExistingPeriodicWorkPolicy.UPDATE, riverWork);
+        manager.enqueueUniquePeriodicWork("floodsafe-earthquake-notices",
+                ExistingPeriodicWorkPolicy.KEEP,new PeriodicWorkRequest.Builder(
+                EarthquakeAlertWorker.class,15,TimeUnit.MINUTES).setConstraints(constraints).build());
+        manager.enqueueUniquePeriodicWork("floodsafe-government-bulletins",
+                ExistingPeriodicWorkPolicy.KEEP,new PeriodicWorkRequest.Builder(
+                GovernmentWarningWorker.class,30,TimeUnit.MINUTES).setConstraints(constraints).build());
+        // Restore only persisted status, never replay the emergency siren at boot.
+        EmergencyDangerAlerts.restoreStatus(context);
         FirebaseMessaging.getInstance().subscribeToTopic("nepal-alerts");
+        FirebaseMessaging.getInstance().subscribeToTopic("floodsafe-earthquake-v101-internal");
         WeatherWakeScheduler.ensureScheduled(context, true);
 
         // Android 14+ will not let a boot receiver create a location FGS from a

@@ -17,10 +17,13 @@ final class EmergencyDangerPolicy {
         final boolean active;
         final long observedAt;
         final double lastAlarmLevel;
+        final Stage lastStage;
         State(boolean active, long observedAt, double lastAlarmLevel) {
-            this.active = active;
-            this.observedAt = observedAt;
-            this.lastAlarmLevel = lastAlarmLevel;
+            this(active,observedAt,lastAlarmLevel,active?Stage.DANGER:Stage.UNKNOWN);
+        }
+        State(boolean active,long observedAt,double lastAlarmLevel,Stage lastStage){
+            this.active=active;this.observedAt=observedAt;this.lastAlarmLevel=lastAlarmLevel;
+            this.lastStage=lastStage;
         }
         static State initial() { return new State(false, 0L, Double.NaN); }
     }
@@ -47,17 +50,17 @@ final class EmergencyDangerPolicy {
             if (!Double.isFinite(level)) return new Decision(previous, Action.NONE);
             boolean rise = Double.isFinite(previous.lastAlarmLevel)
                     && level - previous.lastAlarmLevel >= MATERIAL_RISE_METRES - 1e-9;
-            boolean alarm = !previous.active || rise;
+            boolean alarm = !previous.active || rise || previous.lastStage==Stage.WARNING || previous.lastStage==Stage.WATCH;
             return new Decision(new State(true, observedAt,
-                    alarm ? level : previous.lastAlarmLevel),
+                    alarm ? level : previous.lastAlarmLevel, Stage.DANGER),
                     alarm ? Action.ALARM : Action.NONE);
         }
         // A downgrade to WATCH/WARNING is not an all-clear: retain the
         // incident until a newer, explicitly verified NORMAL reading arrives.
         if (stage == Stage.NORMAL && previous.active && Double.isFinite(level)) {
-            return new Decision(new State(false, observedAt, Double.NaN), Action.ALL_CLEAR);
+            return new Decision(new State(false, observedAt, Double.NaN,Stage.NORMAL), Action.ALL_CLEAR);
         }
-        return new Decision(new State(previous.active, observedAt, previous.lastAlarmLevel),
+        return new Decision(new State(previous.active, observedAt, previous.lastAlarmLevel,stage),
                 Action.NONE);
     }
 }

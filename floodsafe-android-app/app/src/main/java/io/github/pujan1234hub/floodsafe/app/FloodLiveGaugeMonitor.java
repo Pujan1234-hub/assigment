@@ -141,7 +141,9 @@ final class FloodLiveGaugeMonitor {
         if(!monitor.getBoolean("enabled",false)||!monitor.getBoolean("follow_device",false))return;
         if(Build.VERSION.SDK_INT>=33&&app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return;
         double homeLat=Double.longBitsToDouble(monitor.getLong("lat",Double.doubleToRawLongBits(Double.NaN))),homeLon=Double.longBitsToDouble(monitor.getLong("lon",Double.doubleToRawLongBits(Double.NaN)));
-        if(!MonitoringLocationPolicy.freshNepalDeviceLocation(monitor.getLong("location_time",0L),System.currentTimeMillis(),homeLat,homeLon))return;JSONArray rows=array(root,"results","current","stations","data");if(rows==null)return;
+        if(!MonitoringLocationPolicy.freshNepalDeviceLocation(monitor.getLong("location_time",0L),System.currentTimeMillis(),homeLat,homeLon))return;
+        EmergencyDangerAlerts.observeFeed(app,root,homeLat,homeLon);
+        JSONArray rows=array(root,"results","current","stations","data");if(rows==null)return;
         long now=System.currentTimeMillis();int shown=0;
         for(int i=0;i<rows.length()&&shown<3;i++){
             JSONObject row=rows.optJSONObject(i);if(row==null)continue;JSONObject f=row.optJSONObject("fields");double[] p=coord(row,f);double la=p[0],lo=p[1];if(!insideNepal(la,lo))continue;
@@ -162,6 +164,7 @@ final class FloodLiveGaugeMonitor {
                 }
                 continue;
             }
+            if("danger".equals(stage))continue; // Shared official-feed dispatcher owns all danger alarms.
             if(!claim(id,stage,level,now))continue;notifyHazard(id,name,stage,distance,level);shown++;
         }
     } // V0872_BACKGROUND_2KM_SOURCE_ALERTS

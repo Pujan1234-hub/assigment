@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08223b"><meta name="description" content="NASA satellite rainfall and landslide model imagery in Nepal's 77 districts">
 <title>NASA Nepal Satellite Monitor · FloodSafe Nepal</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <link rel="stylesheet" href="./monitor.css?v=20261023-nasa1"><link rel="stylesheet" href="./satellite.css?v=20261028-district-details2"></head>
 <body data-view="satellite">
 
@@ -30,7 +30,7 @@
  <p id="satForecastExplainer">Tap a district on the map. Current NASA imagery availability and independently sourced forecast-model estimates will be shown separately.</p>
  <div class="satForecastGrid" id="satForecastGrid" hidden>
   <div><small>Today's forecast rainfall</small><strong id="satForecastToday">—</strong><span>Weather model · mm</span></div>
-  <div><small>Next 48h forecast rainfall</small><strong id="satForecast48">—</strong><span>Weather model · mm</span></div>
+  <div><small>Today + tomorrow forecast rainfall</small><strong id="satForecast48">—</strong><span>Weather model · mm</span></div>
   <div><small>7-day forecast rainfall</small><strong id="satForecast7">—</strong><span>Weather model · mm</span></div>
   <div><small>7-day peak modelled river flow</small><strong id="satForecastFlow">—</strong><span>GloFAS grid · m³/s</span></div>
  </div>
@@ -45,7 +45,7 @@
 </div>
 <p class="satCredit">Imagery: <a href="https://gpm.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GPM</a> / <a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Earthdata GIBS</a>. Landslide exposure: <a href="https://landslides.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA LHASA</a>. Map tiles © Esri. District outlines: FloodSafe Nepal boundary data. NASA does not endorse FloodSafe Nepal. Internet is required for live imagery and model forecasts.</p>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script src="./android-language.js"></script>
 <script src="./satellite.js?v=20261028-dharan1" defer></script>
 <script src="./language-bridge.js?v=20261028-dharan1" defer></script>

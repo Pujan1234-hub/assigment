@@ -1,0 +1,62 @@
+name: FloodSafe earthquake topic informational test
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Validate only or send one informational Nepali test to v1.0.1 earthquake subscribers
+        type: choice
+        options: [validate, send]
+        default: validate
+        required: true
+      confirm:
+        description: For send, type SEND EARTHQUAKE TEST
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/floodsafe-earthquake-test-notice.yml']
+permissions:
+  contents: read
+concurrency:
+  group: floodsafe-earthquake-topic-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate fixed payload or send only on explicit manual dispatch
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet google-auth requests
+          python3 - <<'PY'
+          import json,os,sys,requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+          event=os.environ['EVENT']
+          mode=os.environ.get('MODE','')
+          if event=='push': mode='validate'
+          elif event!='workflow_dispatch' or mode not in ('validate','send'): sys.exit('Unsupported request')
+          if mode=='send' and os.environ.get('CONFIRM')!='SEND EARTHQUAKE TEST':
+              sys.exit('Explicit confirmation missing; no send')
+          # Existing code145 receiver displays app_notice via normal sound.
+          # Never send earthquake_v101, magnitude, coordinates, emergency data or siren.
+          payload={'validate_only':mode!='send','message':{
+              'topic':'floodsafe-earthquake-v101-internal',
+              'data':{'kind':'app_notice','title':'परीक्षण मात्र — भूकम्प सूचना प्रणाली',
+                'body':'यो FloodSafe Nepal को सूचना प्रणालीको परीक्षण मात्र हो। यो वास्तविक भूकम्पको सूचना होइन। कुनै कदम चाल्नु पर्दैन। धन्यवाद!'},
+              'android':{'priority':'high','ttl':'120s'}}}
+          svc=json.loads(os.environ['FIREBASE_SERVICE_ACCOUNT'])
+          if svc.get('project_id')!='floodsafe-nepal': sys.exit('Wrong Firebase project')
+          creds=service_account.Credentials.from_service_account_info(svc,scopes=['https://www.googleapis.com/auth/firebase.messaging'])
+          creds.refresh(Request())
+          r=requests.post('https://fcm.googleapis.com/v1/projects/floodsafe-nepal/messages:send',
+            headers={'Authorization':'Bearer '+creds.token},json=payload,timeout=20)
+          if not r.ok: sys.exit('Firebase HTTP '+str(r.status_code))
+          print('FCM accepted '+mode+'; '+('NO notification delivered (validate only)' if mode=='validate' else 'informational test submitted; handset receipt unverified'))
+          PY

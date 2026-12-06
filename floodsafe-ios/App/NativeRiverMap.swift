@@ -52,6 +52,7 @@ struct NativeRiverMap:UIViewRepresentable {
         var lastSatellite:Bool?
         var lastTerrain:Bool?
         var lastGlow:Bool?
+        var gpsPin:MKPointAnnotation?
         var main:MKMultiPolyline?
         var halo:MKMultiPolyline?
         init(parent:NativeRiverMap){self.parent=parent}
@@ -83,6 +84,10 @@ struct NativeRiverMap:UIViewRepresentable {
                 reset=parent.resetToken
                 map.setRegion(MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1)),animated:false)
             }
+            if let loc=parent.userLocation,loc.horizontalAccuracy>=0,abs(loc.timestamp.timeIntervalSinceNow)<=120,NepalSafetyBoundary.contains(lat:loc.coordinate.latitude,lon:loc.coordinate.longitude){
+                if let pin=gpsPin{pin.coordinate=loc.coordinate}
+                else {let pin=MKPointAnnotation();pin.title="GPS";pin.coordinate=loc.coordinate;gpsPin=pin;map.addAnnotation(pin)}
+            }else if let pin=gpsPin{map.removeAnnotation(pin);gpsPin=nil}
             let sig=parent.items.map { i in i.gauge.id+"|"+String(i.gauge.lat)+"|"+String(i.gauge.lon)+"|"+i.status+"|"+String(i.fresh) }.sorted().joined(separator:";")
             guard sig != signature else{return};signature=sig
             let ids=Set(parent.items.map{$0.gauge.id})
@@ -105,6 +110,7 @@ struct NativeRiverMap:UIViewRepresentable {
             v.canShowCallout=false;v.accessibilityLabel=a.title
         }
         func mapView(_ mapView:MKMapView,viewFor annotation:MKAnnotation)->MKAnnotationView?{
+            if let pin=gpsPin,annotation === pin {let v=MKMarkerAnnotationView(annotation:pin,reuseIdentifier:"gps");v.markerTintColor = .systemBlue;v.glyphImage=UIImage(systemName:"location.fill");return v}
             guard let a=annotation as? RiverGaugeAnnotation else{return nil}
             let v=mapView.dequeueReusableAnnotationView(withIdentifier:"gauge") ?? MKAnnotationView(annotation:a,reuseIdentifier:"gauge")
             v.annotation=a;style(v,a);return v

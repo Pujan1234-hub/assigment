@@ -75,6 +75,9 @@ struct Weather: Decodable { let current: CurrentWeather }
     @Published var forecastOutdated = false
     @Published var government: [GovernmentNotice] = []
     @Published var governmentAvailable = false
+    @Published var news: [NewsArticle] = []
+    @Published var newsAvailable = false
+    @Published var rainRows: [RainObservation] = []
     @Published var lastCheck: Date?
     private let manager = CLLocationManager()
     private var loading = false
@@ -82,6 +85,10 @@ struct Weather: Decodable { let current: CurrentWeather }
     private var forecastTask: Task<Void, Never>?
     private var lastGovernmentCheck: Date?
     private var governmentLoading = false
+    private var lastNewsCheck: Date?
+    private var lastRainCheck: Date?
+    private var newsLoading = false
+    private var rainLoading = false
     override init() { super.init(); manager.delegate = self; manager.desiredAccuracy = kCLLocationAccuracyHundredMeters }
     func requestLocation() {
         switch manager.authorizationStatus {
@@ -139,6 +146,24 @@ struct Weather: Decodable { let current: CurrentWeather }
             let result=try await OfficialInformation.get(GovernmentFeed.self,url:URL(string:"https://pjbuilts.com/api/floodsafe-official-weather")!)
             government=result.items.filter{$0.isActive()};governmentAvailable=true
         } catch { governmentAvailable=false;government=government.filter{$0.isActive()} }
+    }
+    func refreshNews() async {
+        guard !newsLoading else {return}
+        if let last=lastNewsCheck,Date().timeIntervalSince(last)<30 {return}
+        newsLoading=true;defer{newsLoading=false};lastNewsCheck=Date()
+        let result=await NewsReader.fetch()
+        if Task.isCancelled {return}
+        newsAvailable=result.available
+        if result.available {news=result.articles}
+        else {news=news.filter{recent($0.published,minutes:30)}}
+    }
+    func refreshRain() async {
+        guard currentNepalLocation != nil else {rainRows=[];return}
+        guard !rainLoading else {return}
+        if let last=lastRainCheck,Date().timeIntervalSince(last)<60 {return}
+        rainLoading=true;defer{rainLoading=false};lastRainCheck=Date()
+        let result=await RainReader.fetch()
+        if !Task.isCancelled {rainRows=result}
     }
     func refresh() async {
         guard !loading else { return }
@@ -207,6 +232,7 @@ struct Dashboard: View {
     @State private var query=""
     @State private var district=""
     @State private var showForecast=false
+    @State private var showRain=false
     private func t(_ ne:String,_ en:String)->String { english ? en : ne }
     private func fmt(_ n:Double?,_ suffix:String="")->String { n.map { String(format:"%.1f",$0)+suffix } ?? "—" }
     private func label(_ s:String)->String {
@@ -323,11 +349,14 @@ struct Dashboard: View {
                                 Text(t("नेपाल बाहिरको हालको स्थान • स्थानीय मौसम","Outside Nepal • local weather")).font(.caption.bold()).frame(maxWidth:.infinity,alignment:.leading).padding(10).background(Color.cyan.opacity(0.10),in:RoundedRectangle(cornerRadius:12))
                             }
                             HStack(spacing:8) {
+                                Button { showRain.toggle(); Task { await m.refreshRain() } } label: { Label(t("वर्षा","Rain"),systemImage:"cloud.rain").frame(maxWidth:.infinity).padding(12).background(Color.cyan.opacity(0.12),in:RoundedRectangle(cornerRadius:14)) }
                                 Button { page=3 } label: { Label(t("नदी","Rivers"),systemImage:"water.waves").frame(maxWidth:.infinity).padding(12).background(Color.green.opacity(0.13),in:RoundedRectangle(cornerRadius:14)) }
                                 Button { page=4 } label: { Label(t("थप","More"),systemImage:"square.grid.2x2").frame(maxWidth:.infinity).padding(12).background(gold.opacity(0.25),in:RoundedRectangle(cornerRadius:14)) }
                             }.buttonStyle(.plain).font(.subheadline.bold())
+                            if showRain {RainGaugeCard(location:m.currentNepalLocation,rows:m.rainRows,english:english)}
                             homeMap
                             GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
+                            NewsKnowledgeCard(articles:m.news,available:m.newsAvailable,english:english)
                             summary
                         } else if page==3 {
                             summary
@@ -346,11 +375,14 @@ struct Dashboard: View {
                             ForEach(m.gauges.filter { (district.isEmpty || $0.district==district) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)) }) { g in stationRow(g) }
                         } else if page==2 {
                             GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
+                            NewsKnowledgeCard(articles:m.news,available:m.newsAvailable,english:english)
                             Link("DHM Nepal",destination:URL(string:"https://www.dhm.gov.np/")!)
                             Link("BIPAD Portal",destination:URL(string:"https://bipadportal.gov.np/")!)
                         } else {
                             Text(t("अन्य सुविधाहरू","More features")).font(.title2.bold())
+                            RainGaugeCard(location:m.currentNepalLocation,rows:m.rainRows,english:english)
                             ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)
+                            NewsKnowledgeCard(articles:m.news,available:m.newsAvailable,english:english)
                             GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
                             Link(t("गोपनीयता नीति","Privacy policy"),destination:URL(string:"https://pjbuilts.com/floodsafe-nepal/v25/privacy.html")!)
                             Text(t("यो प्रारम्भिक परीक्षण संस्करण हो। आपत्कालीन सूचना सक्रिय छैनन्।","Early test build. Emergency notifications are not enabled.")).foregroundColor(.secondary)
@@ -392,7 +424,14 @@ struct Dashboard: View {
         }
         .task(id:phase) {
             guard phase == .active else { return }
-            while !Task.isCancelled { await m.refresh(); await m.refreshGovernment(); try? await Task.sleep(nanoseconds:15_000_000_000) }
+            while !Task.isCancelled {
+                async let rivers: Void = m.refresh()
+                async let notices: Void = m.refreshGovernment()
+                async let news: Void = m.refreshNews()
+                async let rain: Void = m.refreshRain()
+                _ = await (rivers,notices,news,rain)
+                do { try await Task.sleep(nanoseconds:15_000_000_000) } catch { break }
+            }
         }
     }
     private func threshold(_ title:String,_ value:Double?,_ color:Color)->some View {

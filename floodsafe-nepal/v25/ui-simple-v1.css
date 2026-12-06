@@ -82,3 +82,9 @@ body.fsMapScreen{overflow:hidden!important}
 #map .maplibregl-popup-content{min-width:0!important;overflow-wrap:anywhere;max-height:45vh!important}
 #map .maplibregl-popup-content>div{min-width:0!important}
 .bottom a>span:first-child{font-size:20px!important}.bottom a b,.bottom a b span{font-size:11px!important;line-height:1.2}
+
+/* National overview: keep enough vertical space for mobile interaction. */
+#map:not(.fsFullMap) .mapCanvas{height:clamp(350px,58dvh,650px)!important;min-height:350px!important}
+#map:not(.fsFullMap) #riverMapGL{height:100%!important;min-height:0!important}
+#map #fsMapSidePanel{max-height:340px!important;scrollbar-gutter:stable}
+#map.fsFullMap #fsMapSidePanel.open{max-height:55dvh!important}

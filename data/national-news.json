@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-06T15:43:28.010232+05:45",
-  "updated_at_npt": "06 Dec 15:43 NPT",
+  "generated_at": "2026-12-07T00:24:13.315345+05:45",
+  "updated_at_npt": "07 Dec 00:24 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "चिस्यान केन्द्रमा आगलागी हुँदा पाँच करोड बढीको क्षति",
+      "title": "बाढीले ‘लिफ्ट’ सिँचाइको संरचना बगाएपछि...",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609903/fire-at-a-refrigeration-plant-causes-damage-of-over-rs-50-million",
-      "published_at": "2026-12-06T15:38:03+05:45",
+      "url": "https://www.ratopati.com/story/609972/after-the-flood-washed-away-the-lift-irrigation-structure",
+      "published_at": "2026-12-07T00:07:02+05:45",
       "flash": true
     },
     {
-      "title": "सन् १९६६ को सनसेट स्ट्रिप प्रदर्शन, जसले राजनीतिक तथा सामाजिक आन्दोलनप्रति जागरूक बनायो",
+      "title": "रग्बीमा आठ टोली पदकविहीन बन्दा आर्मीले जित्यो स्वर्ण",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609898/the-1966-sunset-strip-protests-which-raised-awareness-of-political-and-social-movements",
-      "published_at": "2026-12-06T15:23:31+05:45",
+      "url": "https://www.ratopati.com/story/609971/army-wins-gold-in-rugby-as-eight-teams-fail-to-medal",
+      "published_at": "2026-12-06T23:48:38+05:45",
       "flash": true
     },
     {
-      "title": "धौलागिरिका बाढी प्रभावित क्षेत्रको प्राविधिक अध्ययन",
+      "title": "बेपत्ता अङ्कितको शव ९ दिनपछि फेला",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609874/technical-study-of-flood-affected-areas-of-dhaulagiri",
-      "published_at": "2026-12-06T12:04:26+05:45",
+      "url": "https://www.ratopati.com/story/609960/body-of-missing-person-found-after-9-days",
+      "published_at": "2026-12-06T22:16:20+05:45",
       "flash": false
     },
     {
-      "title": "रसुवा–भोटेकोशी बाढीः एक हजार ५३८ बेपत्ता, रु २४ करोड ४४ लाख निकासा",
+      "title": "१० बजे १० समाचार : अध्यादेशले सरकार र राष्ट्रपतिबिच टकराव, चयनमुखी निर्णयमा रमाउँदै बालेन २ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609869/rasuwa-bhotekoshi-flood-1538-missing-rs-2444-million-released",
-      "published_at": "2026-12-06T11:45:02+05:45",
+      "url": "https://www.ratopati.com/story/609955/10-news-at-10-ordinance-creates-conflict-between-government-and-president-balen-rejoices-in-selective-decision",
+      "published_at": "2026-12-06T22:00:36+05:45",
       "flash": false
     },
     {
-      "title": "चुनावी परिणामबाट निराश नहुन कार्यकर्तालाई प्रचण्डको आग्रह",
+      "title": "बुढीखोलामा अवैध उत्खनन भएको पाएपछि प्रहरीलाई सांसद आचार्यको प्रश्न",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609868/prachanda-urges-cadres-not-to-be-disappointed-with-election-results",
-      "published_at": "2026-12-06T11:42:26+05:45",
+      "url": "https://www.ratopati.com/story/609954/mp-acharya-questions-police-after-finding-illegal-excavation-in-budhikhola",
+      "published_at": "2026-12-06T21:06:42+05:45",
       "flash": false
     },
     {
-      "title": "विद्युत् नियमन आयोगको टोलीद्वारा तनहुँ जलविद्युत् आयोजनाको निरीक्षण",
+      "title": "माटोको ढिस्कोले पुरिएर पाल्पामा एक जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/609852/electricity-regulatory-commission-team-inspects-tanahun-hydropower-project",
-      "published_at": "2026-12-06T10:21:26+05:45",
+      "url": "https://www.ratopati.com/story/609938/one-person-dies-in-palpa-after-being-buried-by-a-mudslide",
+      "published_at": "2026-12-06T18:38:18+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     },
@@ -74,7 +74,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 7,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

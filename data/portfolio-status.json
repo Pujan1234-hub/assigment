@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T11:37:25.548288Z",
-  "commit": "609a435534d4",
+  "generatedAt": "2026-12-06T14:21:13.574071Z",
+  "commit": "8ce176827ade",
   "projects": {
     "teamtracker": {
       "updatedAt": "2026-08-25T15:52:57+01:00",
@@ -15,7 +15,7 @@
       "source": "GitHub source"
     },
     "floodsafe": {
-      "updatedAt": "2026-12-06T11:36:48Z",
+      "updatedAt": "2026-12-06T14:20:56Z",
       "source": "PJBUILTS web mirror",
       "version": "0.9.11"
     },

@@ -21,6 +21,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: FloodSafe Nepal
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Show weather for your current location."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record speech only when you tap the Sathi voice button."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Convert spoken Sathi questions into text using Apple speech recognition."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1"
     scheme:

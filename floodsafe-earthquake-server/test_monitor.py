@@ -80,4 +80,51 @@ class MonitorTests(unittest.TestCase):
         with patch.dict("os.environ",{"FLOODSAFE_QUAKE_SEND":"1"},clear=True):
             with self.assertRaises(ValueError):
                 Monitor(self.store,box(80,26,88,30))
+
+    def test_isolated_detection_to_push_payload(self):
+        # Local fixtures, temporary database, mock transport. No Firebase
+        # credentials, network, live catalogue, or actual notification.
+        import asyncio
+        from unittest.mock import MagicMock
+        polygon=boundary(Path(__file__).parent.parent/"floodsafe-nepal/v24/nepal-districts.geojson")
+        with patch.dict("os.environ",{"FLOODSAFE_QUAKE_SEND":"0"},clear=True):
+            worker=Monitor(self.store,polygon)
+        good=normalize_geo({"id":"fixture-nepal","properties":{"type":"earthquake","time":(NOW-5)*1000,"mag":4.8,"place":"SYNTHETIC TEST ONLY"},"geometry":{"coordinates":[85.324,27.7172,10.0]}},"USGS")
+        with patch("monitor.time.time",return_value=NOW):
+            worker.accept(good)
+            worker.accept(good)
+            worker.accept(self.event("EMSC","fixture-duplicate",NOW-7,27.7172,85.324,4.8))
+            worker.accept(self.event("USGS","fixture-india",NOW-5,26.5,81.0))
+            worker.accept(self.event("USGS","fixture-china",NOW-5,29.65,87.1))
+            worker.accept(self.event("USGS","fixture-old",NOW-7201))
+            worker.accept(self.event("USGS","fixture-future",NOW+1))
+            self.assertEqual(1,len(self.store.pending()))
+            # Every HTTP call goes to this mock, never a real network session.
+            session=MagicMock()
+            response=session.post.return_value.__aenter__.return_value
+            response.raise_for_status=MagicMock()
+            worker.live=True
+            worker.fcm_validated=True
+            worker.creds=MagicMock(valid=True,project_id="floodsafe-nepal",token="not-a-real-token")
+            with patch("monitor.asyncio.sleep",side_effect=asyncio.CancelledError):
+                with self.assertRaises(asyncio.CancelledError):
+                    asyncio.run(worker.dispatch(session))
+            session.post.assert_called_once()
+            payload=session.post.call_args.kwargs["json"]["message"]
+            self.assertEqual("floodsafe-earthquake-v101-internal",payload["topic"])
+            self.assertEqual("earthquake_v101",payload["data"]["kind"])
+            self.assertEqual("fixture-nepal",payload["data"]["source_id"])
+            self.assertEqual("true",payload["data"]["catalogue_only"])
+            self.assertEqual(str((NOW-5)*1000),payload["data"]["occurred_at"])
+            self.assertEqual("high",payload["android"]["priority"])
+            self.assertEqual([],self.store.pending())
+            worker.accept(good)
+            self.assertEqual([],self.store.pending())
+            # A second dispatch must not call even the mocked FCM transport.
+            session.reset_mock()
+            with patch("monitor.asyncio.sleep",side_effect=asyncio.CancelledError):
+                with self.assertRaises(asyncio.CancelledError):
+                    asyncio.run(worker.dispatch(session))
+            session.post.assert_not_called()
+
 if __name__=="__main__":unittest.main()

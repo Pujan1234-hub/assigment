@@ -220,6 +220,22 @@ public final class MainActivity extends Activity {
         pushFeedback=text("Push requires confirmation. Firebase accepts an alert first; handset delivery is verified separately.",13,MUTED,false);
         pushCard.addView(pushFeedback,wrap(9,0));
 
+        LinearLayout quakeCard=card();
+        cardTitle(quakeCard,"Earthquake notification test");
+        quakeCard.addView(text("Nepali informational test to v1.0.1 earthquake-topic subscribers only. No fake earthquake data, emergency alarm or change to official monitoring. Validation does not deliver a message.",13,MUTED,false),wrap(0,8));
+        Button quakeValidate=button(quakeCard,"Validate earthquake topic (no send)",false);
+        quakeValidate.setOnClickListener(v->dispatchQuakeTest(false));
+        Button quakeSend=button(quakeCard,"Send Nepali earthquake TEST",false);
+        quakeSend.setOnClickListener(v->{
+            if(busy)return;
+            new AlertDialog.Builder(this).setTitle("Confirm earthquake-topic TEST")
+                .setMessage("Send one informational Nepali test to ALL v1.0.1 earthquake-topic subscribers worldwide? No actual earthquake or emergency alarm. This cannot be recalled.")
+                .setNegativeButton("Cancel",null)
+                .setPositiveButton("Send TEST",(dialog,which)->dispatchQuakeTest(true)).show();
+        });
+        Button quakeHistory=button(quakeCard,"Earthquake test history ↗",false);
+        quakeHistory.setOnClickListener(v->openUrl("https://github.com/"+OWNER+"/"+REPO+"/actions/workflows/floodsafe-earthquake-test-notice.yml"));
+
         LinearLayout historyCard=card();
         cardTitle(historyCard,"Recent publishing history");
         historyLabel=text("Tap to load recent OTA actions.",13,MUTED,false);
@@ -368,6 +384,28 @@ public final class MainActivity extends Activity {
             refreshLive();
         });
     }
+    private void dispatchQuakeTest(boolean send){
+        if(busy)return;
+        String token=readToken();
+        if(token==null){showLogin();return;}
+        busy=true;
+        pushFeedback.setText(send?"Submitting confirmed informational earthquake test…":"Validating earthquake topic without delivering…");
+        work(()->{
+            JSONObject inputs=new JSONObject();
+            inputs.put("mode",send?"send":"validate");
+            inputs.put("confirm",send?"SEND EARTHQUAKE TEST":"");
+            JSONObject payload=new JSONObject();
+            payload.put("ref","main");payload.put("inputs",inputs);
+            Reply reply=request("https://api.github.com/repos/"+OWNER+"/"+REPO+"/actions/workflows/floodsafe-earthquake-test-notice.yml/dispatches","POST",payload.toString(),token);
+            if(reply.code!=204)throw new IllegalStateException("Earthquake test not queued. HTTP "+reply.code);
+            runOnUiThread(()->{
+                busy=false;
+                pushFeedback.setText("Earthquake test job QUEUED; check earthquake test history. Firebase acceptance does not confirm receipt.");
+                new AlertDialog.Builder(this).setTitle("Test job queued").setMessage("Check Earthquake test history for the result. No handset delivery is confirmed yet.").setPositiveButton("OK",null).show();
+            });
+        },pushFeedback);
+    }
+
     private void askDeviceTest(){
         if(busy)return;
         new AlertDialog.Builder(this)

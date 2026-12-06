@@ -1,5 +1,5 @@
 import {forecastUrl,parseForecast,pointKey,range,clock} from './rain-forecast-v1.mjs';
-import {setupRainAlerts} from './rain-push-v1.js';
+import {setupRainAlerts} from './rain-push-v1.js?v=20261206-stable';
 const $=id=>document.getElementById(id),POLL=5*60000,TTL=10*60000;
 let point=null,raw=null,forecast=null,fetchedAt=0,lastAttempt=0,controller=null,serial=0,timer=0,error='';
 const lang=()=>window.FloodSafe?.state?.lang||'ne',tr=(ne,en)=>lang()==='en'?en:ne;
@@ -29,7 +29,7 @@ function render(){
   $('rainForecastMeta').textContent=tr(`${point.kind==='gps'?(gpsFresh?'हालको GPS':'पछिल्लो GPS'):'छानिएको निगरानी'} क्षेत्र • Open-Meteo पूर्वानुमान • ${zone} • जाँच ${clock(fetchedAt,zone,lang())}। यी अनुमान हुन्; ठ्याक्कै १५-मिनेटको स्थानीय मापन होइन।`,`${point.kind==='gps'?(gpsFresh?'Current GPS':'Last GPS'):'Selected monitoring'} area • Open-Meteo forecast • ${zone} • checked ${clock(fetchedAt,zone,lang())}. Estimates, not exact local 15-minute observations.`)+(error?tr(' पछिल्लो जाँच असफल भयो।',' Latest check failed.'):'');
 }
 function renderWeather(){
-  if(!forecast){for(const id of ['temp','rain','humidity','wind'])if($(id))$(id).textContent='—';if($('weatherText'))$('weatherText').textContent=tr('ताजा मौसम पूर्वानुमान उपलब्ध छैन','Fresh weather forecast unavailable');return}const c=forecast.current;
+  if(!forecast){for(const id of ['temp','rain','humidity','wind'])if($(id)&&$(id).textContent!=='—')$(id).textContent='—';if($('weatherText'))$('weatherText').textContent=tr('ताजा मौसम पूर्वानुमान उपलब्ध छैन','Fresh weather forecast unavailable');return}const c=forecast.current;
   for(const [id,value] of Object.entries({temp:Number.isFinite(c.temperature_2m)?Math.round(c.temperature_2m)+'°':'—°',rain:forecast.rainMm.toFixed(1)+' mm',humidity:Number.isFinite(c.relative_humidity_2m)?Math.round(c.relative_humidity_2m)+'%':'—',wind:Number.isFinite(c.wind_speed_10m)?Math.round(c.wind_speed_10m)+' km/h':'—'}))if($(id))$(id).textContent=value;
   if($('weatherText'))$('weatherText').textContent=forecast.wetNow
     ?tr('पूर्वानुमान: वर्षा','Forecast: rain')
@@ -106,7 +106,7 @@ function tick(){
 }
 const alerts=setupRainAlerts({getPoint:()=>point,getLanguage:lang,refresh:()=>refresh(true)});
 function boot(){
-  const meta=document.createElement('div');meta.id='rainForecastMeta';meta.style.cssText='font-size:.75rem;line-height:1.5;margin-top:8px';$('rainTiming')?.after(meta);alerts.mount(meta);
+  const meta=document.createElement('div');meta.id='rainForecastMeta';meta.style.cssText='font-size:.75rem;line-height:1.5;margin-top:8px';$('rainTiming')?.after(meta);alerts.mount(document.querySelector('#more .fsMoreLinks')||meta);
   window.FloodSafeRain={refresh,request:()=>window.FloodSafeCurrentLocation?.locate?.(),get state(){return {lat:point?.lat,lon:point?.lon,point,forecast,fetchedAt,error}}};
   for(const event of ['fscurrentlocation','fsfocuschange'])window.addEventListener(event,()=>void refresh());
   for(const event of ['fslanguage','fspurelanguage'])window.addEventListener(event,()=>{render();alerts.render()});

@@ -59,15 +59,23 @@ struct CurrentWeather: Decodable {
     let relative_humidity_2m: Double?
     let precipitation: Double?
     let wind_speed_10m: Double?
+    let cloud_cover: Double?
+    let weather_code: Int?
     let time: Int?
 }
-struct Weather: Decodable { let current: CurrentWeather }
+struct HourlyWeather: Decodable {
+    let time:[Int]?
+    let precipitation_probability:[Double?]?
+    let precipitation:[Double?]?
+}
+struct Weather: Decodable { let current: CurrentWeather; let hourly: HourlyWeather? }
 @MainActor final class Model: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var feed: Feed?
     @Published var gauges: [Gauge] = []
     @Published var reports: [String: Gauge] = [:]
     @Published var connected = false
     @Published var weather: CurrentWeather?
+    @Published var hourly: HourlyWeather?
     @Published var location: CLLocation?
     @Published var locationMessage = ""
     @Published var weatherError = false
@@ -89,6 +97,8 @@ struct Weather: Decodable { let current: CurrentWeather }
     private var lastRainCheck: Date?
     private var newsLoading = false
     private var rainLoading = false
+    private var lastWeatherRequest: Date?
+    private var weatherCoordinate: CLLocationCoordinate2D?
     override init() { super.init(); manager.delegate = self; manager.desiredAccuracy = kCLLocationAccuracyHundredMeters }
     func requestLocation() {
         switch manager.authorizationStatus {
@@ -110,19 +120,29 @@ struct Weather: Decodable { let current: CurrentWeather }
         Task { @MainActor in self.locationMessage = "Location unavailable / स्थान उपलब्ध छैन" }
     }
     func loadWeather(_ c: CLLocationCoordinate2D) {
-        loadForecast(c)
-        weatherTask?.cancel(); weather = nil; weatherError = false
+        let changed=weatherCoordinate.map { CLLocation(latitude:$0.latitude,longitude:$0.longitude).distance(from:CLLocation(latitude:c.latitude,longitude:c.longitude))>100 } ?? true
+        if !changed,let last=lastWeatherRequest,Date().timeIntervalSince(last)<120 {return}
+        if changed || sevenDay==nil {loadForecast(c)}
+        weatherCoordinate=c;lastWeatherRequest=Date()
+        weatherTask?.cancel()
+        if changed {weather=nil;hourly=nil}
+        weatherError=false
         weatherTask = Task {
             var u = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
-            u.queryItems = [URLQueryItem(name:"latitude",value:String(c.latitude)),URLQueryItem(name:"longitude",value:String(c.longitude)),URLQueryItem(name:"current",value:"temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m"),URLQueryItem(name:"timeformat",value:"unixtime"),URLQueryItem(name:"timezone",value:"auto")]
+            u.queryItems = [URLQueryItem(name:"latitude",value:String(c.latitude)),URLQueryItem(name:"longitude",value:String(c.longitude)),URLQueryItem(name:"current",value:"temperature_2m,relative_humidity_2m,precipitation,cloud_cover,weather_code,wind_speed_10m"),URLQueryItem(name:"hourly",value:"precipitation_probability,precipitation"),URLQueryItem(name:"forecast_hours",value:"6"),URLQueryItem(name:"timeformat",value:"unixtime"),URLQueryItem(name:"timezone",value:"auto")]
             do {
                 let (data,response) = try await URLSession.shared.data(from:u.url!)
                 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-                let w = try JSONDecoder().decode(Weather.self,from:data).current
+                let response = try JSONDecoder().decode(Weather.self,from:data)
+                let w = response.current
                 guard let t=w.time, recent(Date(timeIntervalSince1970:Double(t)),minutes:45), w.temperature_2m != nil else { throw URLError(.cannotParseResponse) }
-                if !Task.isCancelled { weather=w }
+                if !Task.isCancelled { weather=w;hourly=response.hourly }
             } catch { if !Task.isCancelled { weatherError=true } }
         }
+    }
+    func refreshLocalWeather() {
+        if let l=location,abs(l.timestamp.timeIntervalSinceNow)<=300 {loadWeather(l.coordinate)}
+        else if manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways {manager.requestLocation()}
     }
     func loadForecast(_ c: CLLocationCoordinate2D) {
         forecastTask?.cancel()
@@ -238,6 +258,33 @@ struct Dashboard: View {
     private func label(_ s:String)->String {
         switch s { case "normal": return t("सामान्य","Normal"); case "watch": return t("निगरानी","Watch"); case "warning":return t("चेतावनी","Warning");case "danger":return t("खतरा","Danger");default:return t("अज्ञात","Unknown") }
     }
+    private var weatherCondition: String {
+        guard let w=m.weather else {return t("मौसम उपलब्ध छैन","Weather unavailable")}
+        if (w.weather_code ?? -1)>=95 {return t("⛈ चट्याङको सम्भावना","⛈ Thunderstorm")}
+        if let rain=w.precipitation,rain>=0.5 {return t("🌧 वर्षाको सम्भावना","🌧 Model indicates rain")}
+        if let cloud=w.cloud_cover {
+            if cloud>65 {return t("☁ बादल","☁ Cloudy")}
+            if cloud>25 {return t("⛅ आंशिक बादल","⛅ Partly cloudy")}
+            return t("सफा मौसम","Clear weather")
+        }
+        return t("मौसम पूर्वानुमान","Weather forecast")
+    }
+    private var rainTiming: String {
+        guard let h=m.hourly,let times=h.time,let probabilities=h.precipitation_probability,let amounts=h.precipitation else {return t("वर्षाको समय अनुमान उपलब्ध छैन","Rain timing unavailable")}
+        let now=Date().timeIntervalSince1970
+        var valid=0
+        for i in 0..<min(6,min(times.count,min(probabilities.count,amounts.count))) {
+            let delta=Double(times[i])-now
+            guard delta >= -3600, delta <= 21600, let p=probabilities[i], let mm=amounts[i],p.isFinite,mm.isFinite,p>=0,p<=100,mm>=0 else {continue}
+            valid+=1
+            if mm>=0.2 || p>=55 {
+                let hours=max(1,Int(ceil(delta/3600)))
+                let chance=Int(p.rounded())
+                return t("🌧 आगामी "+String(hours)+" घण्टाभित्र वर्षाको सम्भावना "+String(chance)+"%","🌧 Rain chance "+String(chance)+"% within about "+String(hours)+"h")
+            }
+        }
+        return valid>0 ? t("आगामी केही घण्टामा उल्लेख्य वर्षा संकेत छैन","No significant rain signal in the next few hours") : t("वर्षाको समय अनुमान उपलब्ध छैन","Rain timing unavailable")
+    }
     private var summary: some View {
         VStack(alignment:.leading,spacing:7) {
             Text("BIPAD / DHM").font(.headline)
@@ -333,10 +380,16 @@ struct Dashboard: View {
                         if page==0 {
                             VStack(alignment:.leading,spacing:12) {
                                 Text(t("स्थानीय मौसम","Local weather")).font(.headline)
-                                Text(fmt(m.weather?.temperature_2m,"°C")).font(.system(size:50,weight:.semibold))
+                                HStack {
+                                    Text(fmt(m.weather?.temperature_2m,"°C")).font(.system(size:44,weight:.semibold))
+                                    Spacer()
+                                    Text(weatherCondition).font(.headline)
+                                }
                                 HStack { VStack { Text(fmt(m.weather?.precipitation," mm")).bold(); Text(t("वर्षा","Rain")) }; Spacer(); VStack { Text(fmt(m.weather?.relative_humidity_2m,"%")).bold();Text(t("आर्द्रता","Humidity")) }; Spacer(); VStack { Text(fmt(m.weather?.wind_speed_10m," km/h")).bold();Text(t("हावा","Wind")) } }.font(.caption)
+                                Text(rainTiming).font(.caption.bold()).padding(8).frame(maxWidth:.infinity,alignment:.leading).background(Color.white.opacity(0.10),in:RoundedRectangle(cornerRadius:10))
                                 Text("Open-Meteo "+t("पूर्वानुमान","forecast")).font(.caption)
-                                if m.weatherError { Text(t("मौसम उपलब्ध छैन","Weather unavailable")).font(.caption) }
+                                if let w=m.weather,let at=w.time,!recent(Date(timeIntervalSince1970:Double(at)),minutes:45) {Text(t("पछिल्लो उपलब्ध मौसम","Last available weather")).font(.caption)}
+                                if m.weatherError { Text(m.weather == nil ? t("मौसम उपलब्ध छैन","Weather unavailable") : t("मौसम जाँच असफल · पछिल्लो मान","Weather refresh failed · last values")).font(.caption) }
                                 if !m.locationMessage.isEmpty { Text(m.locationMessage).font(.caption) }
                                 Button { m.requestLocation() } label: { Label(t("मेरो हालको स्थान","My current location"),systemImage:"location.fill").frame(maxWidth:.infinity).padding(10).background(.white.opacity(0.15),in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain)
                             }.padding().foregroundColor(.white).background(LinearGradient(colors:[navy,Color(red:0.1,green:0.35,blue:0.45)],startPoint:.top,endPoint:.bottom),in:RoundedRectangle(cornerRadius:20))
@@ -425,6 +478,7 @@ struct Dashboard: View {
         .task(id:phase) {
             guard phase == .active else { return }
             while !Task.isCancelled {
+                m.refreshLocalWeather()
                 async let rivers: Void = m.refresh()
                 async let notices: Void = m.refreshGovernment()
                 async let news: Void = m.refreshNews()

@@ -29,9 +29,11 @@ function updateUI(){
   const latest=Number(g.latest||s.latestCount||s.currentCount||0);
   const noLatest=Number(g.noLatest||s.withoutObservationCount||Math.max(0,total-latest));
   const current=Number(window.__fsCurrentOfficialRisk?.current??g.current??s.currentCount??0);const ok=s.connected===true;const native=window.__fsNativeStationFeed;const source=native?.source==='bipad'?'BIPAD':native?.source==='dhm'?'DHM':null;
-  el.textContent=isEn()
-    ?`${total} official stations • ${current} fresh • ${Math.max(0,total-current)} no fresh reading • ${source|| (ok?'official feed':'reconnecting')}`
-    :`${total} official स्टेशन • ${current} ताजा मापन • ${Math.max(0,total-current)} ताजा छैन • ${source|| (ok?'आधिकारिक स्रोत':'पुनः जडान हुँदैछ')}`;
+  const display=Number(native?.stations?.filter(o=>window.FloodSafeRiverRealtime?.rawHasObservation?.(o)&&window.FloodSafeRiverRealtime?.isCurrentTime?.(window.FloodSafeRiverRealtime.measureTime(o))).length??0);const reported=native?.stations?.filter(o=>o._portalReportedStatus&&o._portalReportedStatus!=='unknown').length??0;const count=document.getElementById('stationCount');if(count&&native?.stations?.length&&count.textContent!==String(total))count.textContent=String(total);
+  const summary=isEn()
+    ?`${total} official stations • ${display} readings ≤30 min • ${current} ≤10 min • ${source|| (ok?'official feed':'reconnecting')}`
+    :`${total} official स्टेशन • ${display} मापन ≤३० मिनेट • ${current} ≤१० मिनेट • ${source|| (ok?'आधिकारिक स्रोत':'पुनः जडान हुँदैछ')}`;
+  const detail=native?.source==='bipad'?(isEn()?` • ${reported} last reported statuses`:` • ${reported} पछिल्लो रिपोर्ट`):'';if(el.textContent!==summary+detail)el.textContent=summary+detail;
 }
 function boot(){
   ensureUI();updateUI();

@@ -1,0 +1,79 @@
+name: FloodSafe Code145 offline alarm demonstration APK
+on:
+  push:
+    branches: [demo/floodsafe-code145-alarm-review]
+    paths: ['.github/workflows/floodsafe-alarm-demo.yml']
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 87ca0da06b188e1c09e4d2fe95d6dc52003b6126
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+      - name: Isolate Code145 alarm service and add clearly labelled local simulation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          p=Path('floodsafe-android-app/app')
+          base=p/'src/main/java/io/github/pujan1234hub/floodsafe/app'
+          keep={n:(base/n).read_text() for n in ('EmergencyAlarmService.java','EmergencyAlarmStopReceiver.java','EmergencyDangerPolicy.java')}
+          s=keep['EmergencyAlarmService.java']
+          s=s.replace('Flood emergency alarm','TEST ONLY — simulated flood alarm').replace('बाढीको आपतकालीन अलार्म','TEST ONLY — simulated flood alarm').replace('Stop sound and vibration; danger notice remains.','Stop sound and vibration; simulated TEST status remains.').replace('आवाज र कम्पन रोक्नुहोस्; खतरा सूचना रहन्छ।','Not a real alert. Stop Alarm silences this test.')
+          assert 'TEST ONLY' in s and 'CLIP_SECONDS = 29' in s
+          keep['EmergencyAlarmService.java']=s
+          raw=p/'src/main/res/raw/floodsafe_soft_chime'
+          sounds=list(raw.parent.glob(raw.name+'.*'))
+          assert len(sounds)==1
+          soundname,soundbytes=sounds[0].name,sounds[0].read_bytes()
+          shutil.rmtree(p/'src')
+          base.mkdir(parents=True)
+          for n,code in keep.items():(base/n).write_text(code)
+          (base/'EmergencyDangerAlerts.java').write_text("package io.github.pujan1234hub.floodsafe.app;\nimport android.app.NotificationManager;\nimport android.app.PendingIntent;\nimport android.content.Context;\nimport android.content.Intent;\nimport android.content.pm.PackageManager;\nimport android.os.Build;\nfinal class EmergencyDangerAlerts {\n    static boolean canNotify(Context app) {\n        NotificationManager nm=app.getSystemService(NotificationManager.class);\n        return nm!=null && nm.areNotificationsEnabled() && (Build.VERSION.SDK_INT<33 || app.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED);\n    }\n    static PendingIntent stopIntent(Context app) {\n        return PendingIntent.getBroadcast(app,9302,new Intent(app,EmergencyAlarmStopReceiver.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);\n    }\n    static PendingIntent homeIntent(Context app,int id) {\n        return PendingIntent.getActivity(app,id,new Intent(app,AlarmDemoActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);\n    }\n}")
+          (base/'AlarmDemoActivity.java').write_text("package io.github.pujan1234hub.floodsafe.app;\nimport android.app.Activity;\nimport android.app.Notification;\nimport android.app.NotificationChannel;\nimport android.app.NotificationManager;\nimport android.os.Bundle;\nimport android.os.Build;\nimport android.content.pm.PackageManager;\nimport android.graphics.Color;\nimport android.view.View;\nimport android.widget.LinearLayout;\nimport android.widget.TextView;\nimport android.widget.Button;\nimport android.widget.ScrollView;\npublic final class AlarmDemoActivity extends Activity {\n    private static final String CHANNEL=\"floodsafe_demo_status\";\n    private static final int ID=9401;\n    private TextView status;\n    private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}\n    private TextView text(String value,int size,int color){\n        TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setPadding(0,dp(8),0,dp(8));return t;\n    }\n    private void addButton(LinearLayout root,String label,View.OnClickListener listener){\n        Button b=new Button(this);b.setAllCaps(false);b.setText(label);b.setOnClickListener(listener);root.addView(b,new LinearLayout.LayoutParams(-1,dp(56)));\n    }\n    @Override public void onCreate(Bundle b){\n        super.onCreate(b);\n        getWindow().setStatusBarColor(Color.rgb(16,49,67));getWindow().setNavigationBarColor(Color.rgb(16,49,67));\n        ScrollView scroll=new ScrollView(this);LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(22),dp(46),dp(22),dp(24));root.setBackgroundColor(Color.rgb(245,250,252));scroll.addView(root);\n        root.addView(text(\"FloodSafe Nepal\",28,0xff123e52));\n        root.addView(text(\"TEST ONLY · Flood alarm demonstration\",20,0xffa53024));\n        root.addView(text(\"Separate offline demonstration of Code145 alarm playback. Simulated danger only. No actual flood warning, station data or public push.\",16,0xff344c57));\n        status=text(\"\",17,0xff123e52);root.addView(status);refresh();\n        addButton(root,\"Start TEST alarm\",v->{\n            if(!EmergencyDangerAlerts.canNotify(this)){\n                if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},33);\n                status.setText(\"Enable notifications, then tap Start TEST alarm again.\");return;\n            }\n            NotificationManager nm=getSystemService(NotificationManager.class);\n            NotificationChannel ch=new NotificationChannel(CHANNEL,\"TEST simulation status\",NotificationManager.IMPORTANCE_LOW);ch.setSound(null,null);nm.createNotificationChannel(ch);\n            nm.notify(ID,new Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.ic_floodsafe)\n              .setContentTitle(\"TEST ONLY — simulated flood danger\").setContentText(\"Not a real alert. Stop Alarm silences playback; test status remains.\")\n              .setStyle(new Notification.BigTextStyle().bigText(\"Not a real alert. Stop Alarm silences playback; simulated status remains.\"))\n              .setOngoing(true).setContentIntent(EmergencyDangerAlerts.homeIntent(this,ID))\n              .addAction(new Notification.Action.Builder(null,\"Stop Alarm\",EmergencyDangerAlerts.stopIntent(this)).build()).build());\n            getPreferences(MODE_PRIVATE).edit().putBoolean(\"simulation\",true).apply();refresh();\n            EmergencyAlarmService.start(this);\n        });\n        addButton(root,\"Stop Alarm\",v->{EmergencyAlarmService.stop(this);refresh();});\n        addButton(root,\"End simulation / clear TEST status\",v->{\n            EmergencyAlarmService.stop(this);getSystemService(NotificationManager.class).cancel(ID);\n            getPreferences(MODE_PRIVATE).edit().putBoolean(\"simulation\",false).apply();refresh();\n        });\n        root.addView(text(\"Recording: Start TEST alarm, press Home, open notifications, tap Stop Alarm, and show that the TEST status remains. Repeat without stopping to demonstrate automatic timeout. This is a simulation, not an official flood event.\",16,0xff344c57));\n        setContentView(scroll);\n        getSharedPreferences(\"floodsafe-native-full\",MODE_PRIVATE).edit().putBoolean(\"lang_en\",true).apply();\n    }\n    @Override protected void onResume(){super.onResume();if(status!=null)refresh();}\n    private void refresh(){status.setText(getPreferences(MODE_PRIVATE).getBoolean(\"simulation\",false)?\"TEST danger status: ACTIVE (simulation only)\":\"TEST danger status: inactive\");}\n}")
+          (p/'src/main/AndroidManifest.xml').write_text("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\"/>\n<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK\"/>\n<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\"/>\n<uses-permission android:name=\"android.permission.VIBRATE\"/>\n<application android:allowBackup=\"false\" android:label=\"FloodSafe Alarm TEST\" android:icon=\"@drawable/ic_floodsafe\" android:theme=\"@android:style/Theme.Material.Light.NoActionBar\">\n<activity android:name=\".AlarmDemoActivity\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity>\n<service android:name=\".EmergencyAlarmService\" android:exported=\"false\" android:stopWithTask=\"false\" android:foregroundServiceType=\"mediaPlayback\"/>\n<receiver android:name=\".EmergencyAlarmStopReceiver\" android:exported=\"false\"/>\n</application></manifest>")
+          (p/'build.gradle').write_text("plugins { id 'com.android.application' }\nandroid {\n namespace 'io.github.pujan1234hub.floodsafe.app'\n compileSdk 36\n defaultConfig {\n applicationId 'com.pjbuilts.floodsafenepal.alarmdemo'\n minSdk 26\n targetSdk 36\n versionCode 1\n versionName '1.0.1-code145-demo'\n }\n compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }\n}")
+          res=p/'src/main/res'
+          (res/'raw').mkdir(parents=True);(res/'raw'/soundname).write_bytes(soundbytes)
+          (res/'drawable').mkdir()
+          (res/'drawable/ic_floodsafe.xml').write_text('<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48"><path android:fillColor="#16536F" android:pathData="M24,2 L44,38 L4,38 Z"/><path android:fillColor="#FFFFFF" android:pathData="M22,13 L26,13 L26,27 L22,27 Z M22,30 L26,30 L26,34 L22,34 Z"/></vector>')
+          print('Prepared isolated offline alarm demo; original playback/stop code reused, TEST labels only.')
+          PY
+      - name: Build separately signed debug demo APK
+        run: gradle -p floodsafe-android-app :app:assembleDebug --no-daemon --stacktrace
+      - name: Verify isolated package and permissions
+        run: |
+          set -euo pipefail
+          APK=floodsafe-android-app/app/build/outputs/apk/debug/app-debug.apk
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          "$AAPT" dump badging "$APK" > badging.txt
+          grep -F "package: name='com.pjbuilts.floodsafenepal.alarmdemo'" badging.txt
+          "$AAPT" dump permissions "$APK" > permissions.txt
+          cat permissions.txt
+          ! grep -E 'android.permission.(INTERNET|ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION|RECORD_AUDIO)' permissions.txt
+          grep -F 'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK' permissions.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          mkdir -p demo-output
+          cp "$APK" demo-output/FloodSafe-Alarm-TEST-Only.apk
+          cp badging.txt permissions.txt demo-output/
+          (cd demo-output && sha256sum *.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FloodSafe-Alarm-TEST-Only
+          path: demo-output/
+          if-no-files-found: error
+          retention-days: 7

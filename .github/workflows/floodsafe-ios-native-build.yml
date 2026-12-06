@@ -1,8 +1,5 @@
 name: FloodSafe native iOS prototype
 on:
-  push:
-    branches: [dev/floodsafe-ios-native]
-    paths: ['floodsafe-ios/**', '.github/workflows/floodsafe-ios-native-build.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -61,3 +61,24 @@ body{background:var(--fs-cream);background-attachment:scroll}
 html[lang="en"] .fs-ne,html:not([lang="en"]) .fs-en{display:none!important}
 @media(min-width:760px){.fsNativeHeader .hero{padding:18px!important}.fsNativeHeader .weatherGrid>div{padding:10px}.fsNativeHeader .hero .temp{font-size:58px!important}}
 @media(max-width:680px){.fsNativeHeader{padding:7px}.fsNativeHeader .top{padding:3px 3px 8px!important}.mapCard .mapTools{grid-template-columns:repeat(4,minmax(0,1fr))}.mapCard .mapTools button{font-size:10px!important;padding:5px!important;min-height:36px}.bottom a{font-size:10px}}
+
+/* Full map mode and single readable station detail panel. */
+#map{position:relative}
+#map .mapTools{display:none!important}
+#map .mapHead .muted{display:none!important}
+#map #fsMapSimpleStatus{position:static!important;width:auto!important;margin:0 0 7px;padding:7px 9px;box-shadow:none;border-radius:10px;background:#153b4b;font-size:11px}
+#map .fs-live-title,#map .fs-live-legend{display:none!important}
+#map #fsOpenMapBtn{margin:0 0 7px!important;min-height:38px}
+#map.fsFullMap{position:fixed!important;inset:0!important;z-index:20000!important;width:100%!important;max-width:none!important;height:100dvh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;overflow:hidden}
+#map.fsFullMap .mapHead{flex:none;padding:3px 2px!important}
+#map.fsFullMap .mapCanvas{flex:1 1 auto;height:auto!important;min-height:0!important}
+#map.fsFullMap #riverMapGL{height:100%!important;min-height:0!important;width:100%!important}
+#map.fsFullMap .fsMapLegend{flex:none}
+body.fsMapScreen{overflow:hidden!important}
+#map #fsMapSidePanel{position:static!important;width:100%!important;max-height:300px!important;overflow:auto;box-shadow:none!important;margin-top:8px;overflow-wrap:anywhere}
+#map.fsFullMap #fsMapSidePanel.open{position:absolute!important;left:12px!important;right:12px!important;top:auto!important;bottom:max(30px,env(safe-area-inset-bottom))!important;width:auto!important;max-height:55dvh!important;z-index:10001!important}
+#map:has(#fsMapSidePanel.open) .maplibregl-popup{display:none!important}
+#map .maplibregl-popup{max-width:calc(100% - 24px)!important}
+#map .maplibregl-popup-content{min-width:0!important;overflow-wrap:anywhere;max-height:45vh!important}
+#map .maplibregl-popup-content>div{min-width:0!important}
+.bottom a>span:first-child{font-size:20px!important}.bottom a b,.bottom a b span{font-size:11px!important;line-height:1.2}

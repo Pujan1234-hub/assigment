@@ -14,7 +14,7 @@ function render(){
   const el=$('rainTiming');if(!el)return;
   renderWeather();
   if($('rainForecastMeta'))$('rainForecastMeta').textContent='';
-  if(!point){el.textContent=tr('वर्षा सुरु/रोकिने अनुमानका लागि “मेरो हालको स्थान” थिच्नुहोस् वा नेपालमा निगरानी क्षेत्र छान्नुहोस्।','Tap “My Current Location” or choose a Nepal monitoring point for rain timing.');return}
+  if(!point){el.textContent=window.__fsLocationLastError?tr('स्थान प्राप्त भएन। Facebook भित्र खुलेको भए ⋮ बाट बाहिरी ब्राउजरमा खोल्नुहोस्, स्थान अनुमति दिनुहोस् र मेरो हालको स्थान थिच्नुहोस्। वा नदी नक्साबाट नेपालमा निगरानी स्थान छान्नुहोस्।','Location unavailable. If opened inside Facebook, use ⋮ to open in your browser, allow location access and tap My Current Location. Or choose a Nepal monitoring point on the river map.'):tr('मौसमका लागि मेरो हालको स्थान थिच्नुहोस् वा नेपालमा निगरानी स्थान छान्नुहोस्।','Tap My Current Location or choose a Nepal monitoring point for weather.');return}
   const stale=forecast&&Date.now()-fetchedAt>TTL;
   if(!forecast){el.textContent=tr('वर्षाको ताजा पूर्वानुमान उपलब्ध छैन • स्वतः पुनः जाँच हुँदैछ','Fresh rain forecast unavailable • retrying automatically');return}
   if(stale) el.textContent=tr('पछिल्लो मौसम पूर्वानुमान देखाइँदैछ • नयाँ डेटा स्वतः पुनः जाँच हुँदैछ','Showing the last weather forecast • checking for a fresh update automatically');
@@ -29,7 +29,7 @@ function render(){
   $('rainForecastMeta').textContent=tr(`${point.kind==='gps'?(gpsFresh?'हालको GPS':'पछिल्लो GPS'):'छानिएको निगरानी'} क्षेत्र • Open-Meteo पूर्वानुमान • ${zone} • जाँच ${clock(fetchedAt,zone,lang())}। यी अनुमान हुन्; ठ्याक्कै १५-मिनेटको स्थानीय मापन होइन।`,`${point.kind==='gps'?(gpsFresh?'Current GPS':'Last GPS'):'Selected monitoring'} area • Open-Meteo forecast • ${zone} • checked ${clock(fetchedAt,zone,lang())}. Estimates, not exact local 15-minute observations.`)+(error?tr(' पछिल्लो जाँच असफल भयो।',' Latest check failed.'):'');
 }
 function renderWeather(){
-  if(!forecast){for(const id of ['temp','rain','humidity','wind'])if($(id)&&$(id).textContent!=='—')$(id).textContent='—';if($('weatherText'))$('weatherText').textContent=tr('ताजा मौसम पूर्वानुमान उपलब्ध छैन','Fresh weather forecast unavailable');return}const c=forecast.current;
+  if(!forecast){for(const id of ['temp','rain','humidity','wind'])if($(id)&&$(id).textContent!=='—')$(id).textContent='—';if($('weatherText'))$('weatherText').textContent=!point?tr('मौसमका लागि स्थान छान्नुहोस्','Select a location for weather'):controller&&!error?tr('मौसम लोड हुँदैछ…','Loading local weather…'):tr('ताजा मौसम पूर्वानुमान उपलब्ध छैन','Fresh weather forecast unavailable');return}const c=forecast.current;
   for(const [id,value] of Object.entries({temp:Number.isFinite(c.temperature_2m)?Math.round(c.temperature_2m)+'°':'—°',rain:forecast.rainMm.toFixed(1)+' mm',humidity:Number.isFinite(c.relative_humidity_2m)?Math.round(c.relative_humidity_2m)+'%':'—',wind:Number.isFinite(c.wind_speed_10m)?Math.round(c.wind_speed_10m)+' km/h':'—'}))if($(id))$(id).textContent=value;
   if($('weatherText'))$('weatherText').textContent=forecast.wetNow
     ?tr('पूर्वानुमान: वर्षा','Forecast: rain')
@@ -43,7 +43,7 @@ function toMillis(value){
 }
 function basicForecast(j){
   const c=j?.current||{},precip=Number(c.precipitation??c.rain??0);
-  if(!Number.isFinite(Number(c.temperature_2m))) throw Error('Incomplete basic weather forecast');
+  if(typeof c.temperature_2m!=='number'||!Number.isFinite(c.temperature_2m)) throw Error('Incomplete basic weather forecast');
   const hourly=j?.hourly||{},times=Array.isArray(hourly.time)?hourly.time:[],rain=Array.isArray(hourly.rain)?hourly.rain:[],showers=Array.isArray(hourly.showers)?hourly.showers:[],total=Array.isArray(hourly.precipitation)?hourly.precipitation:[];
   const now=Date.now(),wetNow=Number.isFinite(precip)&&precip>=.5;
   let start=null,stop=null,sawWet=wetNow,coverageUntil=now+60*60000;
@@ -92,9 +92,9 @@ async function refresh(force=false){
       const fallbackController=new AbortController();
       const fallbackTimeout=setTimeout(()=>fallbackController.abort(),10000);
       try {
-        forecast=await fetchBasicForecast(next,fallbackController.signal);fetchedAt=Date.now();
+        const parsed=await fetchBasicForecast(next,fallbackController.signal);if(generation!==serial)return;forecast=parsed;fetchedAt=Date.now();
         error='';render();await alerts.check();
-      } catch(fallbackError) { error=String(fallbackError);render(); }
+      } catch(fallbackError) { if(generation===serial){error=String(fallbackError);render();} }
       finally { clearTimeout(fallbackTimeout); }
     }
   }
@@ -109,6 +109,7 @@ function boot(){
   const meta=document.createElement('div');meta.id='rainForecastMeta';meta.style.cssText='font-size:.75rem;line-height:1.5;margin-top:8px';$('rainTiming')?.after(meta);alerts.mount(document.querySelector?.('#more .fsMoreLinks')||meta);
   window.FloodSafeRain={refresh,request:()=>window.FloodSafeCurrentLocation?.locate?.(),get state(){return {lat:point?.lat,lon:point?.lon,point,forecast,fetchedAt,error}}};
   for(const event of ['fscurrentlocation','fsfocuschange'])window.addEventListener(event,()=>void refresh());
+  window.addEventListener('fslocationerror',()=>render());
   for(const event of ['fslanguage','fspurelanguage'])window.addEventListener(event,()=>{render();alerts.render()});
   for(const event of ['online','focus','pageshow'])window.addEventListener(event,()=>void refresh());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refresh();tick()}});

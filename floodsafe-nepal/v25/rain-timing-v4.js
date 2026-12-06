@@ -106,7 +106,7 @@ function tick(){
 }
 const alerts=setupRainAlerts({getPoint:()=>point,getLanguage:lang,refresh:()=>refresh(true)});
 function boot(){
-  const meta=document.createElement('div');meta.id='rainForecastMeta';meta.style.cssText='font-size:.75rem;line-height:1.5;margin-top:8px';$('rainTiming')?.after(meta);alerts.mount(document.querySelector('#more .fsMoreLinks')||meta);
+  const meta=document.createElement('div');meta.id='rainForecastMeta';meta.style.cssText='font-size:.75rem;line-height:1.5;margin-top:8px';$('rainTiming')?.after(meta);alerts.mount(document.querySelector?.('#more .fsMoreLinks')||meta);
   window.FloodSafeRain={refresh,request:()=>window.FloodSafeCurrentLocation?.locate?.(),get state(){return {lat:point?.lat,lon:point?.lon,point,forecast,fetchedAt,error}}};
   for(const event of ['fscurrentlocation','fsfocuschange'])window.addEventListener(event,()=>void refresh());
   for(const event of ['fslanguage','fspurelanguage'])window.addEventListener(event,()=>{render();alerts.render()});

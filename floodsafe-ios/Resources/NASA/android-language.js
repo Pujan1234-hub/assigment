@@ -1,0 +1,1 @@
+try{const l=new URL(location.href).searchParams.get('lang');if(l==='en'||l==='ne')localStorage.setItem('fs-lang',l);}catch{}

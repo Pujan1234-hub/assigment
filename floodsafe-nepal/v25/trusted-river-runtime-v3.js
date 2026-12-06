@@ -8,7 +8,7 @@ const CURRENT_MS=30*60*1000,FUTURE_MS=5*60*1000,POLL_VISIBLE=10000,POLL_RETRY=50
 let busy=false,lastSig='',lastGood=0,timer=0,lastRaw=[],lastSource='',lastFetchedAt=null;
 const flat=o=>o&&typeof o==='object'&&o.fields&&typeof o.fields==='object'?{...o.fields,...o}:o;
 const val=(o,ks)=>{o=flat(o);for(const k of ks){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return null};
-const num=v=>{if(typeof v==='number')return Number.isFinite(v)?v:null;if(v===null||v===undefined||v==='')return null;const n=Number(String(v).replace(/[^0-9.+-]/g,''));return Number.isFinite(n)?n:null};
+const num=v=>{if(typeof v==='number')return Number.isFinite(v)?v:null;if(v===null||v===undefined||v==='')return null;if(typeof v!=='string'||!v.trim()||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*m)?$/i.test(v.trim()))return null;const n=Number(v.trim().replace(/\s*m$/i,''));return Number.isFinite(n)?n:null};
 const rows=j=>Array.isArray(j)?j:Array.isArray(j?.results)?j.results:Array.isArray(j?.data)?j.data:Array.isArray(j?.data?.results)?j.data.results:[];
 const measureTime=o=>val(o,['_measurementTime','waterLevelOn','water_level_on','measuredOn','measured_on','measurementTime','measurement_time','observationTime','observation_time','observedAt','observed_at','datetime','timestamp']);
 const level=o=>num(val(o,['_lastWaterLevel','waterLevel','water_level','currentWaterLevel','current_water_level','currentLevel','current_level','level','value']));

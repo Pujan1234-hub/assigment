@@ -11,7 +11,7 @@ function setFilter(map,id,filter){if(map.getLayer(id))try{map.setFilter(id,filte
 function namedOnly(map){
   for(const id of['hydro-complete-shadow','hydro-complete-lines','hydro-complete-live-flow','hydro-complete-status-glow','hydro-complete-hit'])setFilter(map,id,NAMED);
   setFilter(map,'hydro-complete-flood-pulse',NAMED_ALERT);
-  if(map.getLayer('hydro-complete-selected'))setFilter(map,'hydro-complete-selected',['all',NAMED,['!=',['get','id'],'__none__']]);
+  // Selected river filter is owned by the map selection runtime; never select all rivers.
 }
 function ensureGlow(map){
   if(!map.getSource('hydro-complete')||!map.isStyleLoaded?.())return;
@@ -48,7 +48,7 @@ async function installRadar(map){
   }catch(e){window.__fsWeatherOverlayState={ok:false,kind:'precipitation-radar',error:String(e?.message||e),checkedAt:new Date().toISOString()};}
 }
 function bind(map){if(bound===map)return;bound=map;map.on?.('style.load',()=>setTimeout(apply,120));map.on?.('moveend',()=>setTimeout(apply,60));installRadar(map);clearInterval(radarRefresh);radarRefresh=setInterval(()=>{if(!document.hidden)installRadar(map)},10*60*1000)}
-function apply(){const map=mapNow();if(!map||!map.isStyleLoaded?.())return false;bind(map);namedOnly(map);ensurePlaceLabels(map);ensureGlow(map);animateGlow();window.__fsNamedRiverMode={enabled:true,checkedAt:new Date().toISOString()};return true}
+function apply(){const map=mapNow();if(!map||!map.isStyleLoaded?.())return false;bind(map);namedOnly(map);ensurePlaceLabels(map);ensureGlow(map);window.__fsNamedRiverMode={enabled:true,checkedAt:new Date().toISOString()};return true}
 for(const ev of['fsmapready','fs281mapready','fsriverlinestatus','fsriverupdate','fstrustedriverupdate'])window.addEventListener(ev,()=>setTimeout(apply,80));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){apply();const map=mapNow();if(map&&!radarLayers.length)installRadar(map)}});
 let tries=0,t=setInterval(()=>{if(apply()||++tries>160)clearInterval(t)},180);

@@ -251,6 +251,7 @@ struct Dashboard: View {
     @State private var district=""
     @State private var showForecast=false
     @State private var showRain=false
+    @StateObject private var safety=EmergencyPresentation()
     @State private var showSathi=false
     @State private var showAdvanced=false
     @State private var satellite=true
@@ -405,6 +406,7 @@ struct Dashboard: View {
                                 if !m.locationMessage.isEmpty { Text(m.locationMessage).font(.caption) }
                                 Button { m.requestLocation() } label: { Label(t("मेरो हालको स्थान","My current location"),systemImage:"location.fill").frame(maxWidth:.infinity).padding(10).background(.white.opacity(0.15),in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain)
                             }.padding().foregroundColor(.white).background(LinearGradient(colors:[navy,Color(red:0.1,green:0.35,blue:0.45)],startPoint:.top,endPoint:.bottom),in:RoundedRectangle(cornerRadius:20))
+                            EmergencyBanner(safety:safety,english:english)
                             riskCard
                             Button {showForecast.toggle()} label: {
                                 Label(t("७ दिनको स्थानीय मौसम पूर्वानुमान","7-day local weather forecast"),systemImage:"chart.bar").font(.subheadline.bold()).frame(maxWidth:.infinity).padding(12).background(.white,in:RoundedRectangle(cornerRadius:12))
@@ -500,7 +502,7 @@ struct Dashboard: View {
             }.background(cream).presentationDetents([.medium,.large]).presentationDragIndicator(.visible)
         }
         .task(id:phase) {
-            guard phase == .active else { return }
+            guard phase == .active else { safety.stopAlarm(); return }
             while !Task.isCancelled {
                 m.refreshLocalWeather()
                 async let rivers: Void = m.refresh()

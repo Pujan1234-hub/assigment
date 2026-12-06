@@ -35,9 +35,13 @@ function updateUI(){
  const current=verified?rows.filter(o=>runtime.rawHasObservation(o)&&now-Date.parse(runtime.measureTime(o))<=600000&&Date.parse(runtime.measureTime(o))<=now+300000).length:0;
  const source=(active||saved)?.source==='bipad'?'BIPAD':(active||saved)?.source==='dhm'?'DHM':'BIPAD/DHM';
  const watch=(active||saved)?.source==='bipad'&&(Number.isInteger((active||saved)?.watchCount))&&(active||saved).watchCount>=0?(active||saved).watchCount:null;
- const watchLabel=watch===null?'':(isEn()?'River Watch: ':'River Watch: ')+watch+' • ';
- const summary=watchLabel+(isEn()?total+' official stations • '+display+' readings ≤30 min • '+current+' ≤10 min • '+source+(verified?'':' • reconnecting / cached catalogue'):total+' आधिकारिक स्टेशन • '+display+' मापन ≤३० मिनेट • '+current+' ≤१० मिनेट • '+source+(verified?'':' • पुनः जडान / सुरक्षित सूची'));
- for(const [id,value] of [['stationCount',watch??(total||'—')],['fsMapSimpleCounts',summary],['feedFresh',summary],['stationLabel',watch===null?(isEn()?'Official stations':'आधिकारिक स्टेशन'):(isEn()?'Watch stations':'निगरानी स्टेशन')]]){const el=document.getElementById(id);if(el&&el.textContent!==String(value))el.textContent=String(value);}
+ const counts=active?.reportedCounts||{normal:0,watch:0,warning:0,danger:0};
+ const primary=verified&&watch!==null?(isEn()?'Source: BIPAD · River Watch: ':'स्रोत: BIPAD · निगरानी स्टेशन: ')+watch:source+' · '+(isEn()?'Official stations: ':'आधिकारिक स्टेशन: ')+total;
+ const reported=verified&&watch!==null?'\n🔴 '+counts.danger+' 🟠 '+counts.warning+' 🟡 '+counts.watch+' 🔵 '+counts.normal+' · '+(isEn()?'Last reported status':'पछिल्लो स्थिति'):'';
+ const secondary='\n'+(isEn()?'Stations on map: '+total+' · Readings within 30 min: '+display+' · Within 10 min: '+current:'नक्सामा स्टेशन: '+total+' · ३० मिनेटभित्र मापन: '+display+' · १० मिनेटभित्र: '+current);
+ const offline=verified?'':'\n'+(isEn()?'Source unavailable / cached catalogue':'स्रोत उपलब्ध छैन / सुरक्षित सूची');
+ for(const [id,value] of [['stationCount',watch??(total||'—')],['fsMapSimpleCounts',primary+reported+secondary+offline],['feedFresh',primary+reported+secondary+offline],['stationLabel',watch===null?(isEn()?'Official stations':'आधिकारिक स्टेशन'):(isEn()?'Watch stations':'निगरानी स्टेशन')]]){const el=document.getElementById(id);if(el&&el.textContent!==String(value))el.textContent=String(value);if(el&&(id==='feedFresh'||id==='fsMapSimpleCounts'))el.style.whiteSpace='pre-line';}
+
 }
 function boot(){
   ensureUI();updateUI();

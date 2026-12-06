@@ -28,7 +28,7 @@ const availability=tr(`${all} स्टेशन • ${available} उपलब�
 
 text('nationalRiverFresh',tr('पछिल्लो स्रोत मापन: ','Newest source observation: ')+fmt(r.newestMeasurement)+' • '+tr('अन्तिम प्रयास: ','Last attempt: ')+fmt(r.checkedAt));
 for(const card of [$('nationalRivers'),$('nearTitle')?.closest('.card')]){const b=card?.querySelector('.badge');if(b){b.textContent=tr('स्वतः जाँच','Auto-check');b.className='badge '+(current?'green':'amber')}}
-text('nearSub',tr('नजिकका ताजा मापन मात्र। पुरानो मापन नक्सामा स्टेशन थिचेर हेर्नुहोस्।','Fresh nearby readings only. Tap a map station for dated details.'));
+
 text('riverStatusSub',tr('सबै official स्टेशन • आजको पछिल्लो मापन • स्वतः जाँच','All official stations • today’s latest reading per station • automatic checks'));
 const x=$('nationalRealtimeCoverage');if(x)x.style.display='none';text('newsSub','RONB Post • Radio Nepal • News24 Nepal');
 }finally{locking=false}}

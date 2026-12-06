@@ -16,7 +16,7 @@ if(!window.__fsSmoothMapLoadingV17){
   (async()=>{
     try{
       hint('🇳🇵 नक्सा जोडिँदैछ…');
-      await import('./map-core-v4.js?v=13');
+      await import('./map-core-v4.js?v=14');
       window.__fsMapCoreV4Loaded=true;
       if(!await ensureMapLibre())throw Error('MapLibre unavailable');
       await import('./map-smooth-v3.js?v=16');

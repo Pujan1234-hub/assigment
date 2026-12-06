@@ -25,13 +25,13 @@ function updateUI(){
   if(!el)return;
   const s=window.__fsRiverRealtimeState||{};
   const g=window.__fsGaugeRenderState||{};
-  const total=Number(g.catalog||s.catalogWithCoordinates||s.catalogCount||0);
+  const total=Number(window.__fsNativeStationFeed?.stations?.length||g.catalog||s.catalogWithCoordinates||s.catalogCount||0);
   const latest=Number(g.latest||s.latestCount||s.currentCount||0);
   const noLatest=Number(g.noLatest||s.withoutObservationCount||Math.max(0,total-latest));
-  const current=Number(window.__fsCurrentOfficialRisk?.current??g.current??s.currentCount??0);const ok=s.connected===true;
+  const current=Number(window.__fsCurrentOfficialRisk?.current??g.current??s.currentCount??0);const ok=s.connected===true;const native=window.__fsNativeStationFeed;const source=native?.source==='bipad'?'BIPAD':native?.source==='dhm'?'DHM':null;
   el.textContent=isEn()
-    ?`${total} official stations • ${current} fresh • ${Math.max(0,total-current)} no fresh reading • ${ok?'official feed connected':'reconnecting'}`
-    :`${total} official स्टेशन • ${current} ताजा मापन • ${Math.max(0,total-current)} ताजा छैन • ${ok?'official feed connected':'पुनः जडान हुँदैछ'}`;
+    ?`${total} official stations • ${current} fresh • ${Math.max(0,total-current)} no fresh reading • ${source|| (ok?'official feed':'reconnecting')}`
+    :`${total} official स्टेशन • ${current} ताजा मापन • ${Math.max(0,total-current)} ताजा छैन • ${source|| (ok?'आधिकारिक स्रोत':'पुनः जडान हुँदैछ')}`;
 }
 function boot(){
   ensureUI();updateUI();

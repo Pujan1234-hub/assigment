@@ -34,8 +34,10 @@ function updateUI(){
  const display=verified?rows.filter(o=>runtime.rawHasObservation(o)&&runtime.isCurrentTime(runtime.measureTime(o))).length:0;
  const current=verified?rows.filter(o=>runtime.rawHasObservation(o)&&now-Date.parse(runtime.measureTime(o))<=600000&&Date.parse(runtime.measureTime(o))<=now+300000).length:0;
  const source=(active||saved)?.source==='bipad'?'BIPAD':(active||saved)?.source==='dhm'?'DHM':'BIPAD/DHM';
- const summary=isEn()?total+' official stations • '+display+' readings ≤30 min • '+current+' ≤10 min • '+source+(verified?'':' • reconnecting / cached catalogue'):total+' आधिकारिक स्टेशन • '+display+' मापन ≤३० मिनेट • '+current+' ≤१० मिनेट • '+source+(verified?'':' • पुनः जडान / सुरक्षित सूची');
- for(const [id,value] of [['stationCount',total||'—'],['fsMapSimpleCounts',summary],['feedFresh',summary]]){const el=document.getElementById(id);if(el&&el.textContent!==String(value))el.textContent=String(value);}
+ const watch=(active||saved)?.source==='bipad'&&(Number.isInteger((active||saved)?.watchCount))&&(active||saved).watchCount>=0?(active||saved).watchCount:null;
+ const watchLabel=watch===null?'':(isEn()?'River Watch: ':'River Watch: ')+watch+' • ';
+ const summary=watchLabel+(isEn()?total+' official stations • '+display+' readings ≤30 min • '+current+' ≤10 min • '+source+(verified?'':' • reconnecting / cached catalogue'):total+' आधिकारिक स्टेशन • '+display+' मापन ≤३० मिनेट • '+current+' ≤१० मिनेट • '+source+(verified?'':' • पुनः जडान / सुरक्षित सूची'));
+ for(const [id,value] of [['stationCount',watch??(total||'—')],['fsMapSimpleCounts',summary],['feedFresh',summary],['stationLabel',watch===null?(isEn()?'Official stations':'आधिकारिक स्टेशन'):(isEn()?'Watch stations':'निगरानी स्टेशन')]]){const el=document.getElementById(id);if(el&&el.textContent!==String(value))el.textContent=String(value);}
 }
 function boot(){
   ensureUI();updateUI();

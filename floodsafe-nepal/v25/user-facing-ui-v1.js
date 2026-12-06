@@ -1,7 +1,7 @@
 (()=>{'use strict';
 if(window.__fsUserFacingUIV2)return;window.__fsUserFacingUIV2=true;
 const $=id=>document.getElementById(id),lang=()=>window.FloodSafe?.state?.lang||localStorage.getItem('fs-flood-lang')||'ne',tr=(ne,en)=>lang()==='en'?en:ne;
-let open=false,locking=false,raf=0;
+let open=true,locking=false,raf=0;
 const text=(id,value)=>{const e=$(id),v=String(value??'');if(e&&e.textContent!==v)e.textContent=v};
 function style(){if($('fsUserFacingStyle'))return;const s=document.createElement('style');s.id='fsUserFacingStyle';s.textContent=`#fsOpenMapBtn{display:block;width:100%;border:0;border-radius:15px;padding:13px 15px;margin:8px 0 10px;background:#e8f5ff;color:#075985;font:800 15px system-ui;cursor:pointer}.fsMapClosed .mapCanvas{display:none!important}.fsMapClosed .mapTools{display:none!important}.fsTechHide{display:none!important}@media(max-width:720px){#fsOpenMapBtn{display:block}.mapCard{padding-bottom:10px}.mapCard.fsMapOpen #fsOpenMapBtn{background:#eef2f7;color:#334155}.mapCanvas{min-height:62vh}.mapHead .head{align-items:flex-start}.mapHead h3{font-size:1rem}.mapHead .muted{font-size:.8rem}.bottom{z-index:8000}.app{padding-bottom:90px}}`;document.head.appendChild(s)}
 function button(){const card=$('map');if(!card)return;let b=$('fsOpenMapBtn');if(!b){b=document.createElement('button');b.id='fsOpenMapBtn';b.type='button';card.querySelector('.mapHead')?.insertAdjacentElement('afterend',b);b.addEventListener('click',()=>open?close():show())}renderButton()}
@@ -25,6 +25,6 @@ text('riverStatusSub',tr('सबै official स्टेशन • आजको
 const x=$('nationalRealtimeCoverage');if(x)x.style.display='none';text('newsSub','RONB Post • Radio Nepal • News24 Nepal');
 }finally{locking=false}}
 function queueFriendly(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;friendly()})}
-function boot(){style();button();friendly();setInterval(()=>{if(!document.hidden)friendly()},3000);window.addEventListener('resize',renderButton);window.addEventListener('fslanguage',()=>{renderButton();friendly()});for(const ev of['fsriverupdate','fstrustedriverupdate','fsriverheartbeat','fsgaugesrendered'])window.addEventListener(ev,queueFriendly);window.FloodSafeMobileMap={open:show,close,get isOpen(){return open}}}
+function boot(){style();button();friendly();setTimeout(()=>{if(open){try{window.FloodSafeMap?.map?.resize?.()}catch{}window.dispatchEvent(new CustomEvent('fsmapvisibility',{detail:{open:true}}))}},120);setInterval(()=>{if(!document.hidden)friendly()},3000);window.addEventListener('resize',renderButton);window.addEventListener('fslanguage',()=>{renderButton();friendly()});for(const ev of['fsriverupdate','fstrustedriverupdate','fsriverheartbeat','fsgaugesrendered'])window.addEventListener(ev,queueFriendly);window.FloodSafeMobileMap={open:show,close,get isOpen(){return open}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

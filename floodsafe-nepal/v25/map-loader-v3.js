@@ -19,11 +19,11 @@ if(!window.__fsSmoothMapLoadingV17){
       await import('./map-core-v4.js?v=16');
       window.__fsMapCoreV4Loaded=true;
       if(!await ensureMapLibre())throw Error('MapLibre unavailable');
-      await import('./map-smooth-v3.js?v=17');
+      await import('./map-smooth-v3.js?v=18');
       window.__fsSmoothMapLoaded=true;
       await import('./hydro-smooth-v2.js?v=14');
       window.__fsHydroSmoothLoaded=true;
-      await import('./river-rain-fallback-v1.js?v=3').catch(()=>{});
+      await import('./river-rain-fallback-v1.js?v=4').catch(()=>{});
       window.__fsRiverRainFallbackLoaded=true;
     }catch(err){
       window.__fsSmoothMapLoadingV17=false;

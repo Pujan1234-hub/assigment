@@ -451,6 +451,7 @@ struct Dashboard: View {
                             ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)
                             NewsKnowledgeCard(articles:m.news,available:m.newsAvailable,english:english)
                             GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
+                            DisasterStatusCard(english:english)
                             Link(t("गोपनीयता नीति","Privacy policy"),destination:URL(string:"https://pjbuilts.com/floodsafe-nepal/v25/privacy.html")!)
                             Text(t("यो प्रारम्भिक परीक्षण संस्करण हो। आपत्कालीन सूचना सक्रिय छैनन्।","Early test build. Emergency notifications are not enabled.")).foregroundColor(.secondary)
                         }

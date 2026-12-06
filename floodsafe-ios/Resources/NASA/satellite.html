@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08223b"><meta name="description" content="NASA satellite rainfall and landslide model imagery in Nepal's 77 districts">
+<title>NASA Nepal Satellite Monitor · FloodSafe Nepal</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="./monitor.css?v=20261023-nasa1"><link rel="stylesheet" href="./satellite.css?v=20261028-district-details2"></head>
+<body data-view="satellite">
+
+<main class="wrap">
+<section class="satHero"><div><div class="overline">NEPAL SATELLITE VIEW</div><h1>Satellite Monitor</h1><p>NASA rainfall and landslide exposure across Nepal. Search any of 77 districts on our map.</p></div>
+<div class="satHealth"><span class="status" id="satHealthRain">Checking rainfall</span><span class="status" id="satHealthLand">Checking landslide</span></div></section>
+<section class="satControl" aria-label="Map controls">
+<div class="satLayers" role="group" aria-label="Choose satellite layer">
+<button id="satRain" class="satChoice selected" type="button" aria-pressed="true">☔ Satellite rainfall</button>
+<button id="satLandslide" class="satChoice" type="button" aria-pressed="false">⛰ Landslide exposure</button>
+</div>
+<div class="satDistrictControls"><input id="satDistrictSearch" type="search" placeholder="Search district or town…" aria-label="Search Nepal districts or towns" autocomplete="off">
+<select id="satDistrict" aria-label="Select Nepal district" hidden><option value="">All Nepal</option></select>
+<button id="satReset" type="button" class="satReset">↖ All Nepal</button></div>
+<div id="satSuggestions" class="satSuggestions" role="listbox" aria-label="Matching Nepal districts" hidden></div>
+<div class="satDate" id="satDateRow"><label for="satDate">Imagery date</label><select id="satDate" aria-label="NASA rainfall imagery date"></select><span id="satDateNote">Date requested from NASA GIBS</span></div>
+</section>
+<div class="satDataNotice" id="satDataNotice">Rainfall colors show NASA satellite estimates. A blank map does not confirm zero rainfall.</div>
+<section class="satMapShell"><div id="satMap" role="region" aria-label="Nepal-only NASA satellite imagery with district boundaries"><div class="satMapLoading">Loading Nepal map…</div></div>
+<div class="satFoot"><span>🇳🇵 Nepal districts only</span><span id="satMapSource">NASA satellite services</span></div></section>
+<div class="satInfoGrid">
+<section class="satDistrictInfo" id="satSelected"><div class="kicker">SELECTED AREA</div><h2 id="satSelectedTitle">Nepal · 77 districts</h2><p id="satSelectedDetails">Tap a district boundary or select a district above to see its area on the satellite map.</p><div id="satSelectedMeta" class="satMeta"></div></section>
+<section class="satDistrictInfo satForecastDetails" id="satForecastDetails">
+ <div class="kicker">DISTRICT MODEL FORECAST · NOT SATELLITE MEASUREMENT</div>
+ <h2 id="satForecastTitle">Choose a district for forecast details</h2>
+ <p id="satForecastExplainer">Tap a district on the map. Current NASA imagery availability and independently sourced forecast-model estimates will be shown separately.</p>
+ <div class="satForecastGrid" id="satForecastGrid" hidden>
+  <div><small>Today's forecast rainfall</small><strong id="satForecastToday">—</strong><span>Weather model · mm</span></div>
+  <div><small>Today + tomorrow forecast rainfall</small><strong id="satForecast48">—</strong><span>Weather model · mm</span></div>
+  <div><small>7-day forecast rainfall</small><strong id="satForecast7">—</strong><span>Weather model · mm</span></div>
+  <div><small>7-day peak modelled river flow</small><strong id="satForecastFlow">—</strong><span>GloFAS grid · m³/s</span></div>
+ </div>
+ <div class="satForecastStatus" id="satForecastStatus" role="status">Select a district to see real forecast values.</div>
+ <p class="satForecastSource" id="satForecastSource">Sources: Open-Meteo weather forecast and Copernicus GloFAS river model. Forecasts are not measured rainfall, river height, or official warnings.</p>
+  
+</section>
+<section class="satGuide"><div class="kicker">HOW TO READ THIS MAP</div><h2 id="satGuideTitle">Satellite rainfall</h2><p id="satGuideText">Colored areas show estimated rainfall intensity in NASA GPM imagery for the selected date. Clear/blank areas may be dry, unavailable or outside recent coverage.</p>
+<div class="satKey" id="satKey"><span>Less intense</span><i></i><span>More intense rain</span></div>
+<div class="satLandslideKey" id="satLandslideKey" hidden><span class="satLegendItem"><i style="background:#f5df69"></i>Lower relative exposure</span><span class="satLegendItem"><i style="background:#ee8b48"></i>Moderate</span><span class="satLegendItem"><i style="background:#d64d47"></i>Higher relative exposure</span></div>
+<div class="satCaution">Satellite imagery and model outlooks are not river water-level measurements or official flood warnings. Check local notices during severe weather.</div></section>
+</div>
+<p class="satCredit">Imagery: <a href="https://gpm.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA GPM</a> / <a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Earthdata GIBS</a>. Landslide exposure: <a href="https://landslides.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA LHASA</a>. Map tiles © Esri. District outlines: FloodSafe Nepal boundary data. NASA does not endorse FloodSafe Nepal. Internet is required for live imagery and model forecasts.</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="./android-language.js"></script>
+<script src="./satellite.js?v=20261028-dharan1" defer></script>
+<script src="./language-bridge.js?v=20261028-dharan1" defer></script>
+
+</body></html>

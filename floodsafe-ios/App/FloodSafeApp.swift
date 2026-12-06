@@ -133,10 +133,10 @@ struct Weather: Decodable { let current: CurrentWeather; let hourly: HourlyWeath
             do {
                 let (data,response) = try await URLSession.shared.data(from:u.url!)
                 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-                let response = try JSONDecoder().decode(Weather.self,from:data)
-                let w = response.current
+                let decoded = try JSONDecoder().decode(Weather.self,from:data)
+                let w = decoded.current
                 guard let t=w.time, recent(Date(timeIntervalSince1970:Double(t)),minutes:45), w.temperature_2m != nil else { throw URLError(.cannotParseResponse) }
-                if !Task.isCancelled { weather=w;hourly=response.hourly }
+                if !Task.isCancelled { weather=w;hourly=decoded.hourly }
             } catch { if !Task.isCancelled { weatherError=true } }
         }
     }
@@ -247,7 +247,6 @@ struct Dashboard: View {
     @Environment(\.scenePhase) private var phase
     @State private var page=0
     @State private var selected: Gauge?
-    @State private var region=MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1))
     @State private var query=""
     @State private var district=""
     @State private var showForecast=false

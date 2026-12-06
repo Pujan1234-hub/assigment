@@ -1,9 +1,9 @@
 (()=>{'use strict';
 if(window.__fsRiverDistrictLiveV9)return;window.__fsRiverDistrictLiveV9=true;
 const $=id=>document.getElementById(id),lang=()=>window.FloodSafe?.state?.lang||'ne',tr=(ne,en)=>lang()==='en'?en:ne;
-const FRESH_MS=20*60*1000,FUTURE_MS=5*60*1000;
+const FRESH_MS=10*60*1000,FUTURE_MS=5*60*1000;
 const val=(o,ks)=>{for(const k of ks){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return null};
-const num=v=>{const n=Number(String(v??'').replace(/[^0-9.+-]/g,''));return Number.isFinite(n)?n:null};
+const num=v=>{if(v===null||v===undefined||typeof v==='boolean'||!String(v).trim())return null;const t=String(v).trim().replace(/\s*m$/i,'');if(!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t))return null;const n=Number(t);return Number.isFinite(n)?n:null};
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));
 const stamp=o=>val(o,['_measurementTime','waterLevelOn','water_level_on','measuredOn','measured_on','measurementTime','measurement_time','observationTime','observation_time','observedAt','observed_at','datetime','timestamp']);
 const level=o=>num(val(o,['waterLevel','water_level','currentWaterLevel','current_water_level','currentLevel','current_level','level','_lastWaterLevel']));

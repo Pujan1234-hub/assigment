@@ -88,3 +88,6 @@ body.fsMapScreen{overflow:hidden!important}
 #map:not(.fsFullMap) #riverMapGL{height:100%!important;min-height:0!important}
 #map #fsMapSidePanel{max-height:340px!important;scrollbar-gutter:stable}
 #map.fsFullMap #fsMapSidePanel.open{max-height:55dvh!important}
+
+/* Native Android-style lightweight national overview and separate map screen */
+#fsNativeStationPreview{display:block;width:100%;padding:0;border:1px solid #315f67;border-radius:14px;overflow:hidden;background:#173b3d;cursor:pointer}#fsNativeStationPreview svg{display:block;width:100%;height:auto;aspect-ratio:870/470}#map:not(.fsFullMap) .mapCanvas{height:1px!important;min-height:0!important;position:absolute!important;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none}#map.fsFullMap #fsNativeStationPreview{display:none}#map.fsFullMap .mapCanvas{visibility:visible;pointer-events:auto}body.fsMapScreen [id*="sathi" i]:not(#map *),body.fsMapScreen [id*="Sathi" i]:not(#map *){visibility:hidden!important}#map:not(.fsFullMap) #fsMapSidePanel{display:none!important}#map.fsFullMap #fsMapSidePanel.open{display:block!important}#map.fsFullMap #fsMapSimpleStatus{flex:none}#map.fsFullMap .mapCanvas{min-height:0!important;flex:1!important}

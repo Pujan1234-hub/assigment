@@ -219,8 +219,7 @@ struct Weather: Decodable { let current: CurrentWeather; let hourly: HourlyWeath
     var currentNepalLocation: CLLocation? {
         guard let l=location, l.horizontalAccuracy >= 0,
               abs(l.timestamp.timeIntervalSinceNow) <= 120,
-              (26.1...30.8).contains(l.coordinate.latitude),
-              (79.8...88.5).contains(l.coordinate.longitude) else { return nil }
+              NepalSafetyBoundary.contains(lat:l.coordinate.latitude,lon:l.coordinate.longitude) else { return nil }
         return l
     }
     func distance(_ g: Gauge) -> Double? {
@@ -253,6 +252,12 @@ struct Dashboard: View {
     @State private var district=""
     @State private var showForecast=false
     @State private var showRain=false
+    @State private var showSathi=false
+    @State private var showAdvanced=false
+    @State private var satellite=true
+    @State private var terrain=false
+    @State private var riverGlow=true
+    @State private var resetMap=0
     private func t(_ ne:String,_ en:String)->String { english ? en : ne }
     private func fmt(_ n:Double?,_ suffix:String="")->String { n.map { String(format:"%.1f",$0)+suffix } ?? "—" }
     private func label(_ s:String)->String {
@@ -352,12 +357,9 @@ struct Dashboard: View {
         }.buttonStyle(.plain)
     }
     private var map: some View {
-        Map(coordinateRegion:$region,annotationItems:m.gauges) { g in
-            MapAnnotation(coordinate:g.coordinate) {
-                Button { selected=g } label: {
-                    Circle().fill(m.isFresh(g) ? stageColor(m.reportStage(g)) : Color.gray).overlay(Circle().stroke(stageColor(m.reportStage(g)),lineWidth:2)).frame(width:12,height:12).padding(5)
-                }.buttonStyle(.plain).accessibilityLabel(g.name)
-            }
+        NativeRiverMap(items:m.gauges.map { .init(gauge:$0,status:m.reportStage($0),fresh:m.isFresh($0)) },
+                       satellite:satellite,terrain:terrain,glow:riverGlow,resetToken:resetMap,userLocation:m.location) { id in
+            selected=m.gauges.first{$0.id==id}
         }.clipShape(RoundedRectangle(cornerRadius:16))
     }
     var body: some View {
@@ -373,7 +375,18 @@ struct Dashboard: View {
                 Button { Task { await m.refresh() } } label: { Image(systemName:"arrow.clockwise").foregroundColor(.white) }.accessibilityLabel(t("अद्यावधिक","Refresh"))
             }.padding().background(navy)
             if page==1 {
-                VStack { summary; map; Button(t("पूरा नेपाल","Reset Nepal")) { region=MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1)) }.padding(8) }.padding(10)
+                VStack(spacing:8) {
+                    summary
+                    map
+                    HStack {
+                        Button(satellite ? t("सडक","Street"):t("उपग्रह","Satellite")){satellite.toggle()}
+                        Button(terrain ? "2D":"3D"){terrain.toggle()}
+                        Button(t("नदी glow","River glow")){riverGlow.toggle()}
+                        Button(t("नेपाल","Nepal")){resetMap+=1}
+                    }.font(.caption.bold()).buttonStyle(.bordered)
+                    Text(t("नीलो रेखा नदीको नक्सा हो, ताजा बहाव मापन होइन।","Blue lines show mapped waterways, not measured live flow.")).font(.caption2)
+                    Link("© OpenStreetMap contributors · ODbL",destination:URL(string:"https://www.openstreetmap.org/copyright")!).font(.caption2)
+                }.padding(10)
             } else {
                 ScrollView {
                     VStack(spacing:12) {
@@ -398,13 +411,13 @@ struct Dashboard: View {
                                 Label(t("७ दिनको स्थानीय मौसम पूर्वानुमान","7-day local weather forecast"),systemImage:"chart.bar").font(.subheadline.bold()).frame(maxWidth:.infinity).padding(12).background(.white,in:RoundedRectangle(cornerRadius:12))
                             }.buttonStyle(.plain)
                             if showForecast {ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)}
-                            if let loc=m.location, !((26.1...30.8).contains(loc.coordinate.latitude) && (79.8...88.5).contains(loc.coordinate.longitude)) {
+                            if let loc=m.location, !NepalSafetyBoundary.contains(lat:loc.coordinate.latitude,lon:loc.coordinate.longitude) {
                                 Text(t("नेपाल बाहिरको हालको स्थान • स्थानीय मौसम","Outside Nepal • local weather")).font(.caption.bold()).frame(maxWidth:.infinity,alignment:.leading).padding(10).background(Color.cyan.opacity(0.10),in:RoundedRectangle(cornerRadius:12))
                             }
                             HStack(spacing:8) {
                                 Button { showRain.toggle(); Task { await m.refreshRain() } } label: { Label(t("वर्षा","Rain"),systemImage:"cloud.rain").frame(maxWidth:.infinity).padding(12).background(Color.cyan.opacity(0.12),in:RoundedRectangle(cornerRadius:14)) }
                                 Button { page=3 } label: { Label(t("नदी","Rivers"),systemImage:"water.waves").frame(maxWidth:.infinity).padding(12).background(Color.green.opacity(0.13),in:RoundedRectangle(cornerRadius:14)) }
-                                Button { page=4 } label: { Label(t("थप","More"),systemImage:"square.grid.2x2").frame(maxWidth:.infinity).padding(12).background(gold.opacity(0.25),in:RoundedRectangle(cornerRadius:14)) }
+                                Button { showAdvanced=true } label: { Label(t("उन्नत","Advanced"),systemImage:"sparkles").frame(maxWidth:.infinity).padding(12).background(gold.opacity(0.25),in:RoundedRectangle(cornerRadius:14)) }
                             }.buttonStyle(.plain).font(.subheadline.bold())
                             if showRain {RainGaugeCard(location:m.currentNepalLocation,rows:m.rainRows,english:english)}
                             homeMap
@@ -433,6 +446,8 @@ struct Dashboard: View {
                             Link("BIPAD Portal",destination:URL(string:"https://bipadportal.gov.np/")!)
                         } else {
                             Text(t("अन्य सुविधाहरू","More features")).font(.title2.bold())
+                            Button("FloodSafe Sathi AI"){showSathi=true}.buttonStyle(.borderedProminent)
+                            Button(t("उन्नत जानकारी","Advanced information")){showAdvanced=true}.buttonStyle(.bordered)
                             RainGaugeCard(location:m.currentNepalLocation,rows:m.rainRows,english:english)
                             ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)
                             NewsKnowledgeCard(articles:m.news,available:m.newsAvailable,english:english)
@@ -449,6 +464,15 @@ struct Dashboard: View {
                 }
             }.padding(8).background(navy)
         }.background(cream)
+        .overlay(alignment:.bottomTrailing) {
+            if page==0 {
+                Button {showSathi=true} label: {
+                    Label("FloodSafe Sathi AI",systemImage:"sparkles").font(.caption.bold()).padding(13).foregroundColor(navy).background(cream,in:Capsule()).overlay(Capsule().stroke(gold,lineWidth:1)).shadow(radius:3)
+                }.buttonStyle(.plain).padding(.trailing,14).padding(.bottom,80)
+            }
+        }
+        .fullScreenCover(isPresented:$showSathi){SathiView(english:english).environmentObject(m)}
+        .fullScreenCover(isPresented:$showAdvanced){AdvancedView(english:english).environmentObject(m)}
         .sheet(item:$selected) { g in
             ScrollView {
                 VStack(alignment:.leading,spacing:15) {

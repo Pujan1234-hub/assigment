@@ -1,0 +1,536 @@
+{
+  "source": "Nepal district boundaries (same version as existing FloodSafe map)",
+  "count": 77,
+  "districts": [
+    {
+      "name": "Achham",
+      "province": "P7",
+      "lat": 29.0761,
+      "lon": 81.32993
+    },
+    {
+      "name": "Arghakhanchi",
+      "province": "P5",
+      "lat": 27.91857,
+      "lon": 83.06306
+    },
+    {
+      "name": "Baglung",
+      "province": "P4",
+      "lat": 28.36115,
+      "lon": 83.22994
+    },
+    {
+      "name": "Baitadi",
+      "province": "P7",
+      "lat": 29.49045,
+      "lon": 80.56792
+    },
+    {
+      "name": "Bajhang",
+      "province": "P7",
+      "lat": 29.72567,
+      "lon": 81.1674
+    },
+    {
+      "name": "Bajura",
+      "province": "P7",
+      "lat": 29.58733,
+      "lon": 81.54164
+    },
+    {
+      "name": "Banke",
+      "province": "P5",
+      "lat": 28.09153,
+      "lon": 81.86638
+    },
+    {
+      "name": "Bara",
+      "province": "P2",
+      "lat": 27.08171,
+      "lon": 85.06964
+    },
+    {
+      "name": "Bardiya",
+      "province": "P5",
+      "lat": 28.35022,
+      "lon": 81.41778
+    },
+    {
+      "name": "Bhaktapur",
+      "province": "P3",
+      "lat": 27.68624,
+      "lon": 85.45052
+    },
+    {
+      "name": "Bhojpur",
+      "province": "P1",
+      "lat": 27.18423,
+      "lon": 87.0528
+    },
+    {
+      "name": "Chitwan",
+      "province": "P3",
+      "lat": 27.57833,
+      "lon": 84.39625
+    },
+    {
+      "name": "Dadeldhura",
+      "province": "P7",
+      "lat": 29.22412,
+      "lon": 80.49361
+    },
+    {
+      "name": "Dailekh",
+      "province": "P6",
+      "lat": 28.89667,
+      "lon": 81.67486
+    },
+    {
+      "name": "Dang",
+      "province": "P5",
+      "lat": 27.98187,
+      "lon": 82.43498
+    },
+    {
+      "name": "Darchula",
+      "province": "P7",
+      "lat": 30.0061,
+      "lon": 80.88405
+    },
+    {
+      "name": "Dhading",
+      "province": "P3",
+      "lat": 27.94107,
+      "lon": 84.99131
+    },
+    {
+      "name": "Dhankuta",
+      "province": "P1",
+      "lat": 26.97008,
+      "lon": 87.35522
+    },
+    {
+      "name": "Dhanusha",
+      "province": "P2",
+      "lat": 26.813,
+      "lon": 86.03132
+    },
+    {
+      "name": "Dolakha",
+      "province": "P3",
+      "lat": 27.80825,
+      "lon": 86.17146
+    },
+    {
+      "name": "Dolpa",
+      "province": "P6",
+      "lat": 29.21346,
+      "lon": 83.04222
+    },
+    {
+      "name": "Doti",
+      "province": "P7",
+      "lat": 29.16681,
+      "lon": 80.88079
+    },
+    {
+      "name": "Eastern Rukum",
+      "province": "P5",
+      "lat": 28.67024,
+      "lon": 82.77646
+    },
+    {
+      "name": "Gorkha",
+      "province": "P4",
+      "lat": 28.31009,
+      "lon": 84.75378
+    },
+    {
+      "name": "Gulmi",
+      "province": "P5",
+      "lat": 28.08836,
+      "lon": 83.30962
+    },
+    {
+      "name": "Humla",
+      "province": "P6",
+      "lat": 30.03846,
+      "lon": 81.85439
+    },
+    {
+      "name": "Ilam",
+      "province": "P1",
+      "lat": 26.85882,
+      "lon": 87.94207
+    },
+    {
+      "name": "Jajarkot",
+      "province": "P6",
+      "lat": 28.88275,
+      "lon": 82.19519
+    },
+    {
+      "name": "Jhapa",
+      "province": "P1",
+      "lat": 26.59422,
+      "lon": 87.9313
+    },
+    {
+      "name": "Jumla",
+      "province": "P6",
+      "lat": 29.26954,
+      "lon": 82.22662
+    },
+    {
+      "name": "Kailali",
+      "province": "P7",
+      "lat": 28.73966,
+      "lon": 80.87097
+    },
+    {
+      "name": "Kalikot",
+      "province": "P6",
+      "lat": 29.20835,
+      "lon": 81.75226
+    },
+    {
+      "name": "Kanchanpur",
+      "province": "P7",
+      "lat": 28.84271,
+      "lon": 80.35142
+    },
+    {
+      "name": "Kapilvastu",
+      "province": "P5",
+      "lat": 27.63667,
+      "lon": 82.96653
+    },
+    {
+      "name": "Kaski",
+      "province": "P4",
+      "lat": 28.3309,
+      "lon": 84.00796
+    },
+    {
+      "name": "Kathmandu",
+      "province": "P3",
+      "lat": 27.70924,
+      "lon": 85.3366
+    },
+    {
+      "name": "Kavrepalanchok",
+      "province": "P3",
+      "lat": 27.54054,
+      "lon": 85.62216
+    },
+    {
+      "name": "Khotang",
+      "province": "P1",
+      "lat": 27.16905,
+      "lon": 86.79256
+    },
+    {
+      "name": "Lalitpur",
+      "province": "P3",
+      "lat": 27.55103,
+      "lon": 85.34481
+    },
+    {
+      "name": "Lamjung",
+      "province": "P4",
+      "lat": 28.28854,
+      "lon": 84.43202
+    },
+    {
+      "name": "Mahottari",
+      "province": "P2",
+      "lat": 26.87931,
+      "lon": 85.833
+    },
+    {
+      "name": "Makwanpur",
+      "province": "P3",
+      "lat": 27.44528,
+      "lon": 85.1279
+    },
+    {
+      "name": "Manang",
+      "province": "P4",
+      "lat": 28.67779,
+      "lon": 84.2453
+    },
+    {
+      "name": "Morang",
+      "province": "P1",
+      "lat": 26.61807,
+      "lon": 87.46771
+    },
+    {
+      "name": "Mugu",
+      "province": "P6",
+      "lat": 29.62809,
+      "lon": 82.35082
+    },
+    {
+      "name": "Mustang",
+      "province": "P4",
+      "lat": 28.97762,
+      "lon": 83.87017
+    },
+    {
+      "name": "Myagdi",
+      "province": "P4",
+      "lat": 28.5441,
+      "lon": 83.48099
+    },
+    {
+      "name": "Nawalpur",
+      "province": "P4",
+      "lat": 27.72369,
+      "lon": 84.08951
+    },
+    {
+      "name": "Nuwakot",
+      "province": "P3",
+      "lat": 27.93872,
+      "lon": 85.23728
+    },
+    {
+      "name": "Okhaldhunga",
+      "province": "P1",
+      "lat": 27.32269,
+      "lon": 86.43452
+    },
+    {
+      "name": "Palpa",
+      "province": "P5",
+      "lat": 27.83502,
+      "lon": 83.62479
+    },
+    {
+      "name": "Panchthar",
+      "province": "P1",
+      "lat": 27.14727,
+      "lon": 87.8034
+    },
+    {
+      "name": "Parasi",
+      "province": "P5",
+      "lat": 27.55388,
+      "lon": 83.80188
+    },
+    {
+      "name": "Parbat",
+      "province": "P4",
+      "lat": 28.21222,
+      "lon": 83.68491
+    },
+    {
+      "name": "Parsa",
+      "province": "P2",
+      "lat": 27.24202,
+      "lon": 84.75934
+    },
+    {
+      "name": "Pyuthan",
+      "province": "P5",
+      "lat": 28.132,
+      "lon": 82.87857
+    },
+    {
+      "name": "Ramechhap",
+      "province": "P3",
+      "lat": 27.54212,
+      "lon": 86.19004
+    },
+    {
+      "name": "Rasuwa",
+      "province": "P3",
+      "lat": 28.20829,
+      "lon": 85.42999
+    },
+    {
+      "name": "Rautahat",
+      "province": "P2",
+      "lat": 27.00967,
+      "lon": 85.31099
+    },
+    {
+      "name": "Rolpa",
+      "province": "P5",
+      "lat": 28.32163,
+      "lon": 82.61283
+    },
+    {
+      "name": "Rupandehi",
+      "province": "P5",
+      "lat": 27.59147,
+      "lon": 83.40168
+    },
+    {
+      "name": "Salyan",
+      "province": "P6",
+      "lat": 28.39414,
+      "lon": 82.11924
+    },
+    {
+      "name": "Sankhuwasabha",
+      "province": "P1",
+      "lat": 27.60668,
+      "lon": 87.29401
+    },
+    {
+      "name": "Saptari",
+      "province": "P2",
+      "lat": 26.64165,
+      "lon": 86.72811
+    },
+    {
+      "name": "Sarlahi",
+      "province": "P2",
+      "lat": 26.94766,
+      "lon": 85.54336
+    },
+    {
+      "name": "Sindhuli",
+      "province": "P3",
+      "lat": 27.21181,
+      "lon": 85.91797
+    },
+    {
+      "name": "Sindhupalchok",
+      "province": "P3",
+      "lat": 27.90597,
+      "lon": 85.75847
+    },
+    {
+      "name": "Siraha",
+      "province": "P2",
+      "lat": 26.73816,
+      "lon": 86.32998
+    },
+    {
+      "name": "Solukhumbu",
+      "province": "P1",
+      "lat": 27.7544,
+      "lon": 86.71509
+    },
+    {
+      "name": "Sunsari",
+      "province": "P1",
+      "lat": 26.64304,
+      "lon": 87.17624
+    },
+    {
+      "name": "Surkhet",
+      "province": "P6",
+      "lat": 28.68344,
+      "lon": 81.53006
+    },
+    {
+      "name": "Syangja",
+      "province": "P4",
+      "lat": 28.01186,
+      "lon": 83.77284
+    },
+    {
+      "name": "Tanahun",
+      "province": "P4",
+      "lat": 27.94152,
+      "lon": 84.233
+    },
+    {
+      "name": "Taplejung",
+      "province": "P1",
+      "lat": 27.6331,
+      "lon": 87.83587
+    },
+    {
+      "name": "Terhathum",
+      "province": "P1",
+      "lat": 27.14897,
+      "lon": 87.55541
+    },
+    {
+      "name": "Udayapur",
+      "province": "P1",
+      "lat": 26.91767,
+      "lon": 86.6943
+    },
+    {
+      "name": "Western Rukum",
+      "province": "P6",
+      "lat": 28.73206,
+      "lon": 82.47583
+    }
+  ],
+  "cities": [
+    {
+      "name": "Bharatpur city",
+      "district": "Chitwan",
+      "lat": 27.678,
+      "lon": 84.4332
+    },
+    {
+      "name": "Biratnagar city",
+      "district": "Morang",
+      "lat": 26.4525,
+      "lon": 87.2718
+    },
+    {
+      "name": "Birtamod",
+      "district": "Jhapa",
+      "lat": 26.6463,
+      "lon": 87.9869
+    },
+    {
+      "name": "Butwal city",
+      "district": "Rupandehi",
+      "lat": 27.7,
+      "lon": 83.4484
+    },
+    {
+      "name": "Dhangadhi city",
+      "district": "Kailali",
+      "lat": 28.6957,
+      "lon": 80.5954
+    },
+    {
+      "name": "Dharan",
+      "district": "Sunsari",
+      "lat": 26.81436,
+      "lon": 87.27972
+    },
+    {
+      "name": "Hetauda city",
+      "district": "Makawanpur",
+      "lat": 27.4284,
+      "lon": 85.0322
+    },
+    {
+      "name": "Janakpur city",
+      "district": "Dhanusha",
+      "lat": 26.7288,
+      "lon": 85.9257
+    },
+    {
+      "name": "Kathmandu city",
+      "district": "Kathmandu",
+      "lat": 27.7172,
+      "lon": 85.324
+    },
+    {
+      "name": "Nepalgunj city",
+      "district": "Banke",
+      "lat": 28.05,
+      "lon": 81.6167
+    },
+    {
+      "name": "Pokhara city",
+      "district": "Kaski",
+      "lat": 28.2096,
+      "lon": 83.9856
+    }
+  ]
+}

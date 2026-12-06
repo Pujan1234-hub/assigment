@@ -71,10 +71,17 @@ struct Weather: Decodable { let current: CurrentWeather }
     @Published var location: CLLocation?
     @Published var locationMessage = ""
     @Published var weatherError = false
+    @Published var sevenDay: SevenDayForecast?
+    @Published var forecastOutdated = false
+    @Published var government: [GovernmentNotice] = []
+    @Published var governmentAvailable = false
     @Published var lastCheck: Date?
     private let manager = CLLocationManager()
     private var loading = false
     private var weatherTask: Task<Void, Never>?
+    private var forecastTask: Task<Void, Never>?
+    private var lastGovernmentCheck: Date?
+    private var governmentLoading = false
     override init() { super.init(); manager.delegate = self; manager.desiredAccuracy = kCLLocationAccuracyHundredMeters }
     func requestLocation() {
         switch manager.authorizationStatus {
@@ -96,6 +103,7 @@ struct Weather: Decodable { let current: CurrentWeather }
         Task { @MainActor in self.locationMessage = "Location unavailable / स्थान उपलब्ध छैन" }
     }
     func loadWeather(_ c: CLLocationCoordinate2D) {
+        loadForecast(c)
         weatherTask?.cancel(); weather = nil; weatherError = false
         weatherTask = Task {
             var u = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
@@ -108,6 +116,29 @@ struct Weather: Decodable { let current: CurrentWeather }
                 if !Task.isCancelled { weather=w }
             } catch { if !Task.isCancelled { weatherError=true } }
         }
+    }
+    func loadForecast(_ c: CLLocationCoordinate2D) {
+        forecastTask?.cancel()
+        sevenDay=nil; forecastOutdated=false
+        forecastTask=Task {
+            var u=URLComponents(string:"https://pjbuilts.com/api/floodsafe-station-details")!
+            u.queryItems=[.init(name:"kind",value:"hero"),.init(name:"lat",value:String(c.latitude)),.init(name:"lon",value:String(c.longitude))]
+            do {
+                let result=try await OfficialInformation.get(SevenDayForecast.self,url:u.url!)
+                guard !Task.isCancelled else { return }
+                sevenDay=result; forecastOutdated=false
+            } catch {if !Task.isCancelled {forecastOutdated=true}}
+        }
+    }
+    func refreshGovernment() async {
+        guard !governmentLoading else {return}
+        if let last=lastGovernmentCheck,Date().timeIntervalSince(last)<60 {return}
+        governmentLoading=true;defer{governmentLoading=false}
+        lastGovernmentCheck=Date()
+        do {
+            let result=try await OfficialInformation.get(GovernmentFeed.self,url:URL(string:"https://pjbuilts.com/api/floodsafe-official-weather")!)
+            government=result.items.filter{$0.isActive()};governmentAvailable=true
+        } catch { governmentAvailable=false;government=government.filter{$0.isActive()} }
     }
     func refresh() async {
         guard !loading else { return }
@@ -175,6 +206,7 @@ struct Dashboard: View {
     @State private var region=MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1))
     @State private var query=""
     @State private var district=""
+    @State private var showForecast=false
     private func t(_ ne:String,_ en:String)->String { english ? en : ne }
     private func fmt(_ n:Double?,_ suffix:String="")->String { n.map { String(format:"%.1f",$0)+suffix } ?? "—" }
     private func label(_ s:String)->String {
@@ -283,6 +315,10 @@ struct Dashboard: View {
                                 Button { m.requestLocation() } label: { Label(t("मेरो हालको स्थान","My current location"),systemImage:"location.fill").frame(maxWidth:.infinity).padding(10).background(.white.opacity(0.15),in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain)
                             }.padding().foregroundColor(.white).background(LinearGradient(colors:[navy,Color(red:0.1,green:0.35,blue:0.45)],startPoint:.top,endPoint:.bottom),in:RoundedRectangle(cornerRadius:20))
                             riskCard
+                            Button {showForecast.toggle()} label: {
+                                Label(t("७ दिनको स्थानीय मौसम पूर्वानुमान","7-day local weather forecast"),systemImage:"chart.bar").font(.subheadline.bold()).frame(maxWidth:.infinity).padding(12).background(.white,in:RoundedRectangle(cornerRadius:12))
+                            }.buttonStyle(.plain)
+                            if showForecast {ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)}
                             if let loc=m.location, !((26.1...30.8).contains(loc.coordinate.latitude) && (79.8...88.5).contains(loc.coordinate.longitude)) {
                                 Text(t("नेपाल बाहिरको हालको स्थान • स्थानीय मौसम","Outside Nepal • local weather")).font(.caption.bold()).frame(maxWidth:.infinity,alignment:.leading).padding(10).background(Color.cyan.opacity(0.10),in:RoundedRectangle(cornerRadius:12))
                             }
@@ -291,6 +327,7 @@ struct Dashboard: View {
                                 Button { page=4 } label: { Label(t("थप","More"),systemImage:"square.grid.2x2").frame(maxWidth:.infinity).padding(12).background(gold.opacity(0.25),in:RoundedRectangle(cornerRadius:14)) }
                             }.buttonStyle(.plain).font(.subheadline.bold())
                             homeMap
+                            GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
                             summary
                         } else if page==3 {
                             summary
@@ -308,11 +345,13 @@ struct Dashboard: View {
                             TextField(t("स्टेशन खोज्नुहोस्","Search stations"),text:$query).textFieldStyle(.roundedBorder)
                             ForEach(m.gauges.filter { (district.isEmpty || $0.district==district) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)) }) { g in stationRow(g) }
                         } else if page==2 {
-                            Text(t("आधिकारिक सूचना","Official information")).font(.title2.bold())
+                            GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
                             Link("DHM Nepal",destination:URL(string:"https://www.dhm.gov.np/")!)
                             Link("BIPAD Portal",destination:URL(string:"https://bipadportal.gov.np/")!)
                         } else {
                             Text(t("अन्य सुविधाहरू","More features")).font(.title2.bold())
+                            ForecastCard(forecast:m.sevenDay,english:english,outdated:m.forecastOutdated)
+                            GovernmentCard(notices:m.government,available:m.governmentAvailable,english:english)
                             Link(t("गोपनीयता नीति","Privacy policy"),destination:URL(string:"https://pjbuilts.com/floodsafe-nepal/v25/privacy.html")!)
                             Text(t("यो प्रारम्भिक परीक्षण संस्करण हो। आपत्कालीन सूचना सक्रिय छैनन्।","Early test build. Emergency notifications are not enabled.")).foregroundColor(.secondary)
                         }
@@ -353,7 +392,7 @@ struct Dashboard: View {
         }
         .task(id:phase) {
             guard phase == .active else { return }
-            while !Task.isCancelled { await m.refresh(); try? await Task.sleep(nanoseconds:15_000_000_000) }
+            while !Task.isCancelled { await m.refresh(); await m.refreshGovernment(); try? await Task.sleep(nanoseconds:15_000_000_000) }
         }
     }
     private func threshold(_ title:String,_ value:Double?,_ color:Color)->some View {

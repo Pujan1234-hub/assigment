@@ -12,6 +12,10 @@ targets:
     sources:
       - path: App
       - path: Resources
+        excludes: [NASA]
+        buildPhase: resources
+      - path: Resources/NASA
+        type: folder
         buildPhase: resources
     settings:
       base:

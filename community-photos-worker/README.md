@@ -1,0 +1,8 @@
+# Community photos — Cloudflare Workers + D1 (free plan)
+No Supabase or AI. Native Android sends a resized JPEG and photographer/place/district plus consent. Owner manually reviews and publishes. Public API serves only the selected image. Existing production and alerts untouched.
+## One-time deployment (not yet performed)
+1. Create D1 database called floodsafe-community-photos in your Cloudflare free account. Apply schema.sql.
+2. Create separate Worker with worker.mjs, D1 binding named DB. Add distinct random 32+ character ADMIN_SECRET and RATE_SECRET as encrypted secrets, not source. Stay on free plan.
+3. Set a custom domain photos.pjbuilts.com (planned; confirm zone ownership and available DNS first). This exact hostname is in Android source. No existing site routes should be replaced. Check /health, /api/photos (inactive), upload, unauthorized admin, owner login at /admin, publish and restore. Do not build Android before live endpoint verified. The existing admin APK is intentionally unchanged; use separate web inbox for now. Integrate existing admin APK later.
+4. Update privacy notice and establish deletion process before release. Review malicious content manually; no AI or authenticity claim. Android re-encodes JPEG and removes original metadata; worker rejects common metadata markers, but not a general-purpose image sanitizer. Test across devices. Free quota may temporarily reject traffic; no guarantee of unlimited service.
+5. Inbox capped at 200 images; delete rejected or retired submissions to free space. No automatic publication. Public GET cache max 5 min; foreground Android refresh every 15 minutes and on resume. Cache remains offline.

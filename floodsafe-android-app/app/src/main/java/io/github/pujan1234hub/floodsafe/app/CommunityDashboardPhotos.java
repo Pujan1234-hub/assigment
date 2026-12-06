@@ -27,8 +27,8 @@ import java.util.function.Consumer;
 
 /** Decorative photos only. No weather, warning or location dependencies. */
 final class CommunityDashboardPhotos {
-    private static final String API="https://tbsbocnqaufrlgbsnzrf.supabase.co/functions/v1/community-dashboard-photos";
-    private static final int PICK=9186, MAX_UPLOAD=8*1024*1024, MAX_RESPONSE=3*1024*1024;
+    private static final String API="https://photos.pjbuilts.com/api/photos";
+    private static final int PICK=9186, MAX_UPLOAD=12*1024*1024, MAX_RESPONSE=800*1024;
     private static final long POLL=15*60*1000L;
     private final Activity activity;
     private final TextView credit;
@@ -129,7 +129,7 @@ final class CommunityDashboardPhotos {
         LinearLayout form=new LinearLayout(activity);form.setOrientation(LinearLayout.VERTICAL);int p=(int)(16*activity.getResources().getDisplayMetrics().density);form.setPadding(p,p,p,p);
         EditText name=field(form,t("फोटो खिच्ने व्यक्तिको नाम","Photographer name"));
         EditText place=field(form,t("ठाउँ","Place"));EditText district=field(form,t("जिल्ला","District"));
-        CheckBox consent=new CheckBox(activity);consent.setText(t("यो मैले आफैं खिचेको नेपालको फोटो हो। AI जाँच र admin समीक्षा गर्न तथा नाम र फोटो सार्वजनिक गर्न अनुमति दिन्छु।","I took this photo in Nepal. I consent to AI verification, admin review, and public display of my photo and credit."));form.addView(consent);
+        CheckBox consent=new CheckBox(activity);consent.setText(t("यो मैले आफैं खिचेको नेपालको फोटो हो। समीक्षा गर्न र छानिएमा नाम, ठाउँ र फोटो सार्वजनिक गर्न अनुमति दिन्छु।","I took this photo in Nepal. I consent to admin review and, if selected, public display of my photo, location and credit."));form.addView(consent);
         AlertDialog dialog=new AlertDialog.Builder(activity).setTitle(t("नेपालको फोटो पठाउनुहोस्","Submit your Nepal photo")).setView(form).setNegativeButton(t("रद्द","Cancel"),null).setPositiveButton(t("पठाउनुहोस्","Send"),null).create();
         dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             String n=name.getText().toString().trim(),a=place.getText().toString().trim(),b=district.getText().toString().trim();
@@ -147,13 +147,40 @@ final class CommunityDashboardPhotos {
                 if(in==null)throw new IOException("No image");
                 byte[] original=read(in,MAX_UPLOAD);BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(original,0,original.length,o);
                 if(o.outWidth<640||o.outHeight<360||o.outWidth>16000||o.outHeight>16000||!("image/jpeg".equals(o.outMimeType)||"image/png".equals(o.outMimeType)))throw new IOException("Unsupported image");
-                JSONObject payload=new JSONObject().put("photographer",photographer).put("place",place).put("district",district).put("consent",true).put("mime",o.outMimeType).put("image_base64",Base64.encodeToString(original,Base64.NO_WRAP));
+                byte[] jpeg=preparePhoto(original,o);
+                JSONObject payload=new JSONObject().put("photographer",photographer).put("place",place).put("district",district).put("consent",true).put("mime","image/jpeg").put("image_base64",Base64.encodeToString(jpeg,Base64.NO_WRAP));
                 JSONObject reply=request("POST",payload);ok=reply.optBoolean("accepted")&&!reply.optString("submission_id").isEmpty();
             }catch(Exception ignored){}
             final boolean accepted=ok;main.post(()->{uploading=false;if(closed)return;if(submitLabel!=null)submitLabel.setEnabled(true);
-                toast(accepted?t("फोटो समीक्षाका लागि पठाइयो।","Photo sent for review."):t("फोटो पठाउन सकिएन। JPG/PNG ८ MB सम्म र इन्टरनेट जाँच्नुहोस्।","Could not send photo. Check internet and JPG/PNG size (up to 8 MB)."));
+                toast(accepted?t("फोटो समीक्षाका लागि पठाइयो।","Photo sent for review."):t("फोटो पठाउन सकिएन। JPG/PNG १२ MB सम्म र इन्टरनेट जाँच्नुहोस्।","Could not send photo. Check internet and JPG/PNG size (up to 12 MB)."));
             });
         });
+    }
+    private static byte[] preparePhoto(byte[] original,BitmapFactory.Options bounds)throws IOException {
+        BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=1;
+        while(Math.max(bounds.outWidth,bounds.outHeight)/options.inSampleSize>2000)options.inSampleSize*=2;
+        Bitmap decoded=BitmapFactory.decodeByteArray(original,0,original.length,options);
+        if(decoded==null)throw new IOException("Invalid image");
+        Bitmap image=decoded;
+        try{
+            android.media.ExifInterface exif=new android.media.ExifInterface(new ByteArrayInputStream(original));
+            int orientation=exif.getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);
+            android.graphics.Matrix matrix=new android.graphics.Matrix();
+            switch(orientation){case 2:matrix.setScale(-1,1);break;case 3:matrix.setRotate(180);break;case 4:matrix.setScale(1,-1);break;case 5:matrix.setRotate(90);matrix.postScale(-1,1);break;case 6:matrix.setRotate(90);break;case 7:matrix.setRotate(-90);matrix.postScale(-1,1);break;case 8:matrix.setRotate(-90);break;default:break;}
+            if(!matrix.isIdentity()){image=Bitmap.createBitmap(decoded,0,0,decoded.getWidth(),decoded.getHeight(),matrix,true);if(image!=decoded)decoded.recycle();}
+        }catch(IOException ignored){}
+        try{
+            for(int attempt=0;attempt<4;attempt++){
+                int max=1600-attempt*240;
+                float scale=Math.min(1f,(float)max/Math.max(image.getWidth(),image.getHeight()));
+                Bitmap resized=scale<1?Bitmap.createScaledBitmap(image,Math.max(1,Math.round(image.getWidth()*scale)),Math.max(1,Math.round(image.getHeight()*scale)),true):image;
+                ByteArrayOutputStream out=new ByteArrayOutputStream();
+                boolean ok=resized.compress(Bitmap.CompressFormat.JPEG,84-attempt*12,out);
+                if(resized!=image)resized.recycle();
+                if(ok&&out.size()<=320*1024)return out.toByteArray();
+            }
+            throw new IOException("Cannot compress photo");
+        }finally{image.recycle();}
     }
     private void toast(String text){if(!closed&&!activity.isFinishing())Toast.makeText(activity,text,Toast.LENGTH_LONG).show();}
 }

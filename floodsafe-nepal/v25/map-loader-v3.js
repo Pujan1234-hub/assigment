@@ -16,13 +16,13 @@ if(!window.__fsSmoothMapLoadingV17){
   (async()=>{
     try{
       hint('🇳🇵 नक्सा जोडिँदैछ…');
+      await import('./map-core-v4.js?v=13');
+      window.__fsMapCoreV4Loaded=true;
       if(!await ensureMapLibre())throw Error('MapLibre unavailable');
-      await import('./map-smooth-v3.js?v=15');
+      await import('./map-smooth-v3.js?v=16');
       window.__fsSmoothMapLoaded=true;
       await import('./hydro-smooth-v2.js?v=13');
       window.__fsHydroSmoothLoaded=true;
-      await import('./map-core-v4.js?v=12');
-      window.__fsMapCoreV4Loaded=true;
       await import('./river-rain-fallback-v1.js?v=3').catch(()=>{});
       window.__fsRiverRainFallbackLoaded=true;
     }catch(err){

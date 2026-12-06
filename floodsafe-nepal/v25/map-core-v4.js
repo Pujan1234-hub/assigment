@@ -9,13 +9,13 @@ function ensureUI(){
   if(!box){
     box=document.createElement('div');
     box.id='fsMapSimpleStatus';
-    box.innerHTML='<div class="fs-live-title">🌊 BIPAD नदी Official Live Feed</div><div id="fsMapSimpleCounts">Official river data जोडिँदैछ…</div><div class="fs-live-legend"><span>🔵 latest सामान्य</span><span>🟡 सतर्क</span><span>🟠 चेतावनी</span><span>🔴 खतरा</span><span>⚪ latest छैन</span></div>';
-    host.appendChild(box);
+    box.innerHTML='<div class="fs-live-title">🌊 आधिकारिक नदी स्टेशन</div><div id="fsMapSimpleCounts">Official river data जोडिँदैछ…</div><div class="fs-live-legend"><span>🔵 ताजा सामान्य</span><span>🟡 सतर्क</span><span>🟠 चेतावनी</span><span>🔴 खतरा</span><span>⚪ ताजा छैन</span></div>';
+    host.before(box);
   }else{
     const title=box.querySelector('.fs-live-title');
-    if(title)title.textContent=isEn()?'🌊 BIPAD River Official Live Feed':'🌊 BIPAD नदी Official Live Feed';
+    if(title)title.textContent=isEn()?'🌊 Official river stations':'🌊 BIPAD नदी Official Live Feed';
     let legend=box.querySelector('.fs-live-legend');
-    if(legend)legend.innerHTML=isEn()?'<span>🔵 latest normal</span><span>🟡 watch</span><span>🟠 warning</span><span>🔴 danger</span><span>⚪ no latest</span>':'<span>🔵 latest सामान्य</span><span>🟡 सतर्क</span><span>🟠 चेतावनी</span><span>🔴 खतरा</span><span>⚪ latest छैन</span>';
+    if(legend)legend.innerHTML=isEn()?'<span>🔵 fresh normal</span><span>🟡 watch</span><span>🟠 warning</span><span>🔴 danger</span><span>⚪ no fresh reading</span>':'<span>🔵 latest सामान्य</span><span>🟡 सतर्क</span><span>🟠 चेतावनी</span><span>🔴 खतरा</span><span>⚪ latest छैन</span>';
   }
   return box;
 }
@@ -28,10 +28,10 @@ function updateUI(){
   const total=Number(g.catalog||s.catalogWithCoordinates||s.catalogCount||0);
   const latest=Number(g.latest||s.latestCount||s.currentCount||0);
   const noLatest=Number(g.noLatest||s.withoutObservationCount||Math.max(0,total-latest));
-  const ok=s.connected!==false;
+  const current=Number(window.__fsCurrentOfficialRisk?.current??g.current??s.currentCount??0);const ok=s.connected===true;
   el.textContent=isEn()
-    ?`${total} official stations • ${latest} latest readings • ${noLatest} no latest • ${ok?'official feed connected':'reconnecting'}`
-    :`${total} official स्टेशन • ${latest} latest reading • ${noLatest} latest छैन • ${ok?'official feed connected':'पुनः जडान हुँदैछ'}`;
+    ?`${total} official stations • ${current} fresh • ${Math.max(0,total-current)} no fresh reading • ${ok?'official feed connected':'reconnecting'}`
+    :`${total} official स्टेशन • ${current} ताजा मापन • ${Math.max(0,total-current)} ताजा छैन • ${ok?'official feed connected':'पुनः जडान हुँदैछ'}`;
 }
 function boot(){
   ensureUI();updateUI();

@@ -140,6 +140,26 @@ struct Weather: Decodable { let current: CurrentWeather }
         guard connected,recent(lastCheck,minutes:2) else { return "unknown" }
         return stage(reports[g.id]?.reportedStatus ?? (isFresh(g) ? g.reportedStatus : nil))
     }
+    var currentNepalLocation: CLLocation? {
+        guard let l=location, l.horizontalAccuracy >= 0,
+              abs(l.timestamp.timeIntervalSinceNow) <= 120,
+              (26.1...30.8).contains(l.coordinate.latitude),
+              (79.8...88.5).contains(l.coordinate.longitude) else { return nil }
+        return l
+    }
+    func distance(_ g: Gauge) -> Double? {
+        currentNepalLocation.map { $0.distance(from: CLLocation(latitude:g.lat,longitude:g.lon))/1000 }
+    }
+    var nearby: [Gauge] {
+        guard currentNepalLocation != nil else { return [] }
+        return Array(gauges.filter { (distance($0) ?? .infinity) <= 30 }
+            .sorted { (distance($0) ?? .infinity) < (distance($1) ?? .infinity) }.prefix(5))
+    }
+    func reportedCount(_ status: String) -> Int? {
+        guard connected, recent(lastCheck,minutes:2) else { return nil }
+        if feed?.activeObservationSource == "bipad" { return reports.values.filter { stage($0.reportedStatus)==status }.count }
+        return gauges.filter { isFresh($0) && reportStage($0)==status }.count
+    }
     var watchCount: Int? { feed?.activeObservationSource=="bipad" && (feed?.watchCount ?? -1)>=0 ? feed?.watchCount : nil }
 }
 @main struct FloodSafeApp: App {
@@ -154,6 +174,7 @@ struct Dashboard: View {
     @State private var selected: Gauge?
     @State private var region=MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1))
     @State private var query=""
+    @State private var district=""
     private func t(_ ne:String,_ en:String)->String { english ? en : ne }
     private func fmt(_ n:Double?,_ suffix:String="")->String { n.map { String(format:"%.1f",$0)+suffix } ?? "—" }
     private func label(_ s:String)->String {
@@ -166,6 +187,64 @@ struct Dashboard: View {
             Text(t("कुल स्टेशन","Catalogue")+": \(m.gauges.count) · "+t("ताजा मापन","Readings ≤30 min")+": \(m.gauges.filter{m.isFresh($0)}.count)").font(.caption)
             Text(m.connected && recent(m.lastCheck,minutes:2) ? t("आधिकारिक स्रोत","Official source") : t("स्रोत उपलब्ध छैन · पछिल्लो सूची","Source unavailable · cached catalogue")).font(.caption).foregroundColor(.secondary)
         }.frame(maxWidth:.infinity,alignment:.leading).padding().background(.white,in:RoundedRectangle(cornerRadius:16))
+    }
+    private func stat(_ title:String,_ value:Int?) -> some View {
+        VStack(spacing:4) {
+            Text(value.map { String($0) } ?? "—").font(.title3.bold()).foregroundColor(navy)
+            Text(title).font(.caption2.bold()).foregroundColor(.secondary)
+        }.frame(maxWidth:.infinity).padding(9)
+         .background(Color(red:0.94,green:0.95,blue:0.91),in:RoundedRectangle(cornerRadius:14))
+    }
+    private var riskCard: some View {
+        VStack(alignment:.leading,spacing:8) {
+            HStack {
+                Image(systemName:"shield").font(.title2).foregroundColor(.teal)
+                VStack(alignment:.leading) {
+                    Text(t("बाढी जोखिम स्थिति","Flood risk status")).font(.caption.bold())
+                    Text(t("जोखिम पुष्टि भएको छैन","Risk not verified")).font(.headline)
+                }
+                Spacer()
+            }
+            Text(m.currentNepalLocation == nil ? t("नेपालभित्र स्थान सक्रिय गरेपछि नजिकको नदी अवस्था हेर्न सकिन्छ।","Enable a current location in Nepal to see nearby river conditions.") : t("स्थानीय मापन हेर्नुहोस्। आपत्कालीन निगरानी अझै सक्रिय छैन।","See local observations. Emergency monitoring is not enabled yet.")).font(.caption)
+            Text(m.connected && recent(m.lastCheck,minutes:2) ? "BIPAD / DHM · "+t("पछिल्लो आधिकारिक स्थिति","Last reported status") : t("ताजा आधिकारिक स्रोत उपलब्ध छैन","Current official source unavailable")).font(.caption2)
+            HStack {
+                stat(t("निगरानी स्टेशन","Watch stations"),m.watchCount)
+                stat(t("चेतावनी","Warning"),m.reportedCount("warning"))
+                stat(t("खतरा","Danger"),m.reportedCount("danger"))
+            }
+        }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
+         .background(Color(red:0.92,green:0.94,blue:0.95),in:RoundedRectangle(cornerRadius:18))
+    }
+    private var homeMap: some View {
+        VStack(alignment:.leading,spacing:8) {
+            HStack {
+                Text(t("🇳🇵 नदी स्टेशन नक्सा","🇳🇵 River station map")).font(.headline)
+                Spacer()
+                Button(t("पूरा नक्सा ↗","Full map ↗")) { page=1 }.font(.caption.bold())
+                    .padding(9).background(Color.white.opacity(0.15),in:RoundedRectangle(cornerRadius:9))
+            }
+            Button { page=1 } label: {
+                NepalStationPreview(markers:m.gauges.map { g in
+                    .init(id:g.id,lat:g.lat,lon:g.lon,color:stageColor(m.reportStage(g)),fresh:m.isFresh(g))
+                }).frame(height:190)
+            }.buttonStyle(.plain)
+            Text(t("🔴 खतरा  🟠 चेतावनी  🟡 निगरानी  🔵 सामान्य  ⚪ अज्ञात","🔴 Danger  🟠 Warning  🟡 Watch  🔵 Normal  ⚪ Unknown")).font(.caption2)
+            Text(t("रङ्गीन घेरा: स्रोतको पछिल्लो स्थिति","Coloured ring: last reported source status")).font(.caption2)
+        }.padding(12).foregroundColor(.white)
+         .background(Color(red:10/255,green:42/255,blue:57/255),in:RoundedRectangle(cornerRadius:20))
+    }
+    private func stationRow(_ g:Gauge) -> some View {
+        Button { selected=g } label: {
+            HStack {
+                Circle().fill(stageColor(m.reportStage(g))).frame(width:11,height:11)
+                VStack(alignment:.leading,spacing:4) {
+                    Text(g.name).bold()
+                    Text((m.isFresh(g) ? fmt(g.level," m") : t("ताजा मापन छैन","No fresh reading"))+(m.distance(g).map { String(format:" · %.1f km",$0) } ?? "")).font(.caption).foregroundColor(.secondary)
+                }
+                Spacer()
+                Image(systemName:"chevron.right")
+            }.padding().background(.white,in:RoundedRectangle(cornerRadius:12))
+        }.buttonStyle(.plain)
     }
     private var map: some View {
         Map(coordinateRegion:$region,annotationItems:m.gauges) { g in
@@ -180,9 +259,13 @@ struct Dashboard: View {
         VStack(spacing:0) {
             HStack {
                 Image(systemName:"water.waves").font(.title2).foregroundColor(.cyan)
-                Text("FloodSafe Nepal").font(.title3.bold()).foregroundColor(.white)
+                VStack(alignment:.leading,spacing:2) {
+                    (Text("FloodSafe ").foregroundColor(.white)+Text("Nepal").foregroundColor(.cyan)).font(.title3.bold())
+                    Text(t("नेपाल • नदी • बाढी","Nepal • Rivers • Floods")).font(.caption2).foregroundColor(.white.opacity(0.75))
+                }
                 Spacer()
-                Button(english ? "नेपाली" : "English") { english.toggle() }.font(.caption.bold()).padding(9).background(Color.white.opacity(0.14),in:Capsule()).foregroundColor(.white)
+                Button(english ? "NP · EN" : "EN · NP") { english.toggle() }.font(.caption.bold()).padding(9).background(Color.white.opacity(0.14),in:Capsule()).foregroundColor(.white)
+                Button { Task { await m.refresh() } } label: { Image(systemName:"arrow.clockwise").foregroundColor(.white) }.accessibilityLabel(t("अद्यावधिक","Refresh"))
             }.padding().background(navy)
             if page==1 {
                 VStack { summary; map; Button(t("पूरा नेपाल","Reset Nepal")) { region=MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1)) }.padding(8) }.padding(10)
@@ -199,14 +282,31 @@ struct Dashboard: View {
                                 if !m.locationMessage.isEmpty { Text(m.locationMessage).font(.caption) }
                                 Button { m.requestLocation() } label: { Label(t("मेरो हालको स्थान","My current location"),systemImage:"location.fill").frame(maxWidth:.infinity).padding(10).background(.white.opacity(0.15),in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain)
                             }.padding().foregroundColor(.white).background(LinearGradient(colors:[navy,Color(red:0.1,green:0.35,blue:0.45)],startPoint:.top,endPoint:.bottom),in:RoundedRectangle(cornerRadius:20))
+                            riskCard
+                            if let loc=m.location, !((26.1...30.8).contains(loc.coordinate.latitude) && (79.8...88.5).contains(loc.coordinate.longitude)) {
+                                Text(t("नेपाल बाहिरको हालको स्थान • स्थानीय मौसम","Outside Nepal • local weather")).font(.caption.bold()).frame(maxWidth:.infinity,alignment:.leading).padding(10).background(Color.cyan.opacity(0.10),in:RoundedRectangle(cornerRadius:12))
+                            }
+                            HStack(spacing:8) {
+                                Button { page=3 } label: { Label(t("नदी","Rivers"),systemImage:"water.waves").frame(maxWidth:.infinity).padding(12).background(Color.green.opacity(0.13),in:RoundedRectangle(cornerRadius:14)) }
+                                Button { page=4 } label: { Label(t("थप","More"),systemImage:"square.grid.2x2").frame(maxWidth:.infinity).padding(12).background(gold.opacity(0.25),in:RoundedRectangle(cornerRadius:14)) }
+                            }.buttonStyle(.plain).font(.subheadline.bold())
+                            homeMap
                             summary
-                            VStack(alignment:.leading) { HStack { Text(t("नेपाल नदी नक्सा","Nepal river map")).bold(); Spacer(); Button(t("पूरा नक्सा","Full map")) { page=1 } };map.frame(height:240) }.padding(10).background(.white,in:RoundedRectangle(cornerRadius:16))
                         } else if page==3 {
                             summary
-                            TextField(t("स्टेशन खोज्नुहोस्","Search stations"),text:$query).textFieldStyle(.roundedBorder)
-                            ForEach(m.gauges.filter{query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)}) { g in
-                                Button { selected=g } label: { HStack { Circle().fill(stageColor(m.reportStage(g))).frame(width:11,height:11); VStack(alignment:.leading){Text(g.name).bold();Text(m.isFresh(g) ? fmt(g.level," m") : t("ताजा मापन छैन","No fresh reading")).font(.caption).foregroundColor(.secondary)};Spacer();Image(systemName:"chevron.right") }.padding().background(.white,in:RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain)
+                            if m.currentNepalLocation != nil {
+                                Text(t("नजिकका नदी मापन केन्द्र","Nearby river gauges")).font(.headline).frame(maxWidth:.infinity,alignment:.leading)
+                                if m.nearby.isEmpty { Text(t("३० किमिभित्र आधिकारिक स्टेशन भेटिएन।","No official station within 30 km.")).font(.caption) }
+                                ForEach(m.nearby) { g in stationRow(g) }
                             }
+                            Text(t("नेपालभरिका नदी स्टेशन","National river stations")).font(.headline).frame(maxWidth:.infinity,alignment:.leading)
+                            let districts=Array(Set(m.gauges.compactMap { $0.district }.filter { !$0.isEmpty })).sorted()
+                            Picker(t("जिल्ला","District"),selection:$district) {
+                                Text(t("सबै जिल्ला","All districts")).tag("")
+                                ForEach(districts,id:\.self) { d in Text(d).tag(d) }
+                            }.pickerStyle(.menu)
+                            TextField(t("स्टेशन खोज्नुहोस्","Search stations"),text:$query).textFieldStyle(.roundedBorder)
+                            ForEach(m.gauges.filter { (district.isEmpty || $0.district==district) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)) }) { g in stationRow(g) }
                         } else if page==2 {
                             Text(t("आधिकारिक सूचना","Official information")).font(.title2.bold())
                             Link("DHM Nepal",destination:URL(string:"https://www.dhm.gov.np/")!)
@@ -237,7 +337,10 @@ struct Dashboard: View {
                     Text(t("पानीको सतह","Water level")).font(.caption)
                     Text(fmt(m.isFresh(g) ? g.level : oldLevel," m")).font(.largeTitle.bold())
                     if !m.isFresh(g) { Text(t("पछिल्लो मापन · हालको होइन","Last available reading · not live")).font(.caption).foregroundColor(.secondary) }
-                    Text((m.isFresh(g) ? g.observed : (latest?.lastReportedAt ?? g.observed)) ?? "—").font(.caption)
+                    let observedTime = m.isFresh(g) ? g.observed : (latest?.lastReportedAt ?? g.observed)
+                    Text(observedTime.flatMap { date($0) }.map { d in
+                        let f=DateFormatter(); f.timeZone=TimeZone(identifier:"Asia/Kathmandu"); f.locale=Locale(identifier:english ? "en_GB":"ne_NP");f.dateFormat="dd MMM yyyy HH:mm";return f.string(from:d)+" NPT"
+                    } ?? "—").font(.caption)
                     let conflict = g.warning != nil && g.danger != nil && g.danger! <= g.warning!
                     HStack { threshold(t("चेतावनी","Warning"),conflict ? nil : g.warning,.orange); threshold(t("खतरा","Danger"),conflict ? nil : g.danger,.red) }
                     if conflict { Text(t("आधिकारिक सीमाहरू विरोधाभासी छन्।","Official thresholds conflict.")).font(.caption) }

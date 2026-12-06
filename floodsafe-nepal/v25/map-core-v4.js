@@ -19,27 +19,29 @@ function ensureUI(){
   }
   return box;
 }
+function displayRows(){
+ const active=window.__fsNativeStationFeed, saved=window.__fsNativeStationDisplay;
+ const input=active?.stations||saved?.stations||window.FloodSafe?.state?.allRiverStations||[];
+ const unique=new Map();
+ for(const o of input){const c=rt()?.coords?.(o);if(!c)continue;const key=rt()?.ids?.(o)?.[0]||rt()?.name?.(o)+'|'+c.join(',');if(!unique.has(key))unique.set(key,active||!saved?o:{...o,_displayCached:true});}
+ return [...unique.values()];
+}
 function updateUI(){
-  ensureUI();
-  const el=document.getElementById('fsMapSimpleCounts');
-  if(!el)return;
-  const s=window.__fsRiverRealtimeState||{};
-  const g=window.__fsGaugeRenderState||{};
-  const total=Number(window.__fsNativeStationFeed?.stations?.length||g.catalog||s.catalogWithCoordinates||s.catalogCount||0);
-  const latest=Number(g.latest||s.latestCount||s.currentCount||0);
-  const noLatest=Number(g.noLatest||s.withoutObservationCount||Math.max(0,total-latest));
-  const current=Number(window.__fsCurrentOfficialRisk?.current??g.current??s.currentCount??0);const ok=s.connected===true;const native=window.__fsNativeStationFeed;const source=native?.source==='bipad'?'BIPAD':native?.source==='dhm'?'DHM':null;
-  const display=Number(native?.stations?.filter(o=>window.FloodSafeRiverRealtime?.rawHasObservation?.(o)&&window.FloodSafeRiverRealtime?.isCurrentTime?.(window.FloodSafeRiverRealtime.measureTime(o))).length??0);const reported=native?.stations?.filter(o=>o._portalReportedStatus&&o._portalReportedStatus!=='unknown').length??0;const count=document.getElementById('stationCount');if(count&&native?.stations?.length&&count.textContent!==String(total))count.textContent=String(total);
-  const summary=isEn()
-    ?`${total} official stations • ${display} readings ≤30 min • ${current} ≤10 min • ${source|| (ok?'official feed':'reconnecting')}`
-    :`${total} official स्टेशन • ${display} मापन ≤३० मिनेट • ${current} ≤१० मिनेट • ${source|| (ok?'आधिकारिक स्रोत':'पुनः जडान हुँदैछ')}`;
-  const detail=native?.source==='bipad'?(isEn()?` • ${reported} last reported statuses`:` • ${reported} पछिल्लो रिपोर्ट`):'';if(el.textContent!==summary+detail)el.textContent=summary+detail;
+ ensureUI();
+ const active=window.__fsNativeStationFeed, saved=window.__fsNativeStationDisplay, state=window.__fsRiverRealtimeState||{}, runtime=rt();
+ const rows=displayRows(), total=rows.length, now=Date.now();
+ const verified=!!runtime&&(!saved||!!active)&&state.connected===true&&active?.source!=='none';
+ const display=verified?rows.filter(o=>runtime.rawHasObservation(o)&&runtime.isCurrentTime(runtime.measureTime(o))).length:0;
+ const current=verified?rows.filter(o=>runtime.rawHasObservation(o)&&now-Date.parse(runtime.measureTime(o))<=600000&&Date.parse(runtime.measureTime(o))<=now+300000).length:0;
+ const source=(active||saved)?.source==='bipad'?'BIPAD':(active||saved)?.source==='dhm'?'DHM':'BIPAD/DHM';
+ const summary=isEn()?total+' official stations • '+display+' readings ≤30 min • '+current+' ≤10 min • '+source+(verified?'':' • reconnecting / cached catalogue'):total+' आधिकारिक स्टेशन • '+display+' मापन ≤३० मिनेट • '+current+' ≤१० मिनेट • '+source+(verified?'':' • पुनः जडान / सुरक्षित सूची');
+ for(const [id,value] of [['stationCount',total||'—'],['fsMapSimpleCounts',summary],['feedFresh',summary]]){const el=document.getElementById(id);if(el&&el.textContent!==String(value))el.textContent=String(value);}
 }
 function boot(){
   ensureUI();updateUI();
   ['fstrustedriverupdate','fsriverupdate','fsriverheartbeat','fsgaugesrendered','fs281mapready','fslanguage'].forEach(n=>window.addEventListener(n,updateUI));
   setInterval(updateUI,10000);
 }
-window.FloodSafeMapCoreV4={sync:()=>rt()?.refresh?.(),refresh:updateUI};
+window.FloodSafeMapCoreV4={sync:()=>rt()?.refresh?.(),refresh:updateUI,displayRows};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

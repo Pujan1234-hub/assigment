@@ -67,7 +67,7 @@ export function setupRainAlerts({getPoint,getLanguage,refresh}){
   return {mount(after){
     const row=document.createElement('div');row.style.cssText='margin-top:10px;display:flex;flex-wrap:wrap;gap:8px';
     button=document.createElement('button');button.type='button';button.id='rainAlertBtn';button.className='pillBtn';button.style.fontSize='.8rem';button.addEventListener('click',()=>saved?void disable():void enable());row.appendChild(button);
-    testBtn=document.createElement('button');testBtn.type='button';testBtn.id='rainAlertTestBtn';testBtn.className='pillBtn';testBtn.style.fontSize='.8rem';testBtn.addEventListener('click',()=>void test());row.appendChild(testBtn);
+    // Public dashboard does not expose the test-notification control.
     status=document.createElement('div');status.id='rainAlertStatus';status.setAttribute('role','status');status.style.cssText='font-size:.75rem;line-height:1.4;margin-top:6px';after.after(row);row.after(status);render();
     if(saved)void sync();setInterval(()=>void sync(),60000);
   },render,locationChanged(){if(saved){void settings(true).catch(()=>{});void sync()}},check:async()=>{if(saved)await sync()}};

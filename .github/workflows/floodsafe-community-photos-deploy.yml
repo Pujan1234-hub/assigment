@@ -1,0 +1,116 @@
+name: FloodSafe Community Photos - isolated Cloudflare deployment
+on:
+  push:
+    branches: [dev/floodsafe-community-photos]
+    paths: ['.github/workflows/floodsafe-community-photos-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: floodsafe-community-photos-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/dev/floodsafe-community-photos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: community-photos-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate worker source
+        run: node --check worker.mjs
+      - name: Check existing deployment credentials
+        id: ready
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_SECRET: ${{ secrets.FLOODSAFE_PHOTO_ADMIN_SECRET }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" || ${#ADMIN_SECRET} -lt 32 ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cloudflare API token, account ID or dedicated photo admin secret is missing. Nothing deployed."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare dedicated database and configuration (no plan changes)
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_SECRET: ${{ secrets.FLOODSAFE_PHOTO_ADMIN_SECRET }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, hmac, hashlib
+          account=os.environ["CLOUDFLARE_ACCOUNT_ID"]
+          if len(account)!=32 or any(x not in "0123456789abcdefABCDEF" for x in account): raise SystemExit("Invalid account ID")
+          def api(path, method="GET", data=None):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4"+path, method=method, headers={"Authorization":"Bearer "+os.environ["CLOUDFLARE_API_TOKEN"],"Content-Type":"application/json"}, data=None if data is None else json.dumps(data).encode())
+              with urllib.request.urlopen(req,timeout=30) as response: r=json.load(response)
+              if not r.get("success"): raise RuntimeError("Cloudflare API request failed")
+              return r["result"]
+          worker="floodsafe-community-photos"
+          host="photos.pjbuilts.com"
+          zones=api("/zones?"+urllib.parse.urlencode({"name":"pjbuilts.com","account.id":account}))
+          if len(zones)!=1: raise SystemExit("Cannot verify the domain belongs to this account")
+          domain=api("/accounts/"+account+"/workers/domains?"+urllib.parse.urlencode({"hostname":host}))
+          existing=[r for r in domain if r.get("hostname")==host]
+          if any(r.get("service")!=worker for r in existing): raise SystemExit("Photo hostname already belongs to a different Worker")
+          dns=api("/zones/"+zones[0]["id"]+"/dns_records?"+urllib.parse.urlencode({"name":host}))
+          if dns and not existing: raise SystemExit("Photo hostname already has DNS records; refusing to replace")
+          name="floodsafe-community-photos"
+          databases=api("/accounts/"+account+"/d1/database?"+urllib.parse.urlencode({"name":name}))
+          matches=[r for r in databases if r.get("name")==name]
+          if len(matches)>1: raise SystemExit("Ambiguous database name")
+          db=matches[0] if matches else api("/accounts/"+account+"/d1/database","POST",{"name":name})
+          config={"name":worker,"main":"worker.mjs","compatibility_date":"2026-12-01","workers_dev":False,"preview_urls":False,"routes":[{"pattern":host,"custom_domain":True}],"d1_databases":[{"binding":"DB","database_name":name,"database_id":db["uuid"]}]}
+          with open("wrangler.json","w") as f: json.dump(config,f)
+          admin=os.environ["ADMIN_SECRET"]
+          rate=hmac.new(admin.encode(),b"floodsafe-photo-rate-limit-v1",hashlib.sha256).hexdigest()
+          with open(os.environ["RUNNER_TEMP"]+"/floodsafe-photo-secrets.json","w") as f: json.dump({"ADMIN_SECRET":admin,"RATE_SECRET":rate},f)
+          PY
+      - name: Apply isolated photo schema and deploy
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.81.0 d1 execute floodsafe-community-photos --remote --file=schema.sql
+          npx --yes wrangler@4.81.0 deploy --secrets-file "$RUNNER_TEMP/floodsafe-photo-secrets.json"
+      - name: Verify public health and private admin access
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          ADMIN_SECRET: ${{ secrets.FLOODSAFE_PHOTO_ADMIN_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, os, time
+          base="https://photos.pjbuilts.com"
+          def get(path, token=None):
+              headers={"Authorization":"Bearer "+token} if token else {}
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers=headers),timeout=15) as r: return json.load(r)
+          for attempt in range(8):
+              try:
+                  assert get("/health")["ok"] is True
+                  break
+              except Exception:
+                  if attempt==7: raise
+                  time.sleep(10)
+          assert isinstance(get("/api/photos")["active"],bool)
+          try:
+              get("/api/admin/list")
+              raise RuntimeError("Unauthenticated inbox accessible")
+          except urllib.error.HTTPError as exc:
+              assert exc.code==401
+          assert isinstance(get("/api/admin/list",os.environ["ADMIN_SECRET"])["photos"],list)
+          print("Public photo endpoint and authorized private inbox verified.")
+          PY
+      - name: Remove temporary secrets
+        if: always()
+        run: rm -f "$RUNNER_TEMP/floodsafe-photo-secrets.json"

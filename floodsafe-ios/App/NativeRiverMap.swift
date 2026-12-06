@@ -43,7 +43,7 @@ struct NativeRiverMap:UIViewRepresentable {
         return map
     }
     func updateUIView(_ map:MKMapView,context:Context){context.coordinator.parent=self;context.coordinator.apply(map)}
-    static func dismantleUIView(_ uiView:MKMapView,coordinator:Coordinator){uiView.delegate=nil}
+    static func dismantleUIView(_ uiView:MKMapView,coordinator:Coordinator){coordinator.stopGlow();uiView.delegate=nil}
     final class Coordinator:NSObject,MKMapViewDelegate {
         var parent:NativeRiverMap
         var annotations:[String:RiverGaugeAnnotation]=[:]
@@ -53,6 +53,20 @@ struct NativeRiverMap:UIViewRepresentable {
         var lastTerrain:Bool?
         var lastGlow:Bool?
         var gpsPin:MKPointAnnotation?
+        private var glowTimer:Timer?
+        private var moving=false
+        private var phase:CGFloat=0
+        func stopGlow(){glowTimer?.invalidate();glowTimer=nil}
+        private func startGlow(_ map:MKMapView){
+            stopGlow();guard parent.glow else{return}
+            glowTimer=Timer.scheduledTimer(withTimeInterval:1,repeats:true){[weak self,weak map] _ in
+                guard let self=self,let map=map,!self.moving,let h=self.halo,let renderer=map.renderer(for:h) as? MKMultiPolylineRenderer else{return}
+                self.phase=(self.phase+1).truncatingRemainder(dividingBy:12)
+                renderer.lineDashPhase=self.phase;renderer.setNeedsDisplay()
+            }
+        }
+        func mapView(_ mapView:MKMapView,regionWillChangeAnimated animated:Bool){moving=true}
+        func mapView(_ mapView:MKMapView,regionDidChangeAnimated animated:Bool){moving=false}
         var main:MKMultiPolyline?
         var halo:MKMultiPolyline?
         init(parent:NativeRiverMap){self.parent=parent}
@@ -73,13 +87,13 @@ struct NativeRiverMap:UIViewRepresentable {
         }
         func apply(_ map:MKMapView){
             if lastSatellite != parent.satellite || lastTerrain != parent.terrain {
-                map.mapType=parent.satellite ? .hybridFlyover : .standard
+                map.mapType=parent.satellite ? (parent.terrain ? .hybridFlyover:.hybrid) : .standard
                 var camera=map.camera
                 camera.pitch=parent.terrain ? 45:0
                 map.setCamera(camera,animated:false)
                 lastSatellite=parent.satellite;lastTerrain=parent.terrain
             }
-            if lastGlow != parent.glow {lastGlow=parent.glow;installWaterways(map)}
+            if lastGlow != parent.glow {lastGlow=parent.glow;installWaterways(map);startGlow(map)}
             if reset != parent.resetToken {
                 reset=parent.resetToken
                 map.setRegion(MKCoordinateRegion(center:.init(latitude:28.35,longitude:84.1),span:.init(latitudeDelta:5.4,longitudeDelta:10.1)),animated:false)
@@ -122,7 +136,7 @@ struct NativeRiverMap:UIViewRepresentable {
         func mapView(_ mapView:MKMapView,rendererFor overlay:MKOverlay)->MKOverlayRenderer {
             guard let p=overlay as? MKMultiPolyline else{return MKOverlayRenderer(overlay:overlay)}
             let r=MKMultiPolylineRenderer(multiPolyline:p)
-            if p===halo{r.strokeColor=UIColor.systemCyan.withAlphaComponent(0.23);r.lineWidth=5}
+            if p===halo{r.strokeColor=UIColor.systemCyan.withAlphaComponent(0.23);r.lineWidth=5;r.lineDashPattern=[3,9];r.lineDashPhase=phase}
             else{r.strokeColor=UIColor(red:0.13,green:0.67,blue:1,alpha:0.9);r.lineWidth=1.4}
             r.lineCap = .round;r.lineJoin = .round
             return r

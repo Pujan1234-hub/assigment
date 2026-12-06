@@ -23,3 +23,23 @@ html{scroll-behavior:auto}body{font-size:16px}.app{max-width:1180px;margin:auto;
 #outsideNotice[hidden],#mapHint{display:none!important}
 /* Keep the map closed even before the interactive script starts. */
 .fsMapClosed .mapCanvas,.fsMapClosed .mapTools{display:none!important}
+
+
+/* Web presentation refresh — Android v1.0.0 (UI19) navy/cream palette.
+   Presentation only: no changes to station states, visibility rules, data or alert scripts. */
+:root{--fs-radius:20px;--fs-shadow:0 5px 18px rgba(8,34,59,.09);--fs-navy:#082239;--fs-cream:#f5f2e9;--fs-gold:#e0bb72}
+html,body{background:var(--fs-cream);color:#102746}
+body{background:var(--fs-cream);background-attachment:scroll}
+.app{width:min(100%,1180px);padding-top:10px;padding-bottom:100px}
+.top{background:#08223b!important;border:1px solid #20475c;border-radius:20px 20px 12px 12px;margin:0 0 7px!important;padding:12px!important;color:#fff;box-shadow:var(--fs-shadow)}
+.brand{min-width:0;gap:10px}.brand img{width:44px;height:44px;border-radius:13px;background:#fff;padding:2px;flex-shrink:0}.brand h1{font-size:clamp(19px,4vw,26px);line-height:1.15;color:#fff;overflow-wrap:anywhere}.brand small{display:block;color:#b2dce9;font-size:11px;line-height:1.4}
+.top .pillBtn{background:#184f69;color:#fff;border:1px solid #4e8fa4;box-shadow:none;padding:8px 12px;flex-shrink:0}
+.hero{position:relative;background:linear-gradient(148deg,#0c2d4b 0%,#246380 56%,#123e54 100%)!important;border:1px solid #315a71;padding:16px!important;color:white;box-shadow:var(--fs-shadow)}
+.hero .stripe{height:3px;margin-bottom:12px;opacity:.9}.heroTop{min-height:0;gap:6px;font-size:13px;line-height:1.5}.hero .temp{font-size:clamp(46px,10vw,76px)!important;margin:12px 0 5px;line-height:1;font-weight:500;letter-spacing:-.05em}.hero h2{min-height:0;font-size:clamp(18px,4vw,24px);line-height:1.35}.hero p{min-height:0;color:#e1eef7;line-height:1.5;font-size:12px}.hero .rainTiming{min-height:0;background:#08263c88;border-color:#ffffff35;margin-top:8px;padding:8px 10px}.weatherGrid{margin-top:10px;padding-top:10px;gap:8px}.weatherGrid>div{min-height:0;padding:8px;border:1px solid #ffffff26;background:#08263c44;border-radius:12px}.weatherGrid b{font-size:20px}.weatherGrid small{font-size:11px}
+.actions{background:transparent!important;margin:7px 0 12px;padding:0;grid-template-columns:1fr;backdrop-filter:none}.actions .action:not(.alert):not(.on){background:#113a56;color:white;border:1px solid #3d738f;border-radius:13px;box-shadow:none}
+.card{background:#fffefb;border-color:#d8e2dc;box-shadow:var(--fs-shadow);margin-top:12px}.card .head h3{color:#102746}.stat{background:#eff2e7;border-color:#d5decd}.stat small{color:#48667a}
+.mapCard{background:#0a2a39;border-color:#295969}.mapCard .mapHead{padding:6px 4px 12px}.mapCard .head h3{color:#fff}.mapCard .mapHead .muted{color:#cce1e9;display:block;font-size:12px}.mapCard .mapTools button{background:#153c50;border-color:#51788b;color:#fff;box-shadow:none}.mapCard .mapCanvas{border:1px solid #527282}
+.bottom{background:#082039!important;border:1px solid #254f68!important;box-shadow:0 -6px 24px #08203930;gap:4px;padding:6px 7px max(6px,env(safe-area-inset-bottom))}.bottom a{color:#fff;background:#0d314c;border-radius:14px;min-width:0;line-height:1.25}.bottom a.active{background:var(--fs-gold);color:#252d31}.bottom a:focus-visible,.top button:focus-visible,.actions button:focus-visible,.mapTools button:focus-visible{outline:3px solid #e0bb72;outline-offset:2px}
+@media(max-width:680px){.app{padding-top:8px!important}.hero{padding:13px!important}.brand small{display:block;font-size:10px}.mapCard .mapHead .muted{display:block}.bottom{border-radius:18px 18px 0 0!important}.bottom a{font-size:11px}}
+@media(max-width:390px){.brand h1{font-size:18px}.brand img{width:38px;height:38px}.top .pillBtn{font-size:11px;padding:7px 9px}.weatherGrid>div{padding:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.hero,.card,.bottom{transition:none}}

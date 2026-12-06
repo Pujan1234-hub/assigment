@@ -1,62 +1,26 @@
 <!doctype html>
-<html lang="ne">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#eaf6ff">
-  <title>FloodSafe Nepal — गोपनीयता नीति</title>
-  <style>
+<html lang="ne"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eaf6ff"><title>FloodSafe Nepal — गोपनीयता नीति</title><style>
     :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#102a43;background:#eaf6ff}
     *{box-sizing:border-box}body{margin:0}.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 24px rgba(16,42,67,.08)}
     h1{font-size:1.65rem;margin:.2rem 0}.muted{color:#52677a}.back,a{color:#075985;font-weight:700;text-decoration:none}.back{display:inline-block;margin-bottom:10px}h2{font-size:1.08rem;margin:0 0 8px}p,li{line-height:1.55}ul{padding-left:22px}
-  </style>
-</head>
-<body>
-<main class="wrap">
-  <a class="back" href="./index.html">← FloodSafe Nepal</a>
-  <section class="card">
-    <h1>🔒 गोपनीयता नीति / Privacy Policy</h1>
-    <p class="muted">अन्तिम अद्यावधिक: 10 September 2026</p>
-    <p>FloodSafe Nepal ले नेपालका नदी, बाढी, वर्षा र स्थान-सम्बन्धित चेतावनी देखाउन आवश्यक पर्ने न्यूनतम जानकारी मात्र प्रयोग गर्ने उद्देश्य राख्छ। यो नीति Android app को location, notification र SATHI voice सुविधामा लागू हुन्छ।</p>
-  </section>
-  <section class="card">
-    <h2>स्थान (Location)</h2>
-    <p>तपाईंले हालको स्थान प्रयोग गर्दा app ले latitude/longitude प्रयोग गरेर स्थानीय मौसम/वर्षा देखाउँछ र नेपालभित्र हुँदा नजिकको official river station तथा बाढी जोखिम मिलाउँछ। Current-device coordinate app को local preferences मा राखिन सक्छ। Current-GPS mode मा पाँच मिनेटभन्दा पुरानो coordinate alert matching का लागि अमान्य हुन्छ। नेपाल बाहिरको current location स्थानीय rain/weather का लागि प्रयोग हुन सक्छ, तर त्यसबाट Nepal nearby-river alert पठाइँदैन। Live weather/flood/AI उत्तरका लागि आवश्यक location सम्बन्धित configured data service मा request को भागका रूपमा जान सक्छ।</p>
-  </section>
-  <section class="card">
-    <h2>Background location / App बन्द हुँदा</h2>
-    <p>तपाईंले <strong>Warning Alert / बाढी चेतावनी</strong> ON गरेर background safety monitoring स्वीकार गर्नुभयो भने Android ले background location permission माग्न सक्छ। Android 11 वा नयाँ version मा पहिलो permission screen मा “Allow all the time” नदेखिन सक्छ; app ले कारण बताएपछि Android App Settings खोल्न सक्छ ताकि तपाईंले उपलब्ध background-location option आफैं रोज्न सक्नुहोस्।</p>
-    <p>Background location अनुमति हुँदा FloodSafe ले user-visible ongoing foreground-service notification सहित current device location ताजा राख्न सक्छ, app UI बन्द, swipe-away वा screen lock हुँदा पनि। यो location नजिकको official river warning/danger (नेपालभित्र अधिकतम 2 km) र current-area rain/weather मिलाउन प्रयोग हुन्छ। तपाईंले alert बन्द गरेपछि location monitor रोकिन्छ; Android Settings बाट background location permission जहिले पनि हटाउन सकिन्छ। Android को explicit “Force stop” पछि OS ले app फेरि खोल्दासम्म background काम रोक्न सक्छ।</p>
-  </section>
-  <section class="card">
-    <h2>माइक्रोफोन र SATHI voice</h2>
-    <p>Microphone permission SATHI voice वा “Ye Sathi” wake सुविधा प्रयोग गर्दा मात्र आवश्यक हुन्छ। App ले raw microphone recording लाई आफ्नै permanent audio library का रूपमा राख्ने उद्देश्य राख्दैन। Android speech-recognition service ले speech process गर्न सक्छ; त्यसको processing तपाईंको device र speech-service provider को configuration/privacy terms मा निर्भर हुन सक्छ।</p>
-  </section>
-  <section class="card">
-    <h2>Notifications र Firebase</h2>
-    <p>Flood/rain alerts सक्षम गर्दा Firebase Cloud Messaging प्रयोग हुन सक्छ। Firebase ले delivery का लागि app/device token, topic subscription र delivery सम्बन्धित technical metadata process गर्न सक्छ। Local WorkManager fallback ले app बन्द हुँदा पनि periodic river/rain checks गर्न सक्छ।</p>
-  </section>
-  <section class="card">
-    <h2>External data sources</h2>
-    <p>App ले flood, river, weather र public-information सम्बन्धित official/third-party endpoints बाट live data लिन्छ। Source link खोल्दा तपाईं बाह्य website मा जान सक्नुहुन्छ र त्यस website को आफ्नै privacy policy लागू हुन्छ।</p>
-  </section>
-  <section class="card">
-    <h2>तपाईंको नियन्त्रण</h2>
-    <ul>
-      <li>Location, background location, microphone र notification permission Android Settings बाट बन्द गर्न सकिन्छ।</li>
-      <li>Background flood/rain monitoring app भित्रबाट Warning Alert OFF गरेर बन्द गर्न सकिन्छ।</li>
-      <li>SATHI always-on voice छुट्टै बन्द गर्न सकिन्छ।</li>
-      <li>App data clear वा uninstall गर्दा स्थानीय preferences हट्छन्।</li>
-    </ul>
-  </section>
-  <section class="card">
-    <h2>बच्चाहरू र सुरक्षा</h2>
-    <p>FloodSafe Nepal emergency-awareness utility हो; यसले कुनै पनि official evacuation order, local authority वा emergency service को निर्देशन replace गर्दैन। जीवन-जोखिमको अवस्थामा app को notification मात्रमा निर्भर नगर्नुहोस्।</p>
-  </section>
-  <section class="card">
-    <h2>सम्पर्क</h2>
-    <p>Developer/contact details Google Play listing मा राखिनेछ। Project contact का लागि <a href="https://github.com/Pujan1234-hub" target="_blank" rel="noopener noreferrer">Pujan1234-hub GitHub profile</a> प्रयोग गर्न सकिन्छ।</p>
-  </section>
-</main>
-</body>
-</html>
+  
+[hidden]{display:none!important}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.language{display:flex;gap:6px}.language a{padding:9px 13px;background:white;border:1px solid #b7d6e8;border-radius:12px;font-size:.9rem}.language a[aria-current="true"]{background:#0a3048;color:white}
+</style></head><body><main class="wrap"><div class="toolbar"><a class="back" href="./index.html">← FloodSafe Nepal</a><nav class="language" aria-label="Language"><a href="#ne" lang="ne">नेपाली</a><a href="#en" lang="en">English</a></nav></div><article id="ne" lang="ne"><section class="card"><h1>🔒 गोपनीयता नीति</h1><p class="muted">भाषागत सम्पादन: ६ डिसेम्बर २०२६</p><p>FloodSafe Nepal ले नेपालका नदी, बाढी, वर्षा र स्थानसम्बन्धी चेतावनी देखाउन आवश्यक न्यूनतम जानकारी मात्र प्रयोग गर्ने उद्देश्य राख्छ। यो नीति एन्ड्रोइड अनुप्रयोगका स्थान, सूचना र साथी आवाज सुविधामा लागू हुन्छ।</p></section>
+<section class="card"><h2>स्थान</h2><p>तपाईंले हालको स्थान प्रयोग गर्दा स्थानीय मौसम र वर्षा देखाउन अक्षांश तथा देशान्तर प्रयोग गरिन्छ। नेपालभित्र नजिकको आधिकारिक नदी मापन केन्द्र र बाढी जोखिम मिलाउन पनि स्थान प्रयोग हुन्छ। उपकरणको स्थान स्थानीय सेटिङमा राखिन सक्छ। हालको स्थानमा आधारित चेतावनी मिलाउन पाँच मिनेटभन्दा पुरानो स्थान प्रयोग गरिँदैन। नेपाल बाहिरको स्थान स्थानीय मौसम र वर्षाका लागि प्रयोग हुन सक्छ, तर त्यसबाट नेपालका नजिकका नदीको चेतावनी पठाइँदैन। मौसम, बाढी र साथीका उत्तरका लागि आवश्यक स्थान सम्बन्धित डेटा सेवामा अनुरोधसँगै पठाइन सक्छ।</p></section>
+<section class="card"><h2>अनुप्रयोग बन्द हुँदा स्थानको प्रयोग</h2><p>तपाईंले बाढी चेतावनी सक्रिय गरी पृष्ठभूमि निगरानी स्वीकार गर्नुभयो भने एन्ड्रोइडले पृष्ठभूमिमा स्थान प्रयोग गर्ने अनुमति माग्न सक्छ। एन्ड्रोइड ११ वा नयाँ संस्करणमा पहिलो अनुमति पर्दामा सधैँ अनुमति दिने विकल्प नदेखिन सक्छ। अनुप्रयोगले कारण बताएर एन्ड्रोइड सेटिङ खोल्न सक्छ, जहाँ तपाईं आफैँ अनुमति रोज्न सक्नुहुन्छ।</p><p>अनुमति हुँदा निरन्तर देखिने सेवा सूचनासहित अनुप्रयोग बन्द गर्दा, हालैका अनुप्रयोगबाट हटाउँदा वा पर्दा बन्द हुँदा पनि स्थान अद्यावधिक गर्न सकिन्छ। यो स्थान नेपालभित्र अधिकतम दुई किलोमिटरभित्रको नदी चेतावनी वा खतरा र हालको क्षेत्रको मौसम तथा वर्षासँग मिलाउन प्रयोग हुन्छ। चेतावनी बन्द गर्दा स्थान निगरानी रोकिन्छ। एन्ड्रोइड सेटिङबाट अनुमति हटाउन सकिन्छ। जबरजस्ती बन्द गरेपछि पुनः अनुप्रयोग नखोलेसम्म प्रणालीले पृष्ठभूमि कार्य रोक्न सक्छ।</p></section>
+<section class="card"><h2>माइक्रोफोन र साथी आवाज</h2><p>माइक्रोफोनको अनुमति साथी आवाज वा «ए साथी» भनी बोलाएर सक्रिय गर्ने सुविधा प्रयोग गर्दा मात्र आवश्यक हुन्छ। अनुप्रयोगले माइक्रोफोनको मूल रेकर्डिङ आफ्नो स्थायी ध्वनि सङ्ग्रहमा राख्ने उद्देश्य राख्दैन। एन्ड्रोइडको बोली पहिचान सेवाले आवाज प्रशोधन गर्न सक्छ। यसको प्रशोधन उपकरण र सेवा प्रदायकको सेटिङ तथा गोपनीयता सर्तमा निर्भर हुन सक्छ।</p></section>
+<section class="card"><h2>सूचना र फायरबेस</h2><p>बाढी र वर्षा सूचना सक्रिय गर्दा Firebase Cloud Messaging प्रयोग हुन सक्छ। सूचना पुर्‍याउन यस सेवाले अनुप्रयोग वा उपकरणको पहिचान सङ्केत, सूचना समूहको सदस्यता तथा प्राविधिक विवरण प्रशोधन गर्न सक्छ। स्थानीय WorkManager सेवाले अनुप्रयोग बन्द हुँदा पनि समयसमयमा नदी र वर्षा जाँच गर्न सक्छ।</p></section>
+<section class="card"><h2>बाह्य डेटा स्रोत</h2><p>अनुप्रयोगले बाढी, नदी, मौसम र सार्वजनिक जानकारीका लागि आधिकारिक तथा तेस्रो पक्षका सेवाबाट अद्यावधिक डेटा लिन्छ। स्रोतको लिङ्क खोल्दा बाह्य वेबसाइटमा जान सकिन्छ, जहाँ त्यस वेबसाइटको आफ्नै गोपनीयता नीति लागू हुन्छ।</p></section>
+<section class="card"><h2>तपाईंको नियन्त्रण</h2><ul><li>स्थान, पृष्ठभूमि स्थान, माइक्रोफोन र सूचना अनुमति एन्ड्रोइड सेटिङबाट बन्द गर्न सकिन्छ।</li><li>बाढी चेतावनी बन्द गरेर पृष्ठभूमिको बाढी तथा वर्षा निगरानी रोक्न सकिन्छ।</li><li>साथीको निरन्तर आवाज सुविधा छुट्टै बन्द गर्न सकिन्छ।</li><li>अनुप्रयोगको डेटा मेटाउँदा वा अनुप्रयोग हटाउँदा स्थानीय प्राथमिकता सेटिङ हट्छन्।</li></ul></section>
+<section class="card"><h2>बालबालिका र सुरक्षा</h2><p>FloodSafe Nepal आपत्कालीन सचेतनाका लागि बनाइएको सहायक अनुप्रयोग हो। यसले आधिकारिक स्थानान्तरण आदेश, स्थानीय निकाय वा आपत्कालीन सेवाको निर्देशनलाई प्रतिस्थापन गर्दैन। जीवन जोखिममा हुँदा अनुप्रयोगको सूचनामा मात्र निर्भर नहुनुहोस्।</p></section>
+<section class="card"><h2>सम्पर्क</h2><p>गोपनीयता वा अनुप्रयोगसम्बन्धी प्रश्नका लागि Google Play मा FloodSafe Nepal को सहायता खण्डमा दिइएको विकासकर्ताको सम्पर्क विवरण प्रयोग गर्नुहोस्।</p><p><a href="https://play.google.com/store/apps/details?id=com.pjbuilts.floodsafenepal" target="_blank" rel="noopener noreferrer">Google Play मा सहायता हेर्नुहोस्</a></p></section></article><article id="en" lang="en"><section class="card"><h1>🔒 Privacy Policy</h1><p class="muted">Language revision: 6 December 2026</p><p>FloodSafe Nepal aims to use only the minimum information needed to show Nepal's river, flood, rainfall and location-related alerts. This policy covers the Android app's location, notification and SATHI voice features.</p></section>
+<section class="card"><h2>Location</h2><p>When you use your current location, the app uses latitude and longitude to show local weather and rainfall and, within Nepal, match nearby official river stations and flood risk. Device coordinates may be stored in local preferences. In current GPS mode, coordinates more than five minutes old are invalid for alert matching. A current location outside Nepal may be used for local weather and rainfall but does not trigger nearby Nepal river alerts. Location needed for live weather, flood information or AI answers may be sent as part of requests to the configured data services.</p></section>
+<section class="card"><h2>Background location</h2><p>If you enable Warning Alert and accept background safety monitoring, Android may request background location permission. On Android 11 or later, the initial permission screen may not show “Allow all the time”. The app may explain why access is needed and open Android settings so you can choose an available option.</p><p>With background location permission, FloodSafe may keep device location up to date through a user-visible foreground-service notification, including when the app interface is closed, swiped away or the screen is locked. Location is used to match official nearby river warning or danger within a maximum of 2 km in Nepal and local rainfall and weather. Turning alerts off stops location monitoring. Permission can be revoked in Android settings. Explicitly force-stopping the app may prevent background work until it is opened again.</p></section>
+<section class="card"><h2>Microphone and SATHI voice</h2><p>Microphone permission is needed only when using SATHI voice or the “Ye Sathi” wake feature. The app does not aim to retain raw microphone recordings as its own permanent audio library. Android's speech-recognition service may process speech according to your device and the service provider's configuration and privacy terms.</p></section>
+<section class="card"><h2>Notifications and Firebase</h2><p>When flood or rain alerts are enabled, Firebase Cloud Messaging may be used. Firebase may process app or device tokens, topic subscriptions and technical delivery metadata. Local WorkManager fallback may perform periodic river and rainfall checks even when the app is closed.</p></section>
+<section class="card"><h2>External data sources</h2><p>The app retrieves live flood, river, weather and public information from official and third-party services. Opening source links may take you to external websites, whose own privacy policies apply.</p></section>
+<section class="card"><h2>Your controls</h2><ul><li>You can disable location, background location, microphone and notification permissions in Android settings.</li><li>You can stop background flood and rain monitoring by switching Warning Alert off in the app.</li><li>SATHI always-on voice can be disabled separately.</li><li>Clearing app data or uninstalling the app removes local preferences.</li></ul></section>
+<section class="card"><h2>Children and safety</h2><p>FloodSafe Nepal is an emergency-awareness utility. It does not replace official evacuation orders or instructions from local authorities or emergency services. Do not rely solely on app notifications in life-threatening situations.</p></section>
+<section class="card"><h2>Contact</h2><p>For privacy or app-related enquiries, use the developer contact details in the App support section of the FloodSafe Nepal Google Play listing.</p><p><a href="https://play.google.com/store/apps/details?id=com.pjbuilts.floodsafenepal" target="_blank" rel="noopener noreferrer">View app support on Google Play</a></p></section></article></main><script>
+(()=>{const choose=()=>{let saved='ne';try{saved=localStorage.getItem('fs-flood-lang')==='en'?'en':'ne'}catch{}const lang=location.hash==='#en'?'en':location.hash==='#ne'?'ne':saved;document.documentElement.lang=lang;document.title=lang==='en'?'FloodSafe Nepal — Privacy Policy':'FloodSafe Nepal — गोपनीयता नीति';for(const l of ['ne','en']){document.getElementById(l).hidden=l!==lang;document.querySelector('.language a[href="#'+l+'"]').setAttribute('aria-current',String(l===lang))}};window.addEventListener('hashchange',()=>{choose();window.scrollTo(0,0)});choose()})();
+</script></body></html>

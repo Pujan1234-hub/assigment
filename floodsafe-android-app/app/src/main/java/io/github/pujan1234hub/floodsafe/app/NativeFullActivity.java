@@ -361,14 +361,20 @@ public final class NativeFullActivity extends Activity implements LocationListen
                 renderNews(new ArrayList<>(freshNewsOnScreen));
             }
             translateExistingViews(root);
+            if(communityPhotos!=null)communityPhotos.updateLanguage();
         });row.addView(langBtn);
         TextView refresh=text("↻",22,true,Color.WHITE);refresh.setGravity(Gravity.CENTER);refresh.setContentDescription(t("सबै अद्यावधिक गर्नुहोस्","Refresh all information"));refresh.setOnClickListener(v->manualRefresh());row.addView(refresh,new LinearLayout.LayoutParams(dp(44),dp(44)));
         return row;
     }
 
+    private CommunityDashboardPhotos communityPhotos;
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(communityPhotos!=null)communityPhotos.onActivityResult(requestCode,resultCode,data);
+    }
     private View hero(){
         LinearLayout wrap=new LinearLayout(this);wrap.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(10),dp(8),dp(10),dp(8));card.setBackground(new MonsoonHeroBackground());
+        LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(10),dp(8),dp(10),dp(8));MonsoonHeroBackground landscape=new MonsoonHeroBackground();card.setBackground(landscape);
         LinearLayout top=new LinearLayout(this);top.setOrientation(LinearLayout.HORIZONTAL);top.setGravity(Gravity.CENTER_VERTICAL);
         place=text("",13,true,Color.WHITE);clock=text("",10,true,Color.rgb(220,239,248));top.addView(place,new LinearLayout.LayoutParams(0,-2,1f));top.addView(clock);card.addView(top);
         LinearLayout middle=new LinearLayout(this);middle.setOrientation(LinearLayout.HORIZONTAL);middle.setGravity(Gravity.CENTER_VERTICAL);
@@ -379,7 +385,12 @@ public final class NativeFullActivity extends Activity implements LocationListen
         LinearLayout location=new LinearLayout(this);location.setOrientation(LinearLayout.HORIZONTAL);location.setGravity(Gravity.CENTER_VERTICAL);location.setPadding(dp(8),0,dp(5),0);location.setBackground(round(Color.rgb(17,58,86),13,Color.rgb(61,115,145),1));
         TextView locTitle=text(t("📍 मेरो स्थान","📍 My location"),13,true,Color.WHITE);location.addView(locTitle,new LinearLayout.LayoutParams(0,-2,1));
         Button locate=smallButton(t("◎ GPS बदल्नुहोस्","◎ Change GPS"));locate.setTextColor(Color.WHITE);locate.setBackground(round(Color.rgb(31,79,108),12,Color.rgb(72,130,157),1));locate.setOnClickListener(v->{requestLocation(true);offerBackgroundLocation();});location.addView(locate,new LinearLayout.LayoutParams(dp(120),dp(44)));wrap.addView(location,lp(-1,dp(46),0,4,0,0));
-        TextView credit=text("Photo: Samdesherpa / Wikimedia Commons · CC BY-SA 4.0",9,false,Color.rgb(171,207,226));credit.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Landscape photo credit").setMessage("Annapurna range as seen from Kathmandu — Samdesherpa, Wikimedia Commons. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Displayed with a crop and dark overlay; not current weather imagery. Source: https://commons.wikimedia.org/wiki/File:Annapurna_range_as_seen_from_kathmandu.jpg").setPositiveButton("OK",null).show());wrap.addView(credit,lp(-1,-2,0,2,0,0));miniForecast=new NativeSevenDayChart(this);miniForecast.useLanguage(english);return wrap;
+        TextView credit=text("Photo: Samdesherpa / Wikimedia Commons · CC BY-SA 4.0",9,false,Color.rgb(171,207,226));credit.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Landscape photo credit").setMessage("Annapurna range as seen from Kathmandu — Samdesherpa, Wikimedia Commons. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Displayed with a crop and dark overlay; not current weather imagery. Source: https://commons.wikimedia.org/wiki/File:Annapurna_range_as_seen_from_kathmandu.jpg").setPositiveButton("OK",null).show());wrap.addView(credit,lp(-1,-2,0,2,0,0));if(communityPhotos!=null)communityPhotos.close();
+        communityPhotos=new CommunityDashboardPhotos(this,credit,landscape::setCommunityPhoto,()->english);
+        TextView submit=text(t("📷 नेपालको आफ्नो फोटो पठाउनुहोस्","📷 Submit your Nepal photo"),12,true,Color.WHITE);
+        submit.setPadding(dp(8),dp(12),dp(8),dp(12));submit.setOnClickListener(v->communityPhotos.choosePhoto());wrap.addView(submit,lp(-1,-2,0,2,0,0));
+        communityPhotos.attachSubmitLabel(submit);communityPhotos.start();
+        miniForecast=new NativeSevenDayChart(this);miniForecast.useLanguage(english);return wrap;
     }
 
     private TextView weatherStat(LinearLayout parent,String value,String label){LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);TextView v=text(value,21,true,Color.WHITE);TextView l=text(label,12,true,Color.rgb(227,236,216));box.addView(v);box.addView(l);parent.addView(box,new LinearLayout.LayoutParams(0,-2,1f));return v;}
@@ -1359,10 +1370,13 @@ public final class NativeFullActivity extends Activity implements LocationListen
     }
     private final class MonsoonHeroBackground extends android.graphics.drawable.Drawable {
         private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
-        private final Bitmap art=readDashboardArt("nepal-hero.jpg");
+        private final Bitmap fallbackArt=readDashboardArt("nepal-hero.jpg");
+        private Bitmap communityArt;
+        void setCommunityPhoto(Bitmap bitmap){communityArt=bitmap;invalidateSelf();}
         @Override public void draw(Canvas c){
             RectF b=new RectF(getBounds());int save=c.save();Path path=new Path();path.addRoundRect(b,dp(16),dp(16),Path.Direction.CW);c.clipPath(path);
             p.setColor(Color.rgb(12,42,67));c.drawRect(b,p);
+            Bitmap art=communityArt!=null?communityArt:fallbackArt;
             if(art!=null&&b.width()>0&&b.height()>0){
                 float ratio=b.width()/b.height();int iw=art.getWidth(),ih=art.getHeight();int cw=iw,ch=ih;
                 if((float)iw/ih>ratio)cw=Math.max(1,Math.round(ih*ratio));else ch=Math.max(1,Math.round(iw/ratio));
@@ -1422,8 +1436,8 @@ public final class NativeFullActivity extends Activity implements LocationListen
         @Override public boolean mapFresh() { return fresh; }
     }
     private static final class NewsItem{final String title,source,url;final long at;NewsItem(String t,String s,String u,long a){title=t;source=s;url=u;at=a;}}
-    @Override protected void onPause(){main.removeCallbacks(weatherAutoRefresh);main.removeCallbacks(riverAutoRefresh);main.removeCallbacks(governmentAutoRefresh);main.removeCallbacks(newsAutoRefreshTick);main.removeCallbacks(newsKnowledgeTick);if(gyanRotator!=null)gyanRotator.animate().cancel();if(map!=null)map.onHostPause();super.onPause();}
-    @Override protected void onResume(){super.onResume();if(map!=null)map.onHostResume();main.removeCallbacks(weatherAutoRefresh);main.post(weatherAutoRefresh);
+    @Override protected void onPause(){if(communityPhotos!=null)communityPhotos.pause();main.removeCallbacks(weatherAutoRefresh);main.removeCallbacks(riverAutoRefresh);main.removeCallbacks(governmentAutoRefresh);main.removeCallbacks(newsAutoRefreshTick);main.removeCallbacks(newsKnowledgeTick);if(gyanRotator!=null)gyanRotator.animate().cancel();if(map!=null)map.onHostPause();super.onPause();}
+    @Override protected void onResume(){super.onResume();if(communityPhotos!=null)communityPhotos.resume();if(map!=null)map.onHostResume();main.removeCallbacks(weatherAutoRefresh);main.post(weatherAutoRefresh);
         main.post(mapVisibilityTick);
         updateOwnerNotice();
         // Recalculate station ages as soon as the app is visible; do not wait for a tap.
@@ -1435,5 +1449,5 @@ public final class NativeFullActivity extends Activity implements LocationListen
         main.removeCallbacks(newsAutoRefreshTick);main.postDelayed(newsAutoRefreshTick,20000L);
         if(newsShowingKnowledge){main.removeCallbacks(newsKnowledgeTick);main.postDelayed(newsKnowledgeTick,FloodSafeRemoteConfig.knowledgeRotateMillis());}
     }
-    @Override protected void onDestroy(){if(playUpdates!=null)playUpdates.close();main.removeCallbacksAndMessages(null);if(speech!=null){try{speech.destroy();}catch(Exception ignored){}}if(tts!=null){tts.stop();tts.shutdown();}weatherIo.shutdownNow();io.shutdownNow();super.onDestroy();}
+    @Override protected void onDestroy(){if(communityPhotos!=null)communityPhotos.close();if(playUpdates!=null)playUpdates.close();main.removeCallbacksAndMessages(null);if(speech!=null){try{speech.destroy();}catch(Exception ignored){}}if(tts!=null){tts.stop();tts.shutdown();}weatherIo.shutdownNow();io.shutdownNow();super.onDestroy();}
 }

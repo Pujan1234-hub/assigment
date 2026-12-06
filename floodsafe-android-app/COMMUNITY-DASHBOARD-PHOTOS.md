@@ -1,0 +1,9 @@
+# Community dashboard photos — staged client (not deployed)
+
+Only the native decorative hero, credit and submission UI are modified. Baseline is Code145 candidate source 87ca0da06b188e1c09e4d2fe95d6dc52003b6126. No changes to signing, version, emergency alerts, map, notifications, telemetry or workflow. No build until the entire feature is complete.
+
+Endpoint contract (new isolated edge function in existing feedback project): GET returns {"active":false} or {"active":true,"photographer":"...","place":"...","district":"...","image_base64":"..."} with an approved, metadata-stripped JPEG (max 2 MiB and 2400 px per side). POST accepts original JPEG/PNG (max 8 MiB), name, place, district, consent and MIME; responds {"accepted":true,"submission_id":"..."} only after durable private storage. Never return unpublished files publicly.
+
+Server prerequisites: rate limiting and upload limits; private quarantine; SHA-256 and perceptual duplicate checks; AI-generated content, reverse-image matching, safety and provenance checks using an actual configured provider; preserve evidence privately and remove EXIF/GPS on publish. Missing provider, uncertain result, or failed checks must never auto-pass. Only authenticated owner can review, select and publish, revoke or restore default. A model cannot prove photographer identity from a photo alone. No automatic publishing. Admin photo inbox and provider integration are not yet implemented. Do not release until endpoint, authorization, moderation, metadata stripping, rate limits, deletion/retention, privacy notice and device tests pass. Ensure upload body limits are supported by the deployed host or switch to bounded signed direct upload.
+
+Client defaults to original bundled landscape until valid published content arrives; retains cached image on network error; explicit inactive manifest restores default. No external storage permissions. Original upload requires express consent.

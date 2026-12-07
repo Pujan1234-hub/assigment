@@ -94,14 +94,22 @@ jobs:
           import urllib.request, urllib.error, json, os, time
           base="https://photos.pjbuilts.com"
           def get(path, token=None):
-              headers={"Authorization":"Bearer "+token} if token else {}
-              with urllib.request.urlopen(urllib.request.Request(base+path,headers=headers),timeout=15) as r: return json.load(r)
-          for attempt in range(8):
+              headers={"User-Agent":"FloodSafeNepal-BackendVerification/1.0","Accept":"application/json"}
+              if token: headers["Authorization"]="Bearer "+token
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base+path,headers=headers),timeout=15) as r: return json.load(r)
+              except urllib.error.HTTPError as e:
+                  content=e.read(8192).decode("utf-8","replace")
+                  import re
+                  codes=re.findall(r"(?:error code[: ]+|Error\s+)(10[0-9]{2})",content,re.I)
+                  print("HTTP",e.code,"path",path,"ray",e.headers.get("cf-ray","none"),"mitigated",e.headers.get("cf-mitigated","none"),"content-type",e.headers.get("content-type","none"),"cloudflare-codes",codes,flush=True)
+                  raise
+          for attempt in range(4):
               try:
                   assert get("/health")["ok"] is True
                   break
               except Exception:
-                  if attempt==7: raise
+                  if attempt==3: raise
                   time.sleep(10)
           assert isinstance(get("/api/photos")["active"],bool)
           try:

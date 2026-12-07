@@ -14,7 +14,9 @@ import java.util.Locale;
 /** Live Open-Meteo model estimates for representative points in Nepal's 77 districts. No gauge assertions. */
 final class DistrictWeatherStore {
  static final String PREFS="floodsafe-district-model";
- static final long CACHE_MS=20L*60*1000;
+ static final long CACHE_MS=15L*60*1000;
+ static final long RETRY_MS=60_000L;
+ private static long lastAttemptElapsed=0L;
  private DistrictWeatherStore(){}
  static JSONArray districts(Context ctx)throws Exception{
   try(InputStream in=ctx.getAssets().open("district-weather-points.json")){
@@ -23,12 +25,19 @@ final class DistrictWeatherStore {
    return new JSONObject(b.toString("UTF-8")).getJSONArray("districts");
   }
  }
- static JSONArray fetch(Context ctx)throws Exception {
+ static synchronized JSONArray fetch(Context ctx)throws Exception {
   SharedPreferences p=ctx.getSharedPreferences(PREFS,Context.MODE_PRIVATE);
   long now=System.currentTimeMillis();
   if(now-p.getLong("when",0)<CACHE_MS){
    try{return new JSONArray(p.getString("data","[]"));}catch(Exception ignored){}
   }
+  long elapsed=android.os.SystemClock.elapsedRealtime();
+  if(lastAttemptElapsed>0&&elapsed-lastAttemptElapsed<RETRY_MS){
+   String cached=p.getString("data","");
+   if(!cached.isEmpty())return new JSONArray(cached);
+   throw new IllegalStateException("District model retry pending");
+  }
+  lastAttemptElapsed=elapsed;
   JSONArray districts=districts(ctx),output=new JSONArray();
   for(int start=0;start<districts.length();start+=15){
    int stop=Math.min(start+15,districts.length());StringBuilder la=new StringBuilder(),lo=new StringBuilder();

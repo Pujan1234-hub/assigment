@@ -60,6 +60,7 @@ final class FloodLiveGaugeMonitor {
     private volatile int lastRiverHash=0,lastRainHash=0,lastHydroHash=0;
     private volatile long lastOfficialRiverAttempt=0L,lastOfficialRainAttempt=0L;
     private volatile long lastBipadHydrologyAttempt=0L;
+    private volatile long lastQuakeAttempt=0L;
     private volatile String lastRiverObservationSource="none";
 
     FloodLiveGaugeMonitor(Context context){app=context.getApplicationContext();}
@@ -68,11 +69,12 @@ final class FloodLiveGaugeMonitor {
 
     private final Runnable tick=new Runnable(){@Override public void run(){
         if(!running)return;
-        if(riverInFlight.compareAndSet(false,true))io.execute(()->{try{pollRiverOnce();}catch(Exception ignored){}finally{riverInFlight.set(false);}});
-        if(rainInFlight.compareAndSet(false,true))io.execute(()->{try{pollRainOnce();}catch(Exception ignored){}finally{rainInFlight.set(false);}});
-        if(hydroInFlight.compareAndSet(false,true))io.execute(()->{try{pollHydrologyOnce();}catch(Exception ignored){}finally{hydroInFlight.set(false);}});
-        if(quakeInFlight.compareAndSet(false,true))io.execute(()->{try{EarthquakeAlertWorker.poll(app);}catch(Exception ignored){}finally{quakeInFlight.set(false);}});
-        handler.postDelayed(this,15_000L); // Silent background river polling, no overlapping requests.
+        long now=System.currentTimeMillis();
+        if(now-lastOfficialRiverAttempt>=15_000L&&riverInFlight.compareAndSet(false,true))io.execute(()->{try{pollRiverOnce();}catch(Exception ignored){}finally{riverInFlight.set(false);}});
+        if(now-lastOfficialRainAttempt>=60_000L&&rainInFlight.compareAndSet(false,true))io.execute(()->{try{pollRainOnce();}catch(Exception ignored){}finally{rainInFlight.set(false);}});
+        if("bipad".equals(lastRiverObservationSource)&&now-lastBipadHydrologyAttempt>=5L*60L*1000L&&hydroInFlight.compareAndSet(false,true))io.execute(()->{try{pollHydrologyOnce();}catch(Exception ignored){}finally{hydroInFlight.set(false);}});
+        if(now-lastQuakeAttempt>=15_000L&&quakeInFlight.compareAndSet(false,true)){lastQuakeAttempt=now;io.execute(()->{try{EarthquakeAlertWorker.poll(app);}catch(Exception ignored){}finally{quakeInFlight.set(false);}});}
+        handler.postDelayed(this,1_000L); // Readiness only; upstream rate guards above remain intact.
     }};
 
     private void pollRiverOnce() throws Exception{

@@ -105,7 +105,9 @@ public final class NativeFullActivity extends Activity implements LocationListen
     private boolean weatherInFlight=false;
     private long weatherLastAttempt=0L, weatherLastSuccess=0L;
     private String weatherModelTime="";
-    private final Runnable weatherAutoRefresh=new Runnable(){@Override public void run(){if(isFinishing()||isDestroyed())return;if(System.currentTimeMillis()-locAt>120000L)requestLocation();if(Double.isFinite(lat)&&Double.isFinite(lon)&&System.currentTimeMillis()-locAt<=300000L&&System.currentTimeMillis()-weatherLastAttempt>=15000L)pollCurrentWeather(lat,lon);main.postDelayed(this,15000L);}};
+    private static final long WEATHER_UI_CHECK_MS=5_000L;
+    private static final long WEATHER_SOURCE_MIN_MS=15_000L; // Model provider budget, not a new reading guarantee.
+    private final Runnable weatherAutoRefresh=new Runnable(){@Override public void run(){if(isFinishing()||isDestroyed())return;if(System.currentTimeMillis()-locAt>120000L)requestLocation();if(Double.isFinite(lat)&&Double.isFinite(lon)&&System.currentTimeMillis()-locAt<=300000L&&System.currentTimeMillis()-weatherLastAttempt>=WEATHER_SOURCE_MIN_MS)pollCurrentWeather(lat,lon);main.postDelayed(this,WEATHER_UI_CHECK_MS);}};
     private FrameLayout root;
     private ScrollView scroll;
     private View floatingSathi;
@@ -150,17 +152,19 @@ public final class NativeFullActivity extends Activity implements LocationListen
     // Native river observations expire after 2 minutes. Recheck the official
     // feed while visible and downgrade expired station classifications even
     // when the network is offline; never relabel stale data as NORMAL.
-    private static final long RIVER_FOREGROUND_REFRESH_MS=15_000L;
-    private static final long RIVER_STATUS_EXPIRY_TICK_MS=15_000L;
+    private static final long RIVER_FOREGROUND_REFRESH_MS=5_000L; // Shared official telemetry endpoint; no direct station polling here.
+    private static final long RIVER_STATUS_EXPIRY_TICK_MS=1_000L;
     private long lastRiverFetchAt=0L;
     private boolean riverRefreshing=false;
+    private long lastRiverUiExpiryAt=0L;
     private String riverObservationSource="none";
     private int riverWatchCount=-1,portalNormal=0,portalWarning=0,portalDanger=0,portalAlert=0;
     private final Runnable riverAutoRefresh=new Runnable(){
         @Override public void run(){
             if(isFinishing()||isDestroyed())return;
-            refreshRiverUi(); // Expire old classifications immediately, including offline.
-            if(System.currentTimeMillis()-lastRiverFetchAt>=RIVER_FOREGROUND_REFRESH_MS)refreshRivers();
+            long now=System.currentTimeMillis();
+            if(now-lastRiverUiExpiryAt>=15_000L){lastRiverUiExpiryAt=now;refreshRiverUi();} // Preserve expiry cadence and map responsiveness.
+            if(now-lastRiverFetchAt>=RIVER_FOREGROUND_REFRESH_MS)refreshRivers();
             main.postDelayed(this,RIVER_STATUS_EXPIRY_TICK_MS);
         }
     };
@@ -942,18 +946,34 @@ public final class NativeFullActivity extends Activity implements LocationListen
     }
     private String rainTiming(JSONObject j){try{JSONObject h=j.getJSONObject("hourly");JSONArray time=h.getJSONArray("time"),pp=h.getJSONArray("precipitation_probability"),pr=h.getJSONArray("precipitation");for(int i=0;i<Math.min(time.length(),6);i++){double mm=pr.optDouble(i,0);int p=pp.optInt(i,0);if(mm>=.2||p>=55)return t("🌧️ आगामी "+Math.max(1,i+1)+" घण्टाभित्र वर्षाको सम्भावना "+p+"%","🌧️ Rain chance "+p+"% within about "+Math.max(1,i+1)+"h");}return t("☁️ आगामी केही घण्टामा उल्लेख्य वर्षा संकेत छैन","☁️ No significant rain signal in the next few hours");}catch(Exception e){return t("वर्षाको समय अनुमान उपलब्ध छैन","Rain timing unavailable");}}
 
+    private final ExecutorService districtWeatherIo=Executors.newSingleThreadExecutor();
+    private boolean districtWeatherInFlight=false;
+    private long districtLastAttemptElapsed=0L;
+    private String districtLastRendered="";
+    private final Runnable districtWeatherTick=new Runnable(){public void run(){
+        if(isFinishing()||isDestroyed())return;
+        refreshDistrictWeather();
+        main.postDelayed(this,5_000L);
+    }};
     private void refreshDistrictWeather(){
-        io.execute(()->{
+        if(districtWeatherInFlight||isFinishing()||isDestroyed())return;
+        long now=android.os.SystemClock.elapsedRealtime();
+        if(districtLastAttemptElapsed>0&&now-districtLastAttemptElapsed<5_000L)return;
+        districtLastAttemptElapsed=now;districtWeatherInFlight=true;
+        districtWeatherIo.execute(()->{
           try{
             JSONArray data=DistrictWeatherStore.fetch(getApplicationContext());
             runOnUiThread(()->{
-              if(isFinishing())return;
-              districtWeather=data;
+              districtWeatherInFlight=false;
+              if(isFinishing()||isDestroyed())return;
+              String key=data.toString();
+              if(key.equals(districtLastRendered))return;
+              districtLastRendered=key;districtWeather=data;
               if(districtSky!=null)districtSky.setDistricts(data);
               updateSelectedDistrictWeather();
             });
           }catch(Exception e){
-            runOnUiThread(()->{if(districtWeatherInfo!=null)districtWeatherInfo.setText(t(
+            runOnUiThread(()->{districtWeatherInFlight=false;if(isFinishing()||isDestroyed())return;if(districtWeatherInfo!=null&&districtWeather.length()==0)districtWeatherInfo.setText(t(
               "जिल्लाको मौसम अपडेट भएन; अनुमान उपलब्ध छैन।","District weather estimate unavailable."));});
           }
         });
@@ -1436,8 +1456,9 @@ public final class NativeFullActivity extends Activity implements LocationListen
         @Override public boolean mapFresh() { return fresh; }
     }
     private static final class NewsItem{final String title,source,url;final long at;NewsItem(String t,String s,String u,long a){title=t;source=s;url=u;at=a;}}
-    @Override protected void onPause(){if(communityPhotos!=null)communityPhotos.pause();main.removeCallbacks(weatherAutoRefresh);main.removeCallbacks(riverAutoRefresh);main.removeCallbacks(governmentAutoRefresh);main.removeCallbacks(newsAutoRefreshTick);main.removeCallbacks(newsKnowledgeTick);if(gyanRotator!=null)gyanRotator.animate().cancel();if(map!=null)map.onHostPause();super.onPause();}
+    @Override protected void onPause(){if(communityPhotos!=null)communityPhotos.pause();main.removeCallbacks(weatherAutoRefresh);main.removeCallbacks(districtWeatherTick);main.removeCallbacks(riverAutoRefresh);main.removeCallbacks(governmentAutoRefresh);main.removeCallbacks(newsAutoRefreshTick);main.removeCallbacks(newsKnowledgeTick);if(gyanRotator!=null)gyanRotator.animate().cancel();if(map!=null)map.onHostPause();super.onPause();}
     @Override protected void onResume(){super.onResume();if(communityPhotos!=null)communityPhotos.resume();if(map!=null)map.onHostResume();main.removeCallbacks(weatherAutoRefresh);main.post(weatherAutoRefresh);
+        main.removeCallbacks(districtWeatherTick);main.post(districtWeatherTick);
         main.post(mapVisibilityTick);
         updateOwnerNotice();
         // Recalculate station ages as soon as the app is visible; do not wait for a tap.
@@ -1449,5 +1470,5 @@ public final class NativeFullActivity extends Activity implements LocationListen
         main.removeCallbacks(newsAutoRefreshTick);main.postDelayed(newsAutoRefreshTick,20000L);
         if(newsShowingKnowledge){main.removeCallbacks(newsKnowledgeTick);main.postDelayed(newsKnowledgeTick,FloodSafeRemoteConfig.knowledgeRotateMillis());}
     }
-    @Override protected void onDestroy(){if(communityPhotos!=null)communityPhotos.close();if(playUpdates!=null)playUpdates.close();main.removeCallbacksAndMessages(null);if(speech!=null){try{speech.destroy();}catch(Exception ignored){}}if(tts!=null){tts.stop();tts.shutdown();}weatherIo.shutdownNow();io.shutdownNow();super.onDestroy();}
+    @Override protected void onDestroy(){if(communityPhotos!=null)communityPhotos.close();if(playUpdates!=null)playUpdates.close();main.removeCallbacksAndMessages(null);if(speech!=null){try{speech.destroy();}catch(Exception ignored){}}if(tts!=null){tts.stop();tts.shutdown();}districtWeatherIo.shutdownNow();weatherIo.shutdownNow();io.shutdownNow();super.onDestroy();}
 }

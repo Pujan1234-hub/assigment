@@ -28,7 +28,7 @@ import java.util.function.Consumer;
 /** Decorative photos only. No weather, warning or location dependencies. */
 final class CommunityDashboardPhotos {
     private static final String API="https://photos.pjbuilts.com/api/photos";
-    private static final int PICK=9186, MAX_UPLOAD=12*1024*1024, MAX_RESPONSE=800*1024;
+    private static final int PICK=9186, MAX_UPLOAD=20*1024*1024, MAX_RESPONSE=800*1024;
     private static final long POLL=15*60*1000L;
     private final Activity activity;
     private final TextView credit;
@@ -82,9 +82,16 @@ final class CommunityDashboardPhotos {
         HttpURLConnection c=(HttpURLConnection)new URL(API).openConnection();
         try{
             c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(20000);
-            c.setRequestMethod(method);c.setRequestProperty("Accept","application/json");
+            c.setRequestMethod(method);c.setRequestProperty("Accept","application/json");c.setRequestProperty("User-Agent","FloodSafeNepal/1.0 CommunityPhotos");
             if(data!=null){c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");byte[] body=data.toString().getBytes(StandardCharsets.UTF_8);c.setFixedLengthStreamingMode(body.length);try(OutputStream out=c.getOutputStream()){out.write(body);}}
-            int code=c.getResponseCode();if(code<200||code>=300)throw new IOException("HTTP "+code);
+            int code=c.getResponseCode();
+            if(code<200||code>=300){
+                String reason="";
+                try(InputStream err=c.getErrorStream()){
+                    if(err!=null)reason=new JSONObject(new String(read(err,4096),StandardCharsets.UTF_8)).optString("error");
+                }catch(Exception ignored){}
+                throw new IOException("HTTP "+code+(reason.isEmpty()?"":" — "+reason));
+            }
             try(InputStream in=c.getInputStream()){return new JSONObject(new String(read(in,MAX_RESPONSE),StandardCharsets.UTF_8));}
         }finally{c.disconnect();}
     }
@@ -120,7 +127,7 @@ final class CommunityDashboardPhotos {
     void choosePhoto(){
         if(closed||uploading)return;
         Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("image/*");
-        i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/jpeg","image/png"});
+        i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/jpeg","image/png","image/webp","image/heic","image/heif"});
         try{activity.startActivityForResult(i,PICK);}catch(Exception e){toast(t("फोटो खोल्न सकिएन।","Cannot open photo picker."));}
     }
     void onActivityResult(int request,int result,Intent data){
@@ -142,23 +149,23 @@ final class CommunityDashboardPhotos {
         if(uploading||closed)return;uploading=true;if(submitLabel!=null)submitLabel.setEnabled(false);
         toast(t("फोटो पठाइँदैछ…","Sending photo…"));
         worker.execute(()->{
-            boolean ok=false;
+            boolean ok=false;String error="";
             try(InputStream in=activity.getContentResolver().openInputStream(uri)){
                 if(in==null)throw new IOException("No image");
                 byte[] original=read(in,MAX_UPLOAD);BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(original,0,original.length,o);
-                if(o.outWidth<640||o.outHeight<360||o.outWidth>16000||o.outHeight>16000||!("image/jpeg".equals(o.outMimeType)||"image/png".equals(o.outMimeType)))throw new IOException("Unsupported image");
+                if(Math.max(o.outWidth,o.outHeight)<640||Math.min(o.outWidth,o.outHeight)<360||o.outWidth>16000||o.outHeight>16000||o.outMimeType==null)throw new IOException("Unsupported image or dimensions");
                 byte[] jpeg=preparePhoto(original,o);
                 JSONObject payload=new JSONObject().put("photographer",photographer).put("place",place).put("district",district).put("consent",true).put("mime","image/jpeg").put("image_base64",Base64.encodeToString(jpeg,Base64.NO_WRAP));
                 JSONObject reply=request("POST",payload);ok=reply.optBoolean("accepted")&&!reply.optString("submission_id").isEmpty();
-            }catch(Exception ignored){}
-            final boolean accepted=ok;main.post(()->{uploading=false;if(closed)return;if(submitLabel!=null)submitLabel.setEnabled(true);
-                toast(accepted?t("फोटो समीक्षाका लागि पठाइयो।","Photo sent for review."):t("फोटो पठाउन सकिएन। JPG/PNG १२ MB सम्म र इन्टरनेट जाँच्नुहोस्।","Could not send photo. Check internet and JPG/PNG size (up to 12 MB)."));
+            }catch(Exception e){error=e.getMessage()==null?e.getClass().getSimpleName():e.getMessage();}
+            final boolean accepted=ok;final String failure=error;main.post(()->{uploading=false;if(closed)return;if(submitLabel!=null)submitLabel.setEnabled(true);
+                toast(accepted?t("फोटो समीक्षाका लागि पठाइयो।","Photo sent for review."):t("फोटो पठाउन सकिएन: ","Could not send photo: ")+(failure.isEmpty()?t("सर्भरबाट पुष्टि भएन।","No server confirmation."):failure));
             });
         });
     }
     private static byte[] preparePhoto(byte[] original,BitmapFactory.Options bounds)throws IOException {
         BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=1;
-        while(Math.max(bounds.outWidth,bounds.outHeight)/options.inSampleSize>2000)options.inSampleSize*=2;
+        while(Math.max(bounds.outWidth,bounds.outHeight)/options.inSampleSize>3000)options.inSampleSize*=2;
         Bitmap decoded=BitmapFactory.decodeByteArray(original,0,original.length,options);
         if(decoded==null)throw new IOException("Invalid image");
         Bitmap image=decoded;
@@ -170,14 +177,16 @@ final class CommunityDashboardPhotos {
             if(!matrix.isIdentity()){image=Bitmap.createBitmap(decoded,0,0,decoded.getWidth(),decoded.getHeight(),matrix,true);if(image!=decoded)decoded.recycle();}
         }catch(IOException ignored){}
         try{
-            for(int attempt=0;attempt<4;attempt++){
-                int max=1600-attempt*240;
+            int[] sizes={1920,1920,1920,1600,1360,1120};
+            int[] qualities={90,84,76,76,70,62};
+            for(int attempt=0;attempt<sizes.length;attempt++){
+                int max=sizes[attempt];
                 float scale=Math.min(1f,(float)max/Math.max(image.getWidth(),image.getHeight()));
                 Bitmap resized=scale<1?Bitmap.createScaledBitmap(image,Math.max(1,Math.round(image.getWidth()*scale)),Math.max(1,Math.round(image.getHeight()*scale)),true):image;
                 ByteArrayOutputStream out=new ByteArrayOutputStream();
-                boolean ok=resized.compress(Bitmap.CompressFormat.JPEG,84-attempt*12,out);
+                boolean ok=resized.compress(Bitmap.CompressFormat.JPEG,qualities[attempt],out);
                 if(resized!=image)resized.recycle();
-                if(ok&&out.size()<=320*1024)return out.toByteArray();
+                if(ok&&out.size()<=500*1024)return out.toByteArray();
             }
             throw new IOException("Cannot compress photo");
         }finally{image.recycle();}

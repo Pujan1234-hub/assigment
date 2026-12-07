@@ -1,4 +1,4 @@
-const MAX_BODY=470000, MAX_IMAGE=320*1024;
+const MAX_BODY=740000, MAX_IMAGE=500*1024;
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const json=(value,status=200,extra={})=>new Response(JSON.stringify(value),{status,headers:{...headers,...extra}});
 const clean=(s,max)=>typeof s==="string"&&s.trim().length>0&&s.trim().length<=max&&!/[\u0000-\u001f\u007f]/.test(s)?s.trim():null;
@@ -14,23 +14,54 @@ async function body(req){
  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
 }
 function decodeImage(s){
- if(typeof s!=="string"||s.length>Math.ceil(MAX_IMAGE/3)*4||!s.length||s.length%4!==0)throw new Error("invalid photo");
- let bytes=Uint8Array.from(atob(s),v=>v.charCodeAt(0));
+ if(typeof s!=="string"||s.length>Math.ceil(MAX_IMAGE/3)*4||!s.length||s.length%4!==0)throw new Error("invalid photo size");
+ let bytes;
+ if(typeof Uint8Array.fromBase64==="function"){bytes=Uint8Array.fromBase64(s);}
+ else{const raw=atob(s);bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);}
  if(bytes.length<128||bytes.length>MAX_IMAGE||bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)throw new Error("invalid JPEG");
- // Accept only a single baseline/progressive JPEG with no EXIF, GPS, comments or arbitrary APP segments before scan.
- let i=2,dimensions=false;
- while(i<bytes.length-2){
-  if(bytes[i++]!==255)throw new Error("bad JPEG");
-  while(bytes[i]===255)i++;
-  const marker=bytes[i++];if(marker===0xda){if(!dimensions)throw new Error("no dimensions");return bytes;}
-  if(marker===0xd9||i+1>=bytes.length)throw new Error("bad marker");
-  const length=(bytes[i]<<8)|bytes[i+1];if(length<2||i+length>bytes.length)throw new Error("bad segment");
-  if(marker===0xfe||(marker>=0xe1&&marker<=0xef))throw new Error("metadata not allowed");
-  if(marker===0xe0&&(length!==16||String.fromCharCode(...bytes.subarray(i+2,i+7))!=="JFIF\u0000"))throw new Error("bad JFIF");
-  if(marker===0xc0||marker===0xc2){if(length<8)throw new Error("bad dimensions");const h=(bytes[i+3]<<8)|bytes[i+4],w=(bytes[i+5]<<8)|bytes[i+6];if(w<1||h<1||w>1600||h>1600||w*h<100000)throw new Error("bad dimensions");dimensions=true;}
-  i+=length;
+ // Strip all APP/COM metadata, including ICC/EXIF, from every scan. Preserve only valid
+ // bounded JPEG segments and scan data. Fast indexOf skips entropy bytes in native code.
+ const pieces=[bytes.subarray(0,2)];let i=2,dimensions=false,scan=false,scans=0;
+ while(i<bytes.length){
+  const start=i;
+  if(bytes[i++]!==255)throw new Error("bad JPEG marker");
+  while(i<bytes.length&&bytes[i]===255)i++;
+  const marker=bytes[i++];
+  if(marker===0xd9){
+   if(!dimensions||!scans||i!==bytes.length)throw new Error("invalid JPEG ending");
+   pieces.push(bytes.subarray(start,i));
+   const n=pieces.reduce((sum,p)=>sum+p.length,0),out=new Uint8Array(n);let offset=0;
+   for(const p of pieces){out.set(p,offset);offset+=p.length;}
+   let base64;
+   if(typeof out.toBase64==="function")base64=out.toBase64();
+   else{let raw="";for(let j=0;j<out.length;j+=8192)raw+=String.fromCharCode(...out.subarray(j,j+8192));base64=btoa(raw);}
+   return {bytes:out,base64};
+  }
+  if(i+1>=bytes.length||marker===0||marker===0xd8||marker===1||(marker>=0xd0&&marker<=0xd7))throw new Error("bad marker");
+  const len=(bytes[i]<<8)|bytes[i+1],end=i+len;
+  if(len<2||end>bytes.length)throw new Error("bad segment");
+  if(marker===0xc0||marker===0xc2){
+   if(dimensions||len<8||bytes[i+2]!==8)throw new Error("bad dimensions");
+   const h=(bytes[i+3]<<8)|bytes[i+4],w=(bytes[i+5]<<8)|bytes[i+6];
+   if(w<1||h<1||w>1920||h>1920||w*h<100000)throw new Error("bad dimensions");
+   dimensions=true;
+  }
+  if(marker===0xda){
+   if(!dimensions||++scans>32)throw new Error("invalid scan");
+   pieces.push(bytes.subarray(start,end));i=end;
+   const entropyStart=i;
+   while(i<bytes.length){
+    const ff=bytes.indexOf(255,i);if(ff<0||ff+1>=bytes.length)throw new Error("truncated scan");
+    let next=ff+1;while(next<bytes.length&&bytes[next]===255)next++;
+    const m=bytes[next];if(m===0||(m>=0xd0&&m<=0xd7)){i=next+1;continue;}
+    pieces.push(bytes.subarray(entropyStart,ff));i=ff;break;
+   }
+   continue;
+  }
+  if(marker!==0xfe&&!(marker>=0xe0&&marker<=0xef))pieces.push(bytes.subarray(start,end));
+  i=end;
  }
- throw new Error("missing scan");
+ throw new Error("missing end marker");
 }
 async function authorized(req,env){
  const key=env.ADMIN_SECRET;
@@ -57,11 +88,11 @@ export default {
     const day=new Date().toISOString().slice(0,10),ipHash=await sha(env.RATE_SECRET+":"+day+":"+ip);
     const count=await env.DB.prepare("SELECT count(*) AS n FROM photos WHERE ip_hash=?").bind(ipHash).first();
     if(count.n>=3)return json({error:"daily upload limit"},429);
-    let p,bytes;try{p=await body(req);bytes=decodeImage(p.image_base64);}catch{return json({error:"invalid photo"},400);}
+    let p,photo;try{p=await body(req);photo=decodeImage(p.image_base64);}catch{return json({error:"invalid photo or dimensions"},400);}
     const name=clean(p.photographer,80),place=clean(p.place,100),district=clean(p.district,80);
     if(!name||!place||!district||p.consent!==true||p.mime!=="image/jpeg")return json({error:"invalid details"},400);
-    const id=crypto.randomUUID(),digest=await sha(bytes);
-    const result=await env.DB.prepare("INSERT OR IGNORE INTO photos(id,photographer,place,district,image_base64,digest,created_at,ip_hash) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM photos)<200 AND (SELECT count(*) FROM photos WHERE ip_hash=?)<3").bind(id,name,place,district,p.image_base64,digest,new Date().toISOString(),ipHash,ipHash).run();
+    const id=crypto.randomUUID(),digest=await sha(photo.bytes);
+    const result=await env.DB.prepare("INSERT OR IGNORE INTO photos(id,photographer,place,district,image_base64,digest,created_at,ip_hash) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM photos)<200 AND (SELECT count(*) FROM photos WHERE ip_hash=?)<3").bind(id,name,place,district,photo.base64,digest,new Date().toISOString(),ipHash,ipHash).run();
     if(result.meta.changes!==1)return json({error:"duplicate or inbox full"},409);
     return json({accepted:true,submission_id:id},201);
    }
@@ -93,7 +124,7 @@ export default {
     }
    }
    return json({error:"not found"},404);
-  }catch{return json({error:"service temporarily unavailable"},503);}
+  }catch(e){console.error("community photo request failed",method,path,e instanceof Error?e.name:"unknown");return json({error:"service temporarily unavailable"},503);}
  }
 };
 const ADMIN=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FloodSafe Nepal — Photo Inbox</title><style>body{font:16px system-ui;background:#edf3f7;color:#123047;max-width:800px;margin:auto;padding:20px}section,article{background:white;border-radius:12px;padding:16px;margin:12px 0}button,input{font:inherit;padding:10px;margin:5px;max-width:95%}img{width:100%;max-height:320px;object-fit:contain;background:#e9eef1}button{cursor:pointer}#status{white-space:pre-wrap}</style><h1>Community photo inbox</h1><section><input type="password" id="key" placeholder="Admin secret" autocomplete="off"><button id="login">Open inbox</button><button id="logout">Lock</button><p id="status" role="status"></p></section><section><button id="refresh">Refresh</button><button id="restore">Restore original mountain</button><button id="prev">Previous</button><button id="next">Next</button></section><main id="inbox"></main><script>

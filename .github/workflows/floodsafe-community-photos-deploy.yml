@@ -120,6 +120,14 @@ jobs:
           assert isinstance(get("/api/admin/list",os.environ["ADMIN_SECRET"])["photos"],list)
           print("Public photo endpoint and authorized private inbox verified.")
           PY
+      - name: Test real-size photo upload and private inbox (no publication)
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          ADMIN_SECRET: ${{ secrets.FLOODSAFE_PHOTO_ADMIN_SECRET }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/floodsafe-photo-test-venv"
+          "$RUNNER_TEMP/floodsafe-photo-test-venv/bin/pip" -q install Pillow==11.3.0
+          "$RUNNER_TEMP/floodsafe-photo-test-venv/bin/python" smoke_upload.py
       - name: Remove temporary secrets
         if: always()
         run: rm -f "$RUNNER_TEMP/floodsafe-photo-secrets.json"

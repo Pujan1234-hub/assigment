@@ -1,4 +1,4 @@
-name: FloodSafe Nepal community photos v1.0.2 Code146 candidate
+name: FloodSafe Nepal community photos v1.0.2 Code147 candidate
 on:
   push:
     branches: [dev/floodsafe-community-photos]
@@ -28,7 +28,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
       - name: Set next release version without changing stable source
         run: |
-          sed -i "s/versionCode 121/versionCode 146/" floodsafe-android-app/app/build.gradle
+          sed -i "s/versionCode 121/versionCode 147/" floodsafe-android-app/app/build.gradle
           sed -i "s/versionName '0.9.21-repair-preview'/versionName '1.0.2'/" floodsafe-android-app/app/build.gradle
       - name: Prepare original Play package and approved launcher icon
         shell: bash
@@ -177,10 +177,10 @@ jobs:
           APK=floodsafe-android-app/app/build/outputs/apk/release/app-release-unsigned.apk
           AAB=floodsafe-android-app/app/build/outputs/bundle/release/app-release.aab
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > badging.txt
-          grep -F "package: name='com.pjbuilts.floodsafenepal' versionCode='146'" badging.txt
+          grep -F "package: name='com.pjbuilts.floodsafenepal' versionCode='147'" badging.txt
           grep -F "versionName='1.0.2'" badging.txt
-          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -P 16 -f 4 "$APK" signing-output/FloodSafe-Nepal-v1.0.2-Code146-UNSIGNED.apk
-          cp "$AAB" signing-output/FloodSafe-Nepal-v1.0.2-Code146-UNSIGNED.aab
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -P 16 -f 4 "$APK" signing-output/FloodSafe-Nepal-v1.0.2-Code147-UNSIGNED.apk
+          cp "$AAB" signing-output/FloodSafe-Nepal-v1.0.2-Code147-UNSIGNED.aab
           unzip -t "$AAB" >/dev/null
           git rev-parse HEAD > signing-output/SOURCE-COMMIT.txt
       - name: Sign only with existing original upload key and expected fingerprint
@@ -207,10 +207,10 @@ jobs:
             echo "::error::Original certificate mismatch. No signed artifact generated."
             exit 1
           fi
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$KEYFILE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out signing-output/FloodSafe-Nepal-v1.0.2-Code146-SIGNED.apk signing-output/FloodSafe-Nepal-v1.0.2-Code146-UNSIGNED.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs signing-output/FloodSafe-Nepal-v1.0.2-Code146-SIGNED.apk
-          jarsigner -keystore "$KEYFILE" -storepass:env STORE_PASS -keypass:env KEY_PASS -signedjar signing-output/FloodSafe-Nepal-v1.0.2-Code146-SIGNED.aab signing-output/FloodSafe-Nepal-v1.0.2-Code146-UNSIGNED.aab "$KEY_ALIAS"
-          jarsigner -verify signing-output/FloodSafe-Nepal-v1.0.2-Code146-SIGNED.aab
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$KEYFILE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out signing-output/FloodSafe-Nepal-v1.0.2-Code147-SIGNED.apk signing-output/FloodSafe-Nepal-v1.0.2-Code147-UNSIGNED.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs signing-output/FloodSafe-Nepal-v1.0.2-Code147-SIGNED.apk
+          jarsigner -keystore "$KEYFILE" -storepass:env STORE_PASS -keypass:env KEY_PASS -signedjar signing-output/FloodSafe-Nepal-v1.0.2-Code147-SIGNED.aab signing-output/FloodSafe-Nepal-v1.0.2-Code147-UNSIGNED.aab "$KEY_ALIAS"
+          jarsigner -verify signing-output/FloodSafe-Nepal-v1.0.2-Code147-SIGNED.aab
       - name: Record backend readiness (candidate only, never publish)
         run: |
           if curl --fail --silent --show-error --max-time 15 https://photos.pjbuilts.com/health | grep -q '"ok":true'; then
@@ -219,11 +219,22 @@ jobs:
             echo "Backend not verified. Do not upload AAB to Play until photo submission and owner publishing are tested." > signing-output/BACKEND-STATUS.txt
           fi
           (cd signing-output && sha256sum *.apk *.aab > SHA256SUMS.txt)
+      - name: Preserve SDK signing utility for private offline signing
+        run: |
+          mkdir -p signing-utility
+          cp "$ANDROID_HOME/build-tools/36.0.0/lib/apksigner.jar" signing-utility/apksigner.jar
+      - name: Upload SDK signing utility
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloodSafe-Code147-SDK-signing-utility
+          path: signing-utility/apksigner.jar
+          if-no-files-found: error
+          retention-days: 1
       - name: Upload private candidate artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: FloodSafe-Nepal-v1.0.2-Code146-CANDIDATES
+          name: FloodSafe-Nepal-v1.0.2-Code147-CANDIDATES
           path: signing-output/
           if-no-files-found: warn
           retention-days: 7

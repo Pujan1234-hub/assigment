@@ -180,6 +180,10 @@ public final class MainActivity extends Activity {
     }
     private void showDashboard(){
         begin("Private owner console · OTA notices + Firebase push");
+        LinearLayout photoCard=card();
+        cardTitle(photoCard,"📷 Community Photos");
+        photoCard.addView(text("Review Nepal landscape submissions, publish a selected dashboard photo, or restore the original mountain. Photo admin uses your separate existing secret.",13,MUTED,false),wrap(0,5));
+        button(photoCard,"Open Photo Inbox",true).setOnClickListener(v->startActivity(new Intent(this,CommunityPhotosActivity.class)));
         LinearLayout statusCard=card();
         cardTitle(statusCard,"● Live notice status");
         liveLabel=text("Checking remote configuration…",13,MUTED,false);

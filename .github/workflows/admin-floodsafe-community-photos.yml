@@ -1,0 +1,66 @@
+name: Admin FloodSafe v1.4 Community Photo Inbox APK
+on:
+  push:
+    branches: [dev/admin-floodsafe-community-photos]
+    paths: ['admin-floodsafe-android/**', '.github/workflows/admin-floodsafe-community-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/dev/admin-floodsafe-community-photos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+      - name: Validate private configuration and compile
+        run: |
+          set -euo pipefail
+          ! grep -R -nE 'github_pat_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|BEGIN PRIVATE KEY|FIREBASE_SERVICE_ACCOUNT' admin-floodsafe-android/app/src
+          grep -Fq 'android:exported="false"' admin-floodsafe-android/app/src/main/AndroidManifest.xml
+          gradle -p admin-floodsafe-android :app:lintRelease :app:assembleRelease --no-daemon --stacktrace
+      - name: Sign independent admin test APK
+        shell: bash
+        env:
+          KEY_B64: ${{ secrets.ADMIN_FLOODSAFE_V14_KEYSTORE_BASE64 }}
+          KEY_PASS: ${{ secrets.ADMIN_FLOODSAFE_V14_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEY="$RUNNER_TEMP/admin-floodsafe-v14.p12"
+          trap 'rm -f "$KEY"' EXIT
+          if [[ -n "$KEY_B64" && -n "$KEY_PASS" ]]; then
+            printf '%s' "$KEY_B64" | base64 --decode > "$KEY"
+          else
+            KEY_PASS=$(openssl rand -hex 24)
+            echo "::add-mask::$KEY_PASS"
+            keytool -genkeypair -storetype PKCS12 -keystore "$KEY" -alias admin_floodsafe -keyalg RSA -keysize 3072 -validity 3650 -dname 'CN=Admin FloodSafe, O=PJBUILTS' -storepass "$KEY_PASS" -keypass "$KEY_PASS" >/dev/null 2>&1
+            echo "::notice::Independent test signing key; future in-place updates require a persistent dedicated admin key."
+          fi
+          export KEY_PASS
+          mkdir -p dist
+          SDK="$ANDROID_HOME/build-tools/35.0.0"
+          "$SDK/zipalign" -P 16 -f 4 admin-floodsafe-android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/admin-aligned.apk"
+          "$SDK/apksigner" sign --ks "$KEY" --ks-key-alias admin_floodsafe --ks-pass env:KEY_PASS --key-pass env:KEY_PASS --out dist/Admin-FloodSafe-v1.4.0-Community-Photos.apk "$RUNNER_TEMP/admin-aligned.apk"
+          "$SDK/apksigner" verify --verbose dist/Admin-FloodSafe-v1.4.0-Community-Photos.apk
+          "$SDK/aapt" dump badging dist/Admin-FloodSafe-v1.4.0-Community-Photos.apk > "$RUNNER_TEMP/admin-badging.txt"
+          grep -F "package: name='com.pjbuilts.adminfloodsafe.v14' versionCode='5'" "$RUNNER_TEMP/admin-badging.txt"
+          unzip -t dist/Admin-FloodSafe-v1.4.0-Community-Photos.apk >/dev/null
+      - name: Upload signed Admin APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Admin-FloodSafe-v1.4.0-Community-Photos
+          path: dist/Admin-FloodSafe-v1.4.0-Community-Photos.apk
+          if-no-files-found: error
+          retention-days: 7

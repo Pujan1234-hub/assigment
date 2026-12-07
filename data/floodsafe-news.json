@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:52:45.384245Z",
+  "generated_at": "2026-12-07T03:59:25.824816Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -16,12 +16,31 @@
     },
     "Radio Nepal": {
       "ok": true,
-      "items": 0
+      "items": 1
     },
     "News24 Nepal": {
       "ok": true,
-      "items": 0
+      "items": 2
     }
   },
-  "items": []
+  "items": [
+    {
+      "title": "काँग्रेसले बोलायो प्रतिपक्षी दलहरूको बैठक",
+      "url": "https://radionepalonline.com/2026/12/07/753788.html",
+      "published_at": "2026-12-07T03:53:59Z",
+      "source": "Radio Nepal"
+    },
+    {
+      "title": "देशको मुहार फेर्न २३ योजना ! २४ खर्ब लगानी, नेपाल कायापलट हुने योजना यस्ता छन् !",
+      "url": "https://www.news24nepal.com/detail/14219",
+      "published_at": "2026-12-07T03:50:33Z",
+      "source": "News24 Nepal"
+    },
+    {
+      "title": "अध्यादेश जारी नगरी फिर्ता पठाएमा सरकारका तीन विकल्प",
+      "url": "https://www.news24nepal.com/detail/14217",
+      "published_at": "2026-12-07T03:43:48Z",
+      "source": "News24 Nepal"
+    }
+  ]
 }

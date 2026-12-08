@@ -1,77 +1,49 @@
 {
-  "generated_at": "2026-12-08T13:39:40.044103+05:45",
-  "updated_at_npt": "08 Dec 13:39 NPT",
+  "generated_at": "2026-12-09T01:48:30.630447+05:45",
+  "updated_at_npt": "09 Dec 01:48 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "कलङ्कीमा मोटरसाइकलको ठक्करबाट पैदलयात्रुको मृत्यु",
+      "title": "पूर्वाधार विकास समितिका सभापतिद्वारा दोधारा चाँदनी सुक्खा बन्दरगाहको निरीक्षण",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610342/pedestrian-dies-after-being-hit-by-motorcycle-in-kalanki",
-      "published_at": "2026-12-08T13:31:31+05:45",
-      "flash": true
-    },
-    {
-      "title": "१०० मिटर दौडमा पुलिसका प्रविन र लुम्बिनीकी निशालाई स्वर्ण",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610339/polices-pravin-and-lumbinis-nisha-win-gold-in-100-meter-race",
-      "published_at": "2026-12-08T13:16:01+05:45",
-      "flash": true
-    },
-    {
-      "title": "स्थानीय तहको चुनावबारे छलफल गर्न जसपा नेपालको बैठक ३० मिनेट अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610335/jsp-nepal-meets-to-discuss-local-elections",
-      "published_at": "2026-12-08T13:07:55+05:45",
-      "flash": true
-    },
-    {
-      "title": "देउवा समूहको महाधिवेशन विमलेन्द्रले सहसभापति मागेपछि मिलेन कुरा, बन्दसत्र प्रभावित",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610330/deuba-groups-general-convention-fails-to-reach-agreement-after-bimalendra-asks-for-co-chairmanship-closed-session-affected",
-      "published_at": "2026-12-08T12:50:42+05:45",
-      "flash": true
-    },
-    {
-      "title": "राष्ट्रपति पौडेल–सभापति लामिछाने नेतृत्व टोलीबिच भेटवार्ता",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610329/president-poudel-chairman-lamichhane-leadership-team-meets",
-      "published_at": "2026-12-08T12:46:14+05:45",
-      "flash": true
-    },
-    {
-      "title": "दुई महिना बित्दा पनि बनेन दोधारा–चाँदनीको झोलुङ्गे पुल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610305/dodhara-chandani-suspension-bridge-not-completed-even-after-two-months",
-      "published_at": "2026-12-08T12:00:00+05:45",
+      "url": "https://www.ratopati.com/story/610492/chairman-of-infrastructure-development-committee-inspects-dodhara-chandani-dry-port",
+      "published_at": "2026-12-08T21:36:28+05:45",
       "flash": false
     },
     {
-      "title": "प्रमुख प्रशासकीय अधिकृत अनुपस्थित रहेको भन्दै फतुवा विजयपुरका सबै वडा कार्यालयमा तालाबन्दी",
+      "title": "राजस्व संकलन र पुँजीगत खर्च बढाउन विशेष ध्यान दिन अर्थमन्त्रीको निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610318/all-ward-offices-in-fatuwa-bijaypur-locked-due-to-absence-of-chief-administrative-officer",
-      "published_at": "2026-12-08T11:11:48+05:45",
+      "url": "https://www.ratopati.com/story/610491/finance-minister-directs-special-attention-to-increase-revenue-collection-and-capital-expenditure",
+      "published_at": "2026-12-08T21:32:32+05:45",
       "flash": false
     },
     {
-      "title": "मधेस प्रदेश स्वास्थ्य निर्देशनालयद्वारा विभिन्न पदमा दरखास्त आह्वान",
+      "title": "जसपा नेपालका नेता, कार्यकर्तालाई रास्वपाको ‘क्यान्डिडेट क्लब’मा आवेदन नदिन चेतावनी",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610294/madhes-province-health-directorate-invites-applications-for-various-posts",
-      "published_at": "2026-12-08T09:56:34+05:45",
+      "url": "https://www.ratopati.com/story/610487/jsp-nepal-leaders-cadres-warned-not-to-apply-to-rsvps-candidate-club",
+      "published_at": "2026-12-08T21:12:13+05:45",
       "flash": false
     },
     {
-      "title": "सामुदायिक कुकुरमा रेबिज पुष्टि, सतर्कता अपनाउन आग्रह",
+      "title": "सीमान्तकृत समुदायका १७५ महिलालाई सीप तालिम र २६ हजार रुपैयाँ अनुदान दिने तयारी ४ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610281/rabies-confirmed-in-community-dog-urges-caution",
-      "published_at": "2026-12-08T08:50:13+05:45",
+      "url": "https://www.ratopati.com/story/610485/preparations-to-provide-skill-training-and-rs-26000-in-grants-to-175-women-from-marginalized-communities",
+      "published_at": "2026-12-08T21:03:40+05:45",
+      "flash": false
+    },
+    {
+      "title": "खाद्य सुरक्षा र कृषिमा आत्मनिर्भर बनाउने नीति आवश्यक : सभामुख यादव",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610475/policy-to-make-food-security-and-agriculture-self-reliant-is-necessary-speaker-yadav",
+      "published_at": "2026-12-08T20:11:51+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -84,8 +56,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 6,
-      "recent": 11
+      "flash": 0,
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,

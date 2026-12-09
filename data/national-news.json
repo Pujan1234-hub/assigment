@@ -1,49 +1,70 @@
 {
-  "generated_at": "2026-12-09T01:48:30.630447+05:45",
-  "updated_at_npt": "09 Dec 01:48 NPT",
+  "generated_at": "2026-12-09T10:28:45.854097+05:45",
+  "updated_at_npt": "09 Dec 10:28 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "पूर्वाधार विकास समितिका सभापतिद्वारा दोधारा चाँदनी सुक्खा बन्दरगाहको निरीक्षण",
+      "title": "डिजिटल सुरक्षामा एआईको सम्भावित दुरुपयोग रोक्न एन्थ्रोपिकको नयाँ कदम",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610492/chairman-of-infrastructure-development-committee-inspects-dodhara-chandani-dry-port",
-      "published_at": "2026-12-08T21:36:28+05:45",
+      "url": "https://www.ratopati.com/story/610533/anthropics-new-move-to-prevent-potential-misuse-of-ai-in-digital-security",
+      "published_at": "2026-12-09T10:11:11+05:45",
+      "flash": true
+    },
+    {
+      "title": "रियादको किङडम टावरमा हुथी आक्रमण, यी देशका १३ जना घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610530/houthi-attack-on-kingdom-tower-in-riyadh-13-people-from-these-countries-injured",
+      "published_at": "2026-12-09T10:05:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "दूध किसानको आन्दोलन चर्किँदै गएपछि सरकारले बोलायो वार्तामा, सचिवको अध्यक्षतामा छलफल हुँदै",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610526/as-the-milk-farmers-movement-intensifies-the-government-has-called-for-talks-discussions-are-being-held-under-the-chairmanship-of-the-secretary",
+      "published_at": "2026-12-09T09:56:56+05:45",
+      "flash": true
+    },
+    {
+      "title": "बाह्रबिघामा २४ वटा स्थायी शौचालय बन्दै, नजिकैको अत्याधुनिक शौचालय अलपत्र",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610523/24-permanent-toilets-being-built-in-barhabigha-nearby-state-of-the-art-toilets-left-abandoned",
+      "published_at": "2026-12-09T09:44:34+05:45",
+      "flash": true
+    },
+    {
+      "title": "नेपाल पूर्वाधार सम्मेलन: मेट्रो रेलदेखि जलविद्युत्सम्मका आयोजना लगानीको प्रतीक्षामा १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610516/nepal-infrastructure-conference-projects-from-metro-rail-to-hydropower-await-investment",
+      "published_at": "2026-12-09T09:10:38+05:45",
       "flash": false
     },
     {
-      "title": "राजस्व संकलन र पुँजीगत खर्च बढाउन विशेष ध्यान दिन अर्थमन्त्रीको निर्देशन",
+      "title": "सल्यानको सिद्धकुमाखमा जिप दुर्घटना हुँदा चार जनाको मृत्यु, दुई घाइते",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610491/finance-minister-directs-special-attention-to-increase-revenue-collection-and-capital-expenditure",
-      "published_at": "2026-12-08T21:32:32+05:45",
+      "url": "https://www.ratopati.com/story/610513/four-killed-two-injured-in-jeep-accident-in-siddhakumakh-salyan",
+      "published_at": "2026-12-09T08:49:25+05:45",
       "flash": false
     },
     {
-      "title": "जसपा नेपालका नेता, कार्यकर्तालाई रास्वपाको ‘क्यान्डिडेट क्लब’मा आवेदन नदिन चेतावनी",
+      "title": "इन्डोनेसियामा सामाजिक सञ्जालको झुटो सूचनाले भड्कायो दशकयताकै भीषण हिंसा, ६४ जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610487/jsp-nepal-leaders-cadres-warned-not-to-apply-to-rsvps-candidate-club",
-      "published_at": "2026-12-08T21:12:13+05:45",
+      "url": "https://www.ratopati.com/story/610510/social-media-fake-news-sparks-worst-violence-in-a-decade-in-indonesia-killing-64",
+      "published_at": "2026-12-09T08:24:05+05:45",
       "flash": false
     },
     {
-      "title": "सीमान्तकृत समुदायका १७५ महिलालाई सीप तालिम र २६ हजार रुपैयाँ अनुदान दिने तयारी ४ घण्टा अगाडि",
+      "title": "आङ्देम्बेको नेतृत्वमा विपक्षी नेताहरूले सभामुखलाई भेट्दै, संसद् अधिवेशन बोलाउन आग्रह गर्ने",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610485/preparations-to-provide-skill-training-and-rs-26000-in-grants-to-175-women-from-marginalized-communities",
-      "published_at": "2026-12-08T21:03:40+05:45",
-      "flash": false
-    },
-    {
-      "title": "खाद्य सुरक्षा र कृषिमा आत्मनिर्भर बनाउने नीति आवश्यक : सभामुख यादव",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610475/policy-to-make-food-security-and-agriculture-self-reliant-is-necessary-speaker-yadav",
-      "published_at": "2026-12-08T20:11:51+05:45",
+      "url": "https://www.ratopati.com/story/610509/opposition-leaders-led-by-angdembe-meet-the-speaker-urging-him-to-convene-a-parliamentary-session",
+      "published_at": "2026-12-09T08:17:14+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -56,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 7
+      "flash": 4,
+      "recent": 8
     },
     "Kathmandu Post": {
       "ok": true,
@@ -67,7 +88,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

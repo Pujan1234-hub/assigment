@@ -1,0 +1,14 @@
+/* Shadow-mode river gateway comparison. Never modifies existing website state or sends alerts. */
+(()=>{'use strict';
+if(new URL(location.href).searchParams.get('dellShadow')!=='1')return;
+const base='https://web-api.pjbuilts.com',interval=60000;
+let busy=false;
+const id=x=>{const a=x?.stationSeriesId;return a!=null&&/^\d+$/.test(String(a))&&Number(a)>0?String(a):null};
+const point=x=>{const p=x?.point?.coordinates;return x?.point?.type==='Point'&&Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=79.8&&p[0]<=88.5&&p[1]>=26.1&&p[1]<=30.8};
+const stamp=x=>Date.parse(x?.waterLevelOn??x?._measurementTime??'');
+const lev=x=>typeof x?.waterLevel==='number'&&Number.isFinite(x.waterLevel)?x.waterLevel:null;
+async function get(path){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(base+path,{cache:'no-store',credentials:'omit',signal:c.signal,redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+function compare(rows,old,now){const counts=new Map();for(const x of rows){const k=id(x);if(k)counts.set(k,(counts.get(k)||0)+1)}const usable=rows.filter(x=>id(x)&&point(x)&&counts.get(id(x))===1);const prior=new Map(old.map(x=>[id(x),x]).filter(x=>x[0]));let equal=0,different=0,matched=0,unverified=0;for(const x of usable){if(x.riskVerified!==true||x.riskConflict===true||x.potentialDanger===true)unverified++;const o=prior.get(id(x));if(!o)continue;matched++;const t=stamp(x);if(Number.isFinite(t)&&t===stamp(o)&&t<=now&&now-t<=20*60000&&x.observationVerified===true&&x.observationFreshness==='FRESH'&&lev(x)!==null&&lev(o)!==null){if(lev(x)===lev(o))equal++;else different++}}return {catalogueRows:rows.length,validLocationAndId:usable.length,isolated:rows.length-usable.length,matchedWebsiteIds:matched,sameTimeEqualReadings:equal,sameTimeDifferentReadings:different,unverifiedRisk:unverified}}
+async function poll(){if(busy)return;busy=true;try{const [h,j]=await Promise.all([get('/health'),get('/public/v1/feed/rivers')]);if(h?.version!=='0.6.2'||h.ok!==true||!Array.isArray(j?.data?.results)||!j.data.results.length)throw Error('Unexpected gateway response');const old=window.FloodSafe?.state?.allRiverStations;window.__fsDellShadow=Object.freeze({connected:true,mode:'shadow-only',checkedAt:new Date().toISOString(),gatewayVerified:h.verified===true,feeds:h.feed_health?.ok,...compare(j.data.results,Array.isArray(old)?old:[],Date.now())});}catch(e){window.__fsDellShadow=Object.freeze({connected:false,mode:'shadow-only',checkedAt:new Date().toISOString(),error:String(e.message||e)})}finally{busy=false;console.info('FloodSafe Dell shadow:',window.__fsDellShadow)}}
+poll();setInterval(poll,interval);
+})();

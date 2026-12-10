@@ -1,35 +1,49 @@
 {
-  "generated_at": "2026-12-10T00:15:36.321178+05:45",
-  "updated_at_npt": "10 Dec 00:15 NPT",
+  "generated_at": "2026-12-10T13:37:40.030510+05:45",
+  "updated_at_npt": "10 Dec 13:37 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "१२ बजे १२ समाचार : राष्ट्रपतिले जारी गरे थप दुई अध्यादेश, रास्वपाका लागि स्थानीय तह निर्वाचन अग्निपरीक्षा",
+      "title": "नेपाल–यूएई ऊर्जा सहकार्य विस्तारमा छलफल, नेपाली जलविद्युत्मा लगानी गर्न यूएई इच्छुक",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610731/12-news-at-1200-pm",
-      "published_at": "2026-12-09T23:59:00+05:45",
+      "url": "https://www.ratopati.com/story/610828/nepal-uae-discuss-expanding-energy-cooperation-uae-interested-in-investing-in-nepali-hydropower",
+      "published_at": "2026-12-10T13:30:07+05:45",
       "flash": true
     },
     {
-      "title": "दोलखाको शैलुङमा माटोको ढिस्कोले पुरिँदा दुई जनाको मृत्यु",
+      "title": "बैंकले सकार गरेको गैरबैंकिङ सम्पत्तिमा हदबन्दी नलाग्ने फैसला, भूमि ऐनको विवादित व्यवस्था बदर (पूर्णपाठ)",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610727/two-people-die-after-being-buried-under-a-mudslide-in-shailung-dolakha",
-      "published_at": "2026-12-09T21:57:53+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/610824/bank-rules-out-limit-on-non-banking-assets-invalidates-controversial-provision-of-land-act-full-text",
+      "published_at": "2026-12-10T13:19:39+05:45",
+      "flash": true
     },
     {
-      "title": "३. तलब कम देखाएर योगदान घटाउने बाटो बन्द, सामाजिक सुरक्षामा सूचीकृत नभए सुविधा रोकिने",
+      "title": "पानी सञ्चित हुने प्राकृतिक प्रक्रिया कमजोर बन्दै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610702/ways-to-reduce-contributions-by-understating-salary-are-closed-benefits-will-be-stopped-if-not-registered-with-social-security",
-      "published_at": "2026-12-09T20:16:49+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/610823/the-natural-process-of-water-storage-is-weakening",
+      "published_at": "2026-12-10T13:12:10+05:45",
+      "flash": true
     },
     {
-      "title": "‘प्रधानमन्त्रीसँग बिचौलिया छन्, गृहमन्त्रीले ज्यान मार्ने धम्की दिनेलाई कारबाही गर्दैनन्’",
+      "title": "नैतिकता र सीपसहितको नागरिक निर्माण आजको शिक्षाको प्रमुख दायित्व : राष्ट्रपति पौडेल",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610689/the-prime-minister-has-middlemen-the-home-minister-does-not-take-action-against-those-who-make-death-threats",
-      "published_at": "2026-12-09T19:04:10+05:45",
+      "url": "https://www.ratopati.com/story/610821/building-citizens-with-ethics-and-skills-is-the-main-responsibility-of-todays-education-president-poudel",
+      "published_at": "2026-12-10T13:06:06+05:45",
+      "flash": true
+    },
+    {
+      "title": "टहरामा सिरेटो, मनमा छटपटी : स्थायी बासको पर्खाइमा उत्तरगयाका बाढीपीडित",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610807/heads-in-tents-hearts-in-turmoil-flood-victims-of-uttar-gaya-await-permanent-shelter",
+      "published_at": "2026-12-10T13:00:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "टिपरको ठक्करबाट किशोरको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/610801/teenager-dies-after-being-hit-by-tipper-truck",
+      "published_at": "2026-12-10T11:38:35+05:45",
       "flash": false
     }
   ],
@@ -49,8 +63,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 5
+      "flash": 5,
+      "recent": 6
     },
     "Kathmandu Post": {
       "ok": true,
@@ -59,8 +73,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": true,
-      "candidates": 12,
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Read timed out. (read timeout=12)",
       "flash": 0,
       "recent": 0
     }

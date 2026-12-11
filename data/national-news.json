@@ -1,56 +1,21 @@
 {
-  "generated_at": "2026-12-10T13:37:40.030510+05:45",
-  "updated_at_npt": "10 Dec 13:37 NPT",
+  "generated_at": "2026-12-11T06:44:53.425234+05:45",
+  "updated_at_npt": "11 Dec 06:44 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "नेपाल–यूएई ऊर्जा सहकार्य विस्तारमा छलफल, नेपाली जलविद्युत्मा लगानी गर्न यूएई इच्छुक",
+      "title": "पश्चिमी न्यूनचापीय प्रणालीको प्रभाव, आज यी ६ प्रदेशमा वर्षा र हिमपातको सम्भावना",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610828/nepal-uae-discuss-expanding-energy-cooperation-uae-interested-in-investing-in-nepali-hydropower",
-      "published_at": "2026-12-10T13:30:07+05:45",
+      "url": "https://www.ratopati.com/story/610955/impact-of-western-low-pressure-system-possibility-of-rain-and-snowfall-in-these-6-provinces-today",
+      "published_at": "2026-12-11T06:31:37+05:45",
       "flash": true
-    },
-    {
-      "title": "बैंकले सकार गरेको गैरबैंकिङ सम्पत्तिमा हदबन्दी नलाग्ने फैसला, भूमि ऐनको विवादित व्यवस्था बदर (पूर्णपाठ)",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610824/bank-rules-out-limit-on-non-banking-assets-invalidates-controversial-provision-of-land-act-full-text",
-      "published_at": "2026-12-10T13:19:39+05:45",
-      "flash": true
-    },
-    {
-      "title": "पानी सञ्चित हुने प्राकृतिक प्रक्रिया कमजोर बन्दै",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610823/the-natural-process-of-water-storage-is-weakening",
-      "published_at": "2026-12-10T13:12:10+05:45",
-      "flash": true
-    },
-    {
-      "title": "नैतिकता र सीपसहितको नागरिक निर्माण आजको शिक्षाको प्रमुख दायित्व : राष्ट्रपति पौडेल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610821/building-citizens-with-ethics-and-skills-is-the-main-responsibility-of-todays-education-president-poudel",
-      "published_at": "2026-12-10T13:06:06+05:45",
-      "flash": true
-    },
-    {
-      "title": "टहरामा सिरेटो, मनमा छटपटी : स्थायी बासको पर्खाइमा उत्तरगयाका बाढीपीडित",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610807/heads-in-tents-hearts-in-turmoil-flood-victims-of-uttar-gaya-await-permanent-shelter",
-      "published_at": "2026-12-10T13:00:00+05:45",
-      "flash": true
-    },
-    {
-      "title": "टिपरको ठक्करबाट किशोरको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610801/teenager-dies-after-being-hit-by-tipper-truck",
-      "published_at": "2026-12-10T11:38:35+05:45",
-      "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 7,
       "flash": 0,
       "recent": 0
     },
@@ -63,8 +28,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 5,
-      "recent": 6
+      "flash": 1,
+      "recent": 1
     },
     "Kathmandu Post": {
       "ok": true,
@@ -73,8 +38,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": false,
-      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Read timed out. (read timeout=12)",
+      "ok": true,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

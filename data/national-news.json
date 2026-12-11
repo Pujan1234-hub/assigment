@@ -1,21 +1,63 @@
 {
-  "generated_at": "2026-12-11T06:44:53.425234+05:45",
-  "updated_at_npt": "11 Dec 06:44 NPT",
+  "generated_at": "2026-12-11T22:02:42.250493+05:45",
+  "updated_at_npt": "11 Dec 22:02 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "पश्चिमी न्यूनचापीय प्रणालीको प्रभाव, आज यी ६ प्रदेशमा वर्षा र हिमपातको सम्भावना",
+      "title": "युक्रेनी बसमा रूसी आक्रमण, कम्तीमा २५ जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/610955/impact-of-western-low-pressure-system-possibility-of-rain-and-snowfall-in-these-6-provinces-today",
-      "published_at": "2026-12-11T06:31:37+05:45",
+      "url": "https://www.ratopati.com/story/611187/russian-attack-on-ukrainian-bus-at-least-25-dead",
+      "published_at": "2026-12-11T21:50:07+05:45",
       "flash": true
+    },
+    {
+      "title": "विद्युत् व्यापार र प्रसारणमा निजी क्षेत्रलाई प्रवेश, प्राधिकरण विभाजनदेखि नवीकरणीय ऊर्जा र लाइसेन्समा व्यापक सुधार",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611185/private-sector-entry-into-electricity-trading-and-transmission-separation-of-authorities-and-extensive-reforms-in-renewable-energy-and-licensing",
+      "published_at": "2026-12-11T21:41:02+05:45",
+      "flash": true
+    },
+    {
+      "title": "जापान हुँदै विश्वभर चर्चित बनेको बाँदरको बच्चा ‘पञ्च’ को मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611184/baby-monkey-panch-who-became-famous-worldwide-through-japan-dies",
+      "published_at": "2026-12-11T21:32:35+05:45",
+      "flash": true
+    },
+    {
+      "title": "सवारी दुर्घटना न्यूनीकरण गर्न चालकको स्वास्थ्य परीक्षण तथा प्राविधिक दक्षतामा जोड",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611183/emphasis-on-driver-health-screening-and-technical-proficiency-to-reduce-traffic-accidents",
+      "published_at": "2026-12-11T21:25:33+05:45",
+      "flash": true
+    },
+    {
+      "title": "बैतडीमा अटो दुर्घटना, चालकसहित ८ जना घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611155/auto-accident-in-baitadi-8-people-including-driver-injured",
+      "published_at": "2026-12-11T19:08:23+05:45",
+      "flash": false
+    },
+    {
+      "title": "जनताले प्रदेशबाटै छुट्टिने निर्णय गरेपछि त्रिवेणीमा सडक लैजान सरकारले थाल्यो काम",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611136/the-government-began-work-to-build-a-road-to-triveni-after-the-people-decided-to-secede-from-the-province",
+      "published_at": "2026-12-11T17:34:31+05:45",
+      "flash": false
+    },
+    {
+      "title": "२. राष्ट्रपति पौडेलले जारी गरे नयाँ अध्यादेश",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611114/president-poudel-issues-new-ordinance",
+      "published_at": "2026-12-11T16:12:00+05:45",
+      "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 7,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -28,8 +70,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 1
+      "flash": 4,
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,
@@ -39,7 +81,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     }

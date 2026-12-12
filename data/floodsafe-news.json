@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:27:07.543880Z",
+  "generated_at": "2026-12-12T18:49:55.169322Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -15,8 +15,9 @@
       "items": 0
     },
     "Radio Nepal": {
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "items": 0,
+      "error": "HTTPSConnectionPool(host='radionepalonline.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=50&_fields=date_gmt,date,modified_gmt,m"
     },
     "News24 Nepal": {
       "ok": true,

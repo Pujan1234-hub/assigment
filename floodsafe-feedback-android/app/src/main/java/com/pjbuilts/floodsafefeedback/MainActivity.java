@@ -23,7 +23,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public final class MainActivity extends Activity {
-    static final String API="https://tbsbocnqaufrlgbsnzrf.supabase.co/functions/v1/feedback-api";
+    static final String API="https://pjbuilts.com/api/floodsafe-feedback-v1";
     private static final String[] STATUS={"new","reviewing","fixed","closed"};
     private static final int NAVY=Color.rgb(16,49,79), INK=Color.rgb(30,51,74), MUTED=Color.rgb(105,126,144), BG=Color.rgb(244,249,251), GOLD=Color.rgb(223,192,128);
     private final ExecutorService io=Executors.newSingleThreadExecutor();

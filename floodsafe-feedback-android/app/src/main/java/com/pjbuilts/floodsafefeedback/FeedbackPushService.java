@@ -26,7 +26,7 @@ public final class FeedbackPushService extends FirebaseMessagingService {
    FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task->{
     if(!task.isSuccessful()){state="Firebase registration failed";synchronized(FeedbackPushService.class){syncing=false;lastAttempt=0;}return;}
     String device=task.getResult();
-    io.execute(()->{try{if(admin.equals(TokenStore.read(c))&&FeedbackAlerts.enabled(c)){JSONObject result=send(admin,device,"register_push");state=result.optBoolean("push_configured")?"Instant push registered":"Registered · server key pending";}}catch(Exception ignored){state="Registration failed · retrying";synchronized(FeedbackPushService.class){lastAttempt=0;}}finally{synchronized(FeedbackPushService.class){syncing=false;}}});
+    io.execute(()->{try{if(admin.equals(TokenStore.read(c))&&FeedbackAlerts.enabled(c)){JSONObject result=send(admin,device,"register_push");state=result.optBoolean("push_configured")?(result.optBoolean("push_enabled",false)?"Instant push registered":"Registered · delivery disabled"):"Registered · server key pending";}}catch(Exception ignored){state="Registration failed · retrying";synchronized(FeedbackPushService.class){lastAttempt=0;}}finally{synchronized(FeedbackPushService.class){syncing=false;}}});
    });
   }catch(Exception e){syncing=false;}
  }

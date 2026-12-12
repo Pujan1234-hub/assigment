@@ -1,0 +1,43 @@
+name: Build PJBUILTS Server Monitor APK
+on:
+  push:
+    branches: [dev/pjbuilts-server-monitor-v100]
+    paths: ['pjbuilts-server-monitor-android/**', '.github/workflows/build-pjbuilts-server-monitor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/dev/pjbuilts-server-monitor-v100'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build
+        run: gradle -p pjbuilts-server-monitor-android :app:lintRelease :app:assembleRelease --no-daemon
+      - name: Sign private test APK
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/monitor.p12"
+          PASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -storetype PKCS12 -keystore "$KEY" -alias monitor -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=PJBUILTS Monitor" -storepass "$PASS" -keypass "$PASS"
+          mkdir -p dist
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -p -f 4 pjbuilts-server-monitor-android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$KEY" --ks-key-alias monitor --ks-pass "pass:$PASS" --out dist/PJBUILTS-Server-Monitor-v1.0.0.apk "$RUNNER_TEMP/aligned.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/PJBUILTS-Server-Monitor-v1.0.0.apk
+          sha256sum dist/*.apk > dist/SHA256SUMS.txt
+          rm -f "$KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PJBUILTS-Server-Monitor-v1.0.0
+          path: dist/
+          retention-days: 30

@@ -1,13 +1,56 @@
 {
-  "generated_at": "2026-12-13T06:02:00.216205+05:45",
-  "updated_at_npt": "13 Dec 06:02 NPT",
+  "generated_at": "2026-12-13T19:22:47.492744+05:45",
+  "updated_at_npt": "13 Dec 19:22 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "प्रहरीले के गर्ला जफत गरिएका कर्मचारीहरूको मोबाइल ?",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611519/what-will-the-police-do-with-the-confiscated-employees-mobile-phones",
+      "published_at": "2026-12-13T17:16:29+05:45",
+      "flash": false
+    },
+    {
+      "title": "सहिद दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालयमा विभाग नै नबनी सिट निर्धारण, मूल्याङ्कन अङ्कमा समेत त्रुटि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611512/seat-allocation-without-forming-a-department-at-shaheed-dasharath-chand-health-sciences-university-errors-in-evaluation-scores",
+      "published_at": "2026-12-13T16:44:08+05:45",
+      "flash": false
+    },
+    {
+      "title": "बिनाप्रक्रिया मोबाइल जफत गर्दै प्रहरी : गोपनीयताको हकमाथि प्रश्न, कानुनविद्को आपत्ति",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611504/police-confiscate-mobile-phones-without-due-process-question-over-right-to-privacy-legal-experts-object",
+      "published_at": "2026-12-13T16:07:44+05:45",
+      "flash": false
+    },
+    {
+      "title": "कोशी प्रदेश सरकारको नेतृत्व आलोपालो गर्न एमालेको परिपत्र, तीलकुमार मेयाङ्बोलाई मुख्यमन्त्री बनाउन निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611499/uml-circular-to-rotate-leadership-of-koshi-province-government-directs-tilkumar-meyangbo-to-be-made-chief-minister",
+      "published_at": "2026-12-13T15:51:26+05:45",
+      "flash": false
+    },
+    {
+      "title": "म रिटायर्ड भएको छैन, सर्वोच्चले पैसा खाँदैन : देउवा ३ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611498/i-am-not-retired-the-supreme-court-does-not-take-money-we-get-justice-deuba",
+      "published_at": "2026-12-13T15:44:21+05:45",
+      "flash": false
+    },
+    {
+      "title": "लुम्बिनी प्रदेशबाट कर्मचारीको १९ थान मोबाइल प्रहरीको नियन्त्रणमा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611493/police-seize-19-mobile-phones-belonging-to-employees-from-lumbini-province",
+      "published_at": "2026-12-13T15:33:28+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -21,7 +64,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 0
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +74,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

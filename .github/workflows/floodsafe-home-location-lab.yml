@@ -1,0 +1,33 @@
+name: FloodSafe Home Location Lab
+on:
+  push:
+    branches: [dev/floodsafe-home-location-lab-v1]
+    paths:
+      - 'floodsafe-home-location-lab/**'
+      - '.github/workflows/floodsafe-home-location-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    if: github.ref == 'refs/heads/dev/floodsafe-home-location-lab-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Compile and test offline lab
+        run: gradle -p floodsafe-home-location-lab :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Archive test APK only
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloodSafe-Home-Location-Lab-v1
+          path: floodsafe-home-location-lab/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

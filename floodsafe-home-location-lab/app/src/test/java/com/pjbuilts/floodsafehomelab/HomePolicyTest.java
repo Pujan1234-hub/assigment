@@ -1,0 +1,3 @@
+package com.pjbuilts.floodsafehomelab;
+import org.junit.Test;import static org.junit.Assert.*;
+public class HomePolicyTest{@Test public void policy(){assertTrue(HomePolicy.acceptable(27,85,15,1000,true,true));assertFalse(HomePolicy.acceptable(27,85,15,1000,false,true));assertFalse(HomePolicy.acceptable(27,85,15,1000,true,false));assertFalse(HomePolicy.acceptable(27,85,101,1000,true,true));assertFalse(HomePolicy.acceptable(27,85,15,-1,true,true));assertFalse(HomePolicy.acceptable(27,85,15,120000000001L,true,true));assertFalse(HomePolicy.acceptable(Double.NaN,85,15,0,true,true));assertFalse(HomePolicy.expired(1000,2000));assertTrue(HomePolicy.expired(1000,1000+91L*86400000));assertTrue(HomePolicy.expired(1000,999));}}

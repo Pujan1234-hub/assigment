@@ -1,0 +1,2 @@
+# FloodSafe Home Lab
+Standalone offline Android test, distinct package. Explicit consent, fresh non-mock GPS, encrypted AES-GCM with Android Keystore, remove record and key. No Internet/background location permission, no Firebase, no real dispatch, no boundary or river mapping integration. May save test locations outside Nepal; never treats them as eligible. Proposed consent expiry 90 days. Debug APK is test only; CI signing may vary. Existing production app unchanged. Actual keystore, permissions, deletion and persistence require on-device verification.

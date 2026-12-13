@@ -1,12 +1,13 @@
+import {validHome} from './home-location.mjs';
 /* Shadow-only candidate selection. Does not dispatch alarms or grant safety clearance. */
-export function evaluate({health,rows,location,segments,insideNepal,now=Date.now()}){
+function evaluateAtLocation({health,rows,location,segments,insideNepal,now=Date.now()}){
  const none=reason=>({state:"unverified",reason,targets:[]});
  const num=v=>typeof v==="number"&&Number.isFinite(v);
  const id=v=>typeof v==="string"&&/^[1-9]\d*$/.test(v)?v:Number.isSafeInteger(v)&&v>0?String(v):null;
  const ms=v=>typeof v==="string"&&/(?:Z|[+-]\d\d:\d\d)$/.test(v)?Date.parse(v):NaN;
  const recent=(t,max)=>num(t)&&t<=now&&now-t<=max;
  if(!num(now)||health?.ok!==true||health.version!=="0.6.2"||!num(health.age_ms)||health.age_ms<0||health.age_ms>120000||!Array.isArray(rows)||!rows.length)return none("gateway-unavailable-or-stale");
- if(!location||!num(location.lat)||!num(location.lon)||!num(location.accuracyM)||location.accuracyM<0||location.accuracyM>100||!recent(location.observedAt,120000)||location.kind!=="gps")return none("fresh-accurate-gps-required");
+
  if(typeof insideNepal!=="function"||insideNepal(location.lat,location.lon,location.accuracyM)!==true)return none("nepal-boundary-not-verified");
  if(!Array.isArray(segments)||!segments.length)return none("no-reviewed-affected-segments");
  const counts=new Map(),mapping=new Map();
@@ -32,3 +33,6 @@ export function evaluate({health,rows,location,segments,insideNepal,now=Date.now
  }
  return {state:targets.length?"targeted-candidates":unresolved?"incomplete-coverage":"no-targeted-candidate",targets,unresolved,allClear:false};
 }
+
+export function evaluate(input){const now=input.now??Date.now(),l=input.location;if(!l||l.kind!=="gps"||!Number.isFinite(l.lat)||!Number.isFinite(l.lon)||Math.abs(l.lat)>90||Math.abs(l.lon)>180||!Number.isFinite(l.accuracyM)||l.accuracyM<0||l.accuracyM>100||!Number.isFinite(l.observedAt)||l.observedAt>now||now-l.observedAt>120000)return {state:"unverified",reason:"fresh-accurate-gps-required",targets:[]};return evaluateAtLocation({...input,now});}
+export function evaluateSavedHome(input){const now=input.now??Date.now(),home=input.home;if(!validHome(home,now))return {state:"unverified",reason:"home-consent-missing-or-expired",targets:[]};return evaluateAtLocation({...input,now,location:{lat:home.lat,lon:home.lon,accuracyM:home.accuracyM}});}

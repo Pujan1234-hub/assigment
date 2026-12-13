@@ -1,0 +1,5 @@
+# FloodSafe targeted alert candidate engine (shadow-only)
+
+This isolated module does not modify Android, web preview, Dell service, or existing push delivery. The production registry is intentionally empty. It must be populated only with authoritative affected-reach geometry, linked to station ID and reviewed by a qualified flood-risk authority. A geographic OSM line or name match does not identify the affected reach. Do not invent geometry. Boundary callback must independently verify the location and its accuracy envelope against a validated Nepal polygon. Current GPS only; no home-address assumptions. Use private local/on-device evaluation, not public coordinates. Distance plus GPS accuracy and a 25 m projection margin must be <=2 km. This conservative gate may withhold candidates near the boundary. Candidate detection is not an evacuation or safety determination. Missing or stale data is not an all-clear. Warning is not an audible emergency. No dispatch implemented; dedupe, stop action, re-alert, expiry, verified all-clear, background delivery, real-world reach audit and device validation are pending.
+
+Run: node floodsafe-targeted-alerts/targeting.test.mjs

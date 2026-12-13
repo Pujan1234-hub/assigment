@@ -15,8 +15,8 @@ export function advance(previous,input){
   const key=JSON.stringify([String(t.stationId),t.segmentId]);if(accepted.has(key))continue;
   let e=state.events[key];if(e&&t.observedAt<e.observedAt)continue;
   accepted.add(key);if(t.stage==="danger")currentDanger=true;
-  if(e&&t.observedAt===e.observedAt){e.verification="current";continue}
-  const freshEpisode=!e,signal=freshEpisode||(t.stage==="danger"&&(!e.dangerSeen||t.level>e.peakDangerLevel));
+  if(e&&t.observedAt===e.observedAt){if(e.stage!=="ended")e.verification="current";continue}
+  const freshEpisode=!e||e.stage==='ended',signal=freshEpisode||(t.stage==="danger"&&(!e.dangerSeen||t.level>e.peakDangerLevel));
   if(freshEpisode)e={stationId:String(t.stationId),segmentId:t.segmentId,dangerSeen:false,peakDangerLevel:null};
   e.observedAt=t.observedAt;e.level=t.level;e.verification="current";
   if(t.stage==="danger"){

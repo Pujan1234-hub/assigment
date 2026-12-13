@@ -1,4 +1,4 @@
 import {evaluate} from './targeting.mjs';
 import {advance} from './lifecycle.mjs';
-// Registry and boundary validator must be trusted local inputs.
-export function simulateCycle(previous,{stop=false,...inputs}){const now=inputs.now??Date.now();const selection=evaluate({...inputs,now});return {selection,...advance(previous,{now,selection,stop})};}
+import {clearance} from './clearance.mjs';
+export function simulateCycle(previous,{stop=false,notices=[],verifyOfficialNotice,...inputs}){const now=inputs.now??Date.now();const selection=evaluate({...inputs,now});const cycle=advance(previous,{now,selection,stop});const clear=clearance(cycle.state,{health:inputs.health,rows:inputs.rows,notices,verifyOfficialNotice,now});return {selection,state:clear.state,actions:[...cycle.actions,...clear.actions]};}

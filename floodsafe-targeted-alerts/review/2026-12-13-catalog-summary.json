@@ -1,0 +1,139 @@
+{
+  "snapshotDate": "2026-12-13",
+  "source": "BIPAD snapshot supplied by project owner, River-Mapping.json; derived coordinate review, not live risk data",
+  "status": "review-only",
+  "paginationComplete": false,
+  "dispatchAllowed": false,
+  "affectedReachVerified": false,
+  "summary": {
+    "riverRows": 284,
+    "catalogRows": 26,
+    "missingProviderId": 284,
+    "uniqueWithin500m": 9,
+    "ambiguousWithin500m": 1,
+    "noneWithin500m": 16,
+    "providedVsCorrectedShiftOver2km": 24
+  },
+  "candidates": [
+    {
+      "catalogId": "G4073",
+      "catalogStation": "Pachuwarghat",
+      "stationSeriesId": 1453,
+      "title": "Sunkoshi at Pachuwarghat",
+      "distanceM": 268.2,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4367",
+      "catalogStation": "Turkighat",
+      "stationSeriesId": 1481,
+      "title": "Arun at Turkeghat",
+      "distanceM": 84.7,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4393",
+      "catalogStation": "Samajhighat",
+      "stationSeriesId": 658,
+      "title": "Bheri at Samaijighat",
+      "distanceM": 46.8,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4425",
+      "catalogStation": "Majhitar",
+      "stationSeriesId": 3614,
+      "title": "Tamor River at Mulghat",
+      "distanceM": 390.2,
+      "note": "different station name; hold",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4449",
+      "catalogStation": "Devghat",
+      "stationSeriesId": 4140,
+      "title": "Narayani at Devghat",
+      "distanceM": 243.2,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4456",
+      "catalogStation": "Kusum",
+      "stationSeriesId": 1000,
+      "title": "West Rapti at Kusum Rainfall",
+      "distanceM": 1.1,
+      "note": "rainfall gauge; hold",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4456",
+      "catalogStation": "Kusum",
+      "stationSeriesId": 5665,
+      "title": "West Rapti at Kusum RLS",
+      "distanceM": 1.1,
+      "note": "ambiguous; hold",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4456",
+      "catalogStation": "Kusum",
+      "stationSeriesId": 5697,
+      "title": "Rapti River at Kusum (Velocity)",
+      "distanceM": 121.5,
+      "note": "velocity gauge; hold",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4475",
+      "catalogStation": "Chatara",
+      "stationSeriesId": 1508,
+      "title": "Saptakoshi at Chatara (old)",
+      "distanceM": 218,
+      "note": "old station; hold",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4502",
+      "catalogStation": "Betrawati",
+      "stationSeriesId": 943,
+      "title": "Trishuli at Betrawati",
+      "distanceM": 328.4,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4510",
+      "catalogStation": "Khurkot",
+      "stationSeriesId": 3754,
+      "title": "Sunkoshi at Khurkot",
+      "distanceM": 166,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    },
+    {
+      "catalogId": "G4550",
+      "catalogStation": "Shisaghat",
+      "stationSeriesId": 2704,
+      "title": "Madi River at Sisaghat",
+      "distanceM": 499.6,
+      "note": "proximity/name candidate only; identity unconfirmed",
+      "approved": false,
+      "affectedReachVerified": false
+    }
+  ]
+}

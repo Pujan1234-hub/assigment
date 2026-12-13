@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:47:45.760090Z",
+  "generated_at": "2026-12-13T23:14:34.981555Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -20,15 +20,8 @@
     },
     "News24 Nepal": {
       "ok": true,
-      "items": 1
+      "items": 0
     }
   },
-  "items": [
-    {
-      "title": "कारखाना विस्तारमा ३ अर्ब लगानी गर्दै लामिनार, उत्पादन क्षमता दोब्बर बनाउने योजना :: News 24 Television",
-      "url": "https://www.news24nepal.com/detail/14251",
-      "published_at": "2026-12-13T07:19:01Z",
-      "source": "News24 Nepal"
-    }
-  ]
+  "items": []
 }

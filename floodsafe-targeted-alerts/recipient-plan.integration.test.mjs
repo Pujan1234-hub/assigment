@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {planRecipients,polygonFingerprint} from './recipient-plan.mjs';
+const now=Date.parse('2026-12-13T11:10:00Z'),iso=t=>new Date(t).toISOString();
+const polygon={type:'Polygon',coordinates:[[[85.28,27.68],[85.32,27.68],[85.32,27.72],[85.28,27.72],[85.28,27.68]]]};
+const event={id:101,hazard:11,verified:true,public:true,source:'dhm',createdOn:iso(now-120000),startedOn:iso(now-60000),expireOn:iso(now+600000),polygon};
+const segment={stationId:101,segmentId:'fixture-1',officialAlertId:101,officialStartedOn:event.startedOn,officialExpireOn:event.expireOn,officialPolygonSha256:polygonFingerprint(polygon),reviewStatus:'approved',scope:'official-affected-segment',reviewedAt:iso(now-30000),expiresAt:iso(now+300000),evidenceUrl:'https://bipadportal.gov.np/',points:[[85.29,27.7],[85.31,27.7]]};
+const row={stationSeriesId:101,point:{type:'Point',coordinates:[85.3,27.7]},waterLevelOn:iso(now-20000),waterLevel:8,warningLevel:5,dangerLevel:7,status:'DANGER',observationVerified:true,riskVerified:true,observationFreshness:'FRESH'};
+const home={schema:1,enabled:true,consent:'home-flood-alerts',lat:27.705,lon:85.3,accuracyM:20,confirmedAt:now-600000};
+const recipient={recipientId:'near',subscriptionFingerprint:'a'.repeat(64),backgroundOptIn:'server-home-web-push-v1',backgroundConsentAt:now-300000,revoked:false,home};
+const far={...recipient,recipientId:'far',subscriptionFingerprint:'b'.repeat(64),home:{...home,lat:27.73}};
+const base={now,officialFetchedAt:now-1000,feedReceivedAt:now-1000,officialPayload:{next:null,results:[event]},health:{ok:true,version:'0.6.2',age_ms:1000},rows:[row],approvedSegments:[segment],recipients:[recipient,far],insideNepal:()=>true};
+const x=planRecipients(base);assert.deepEqual(x.candidates.map(c=>c.recipientId),['near']);assert.equal(x.dispatchEnabled,false);assert.equal(x.allClear,false);assert.equal(planRecipients({...base,approvedSegments:[]}).candidates.length,0);assert.equal(planRecipients({...base,officialPayload:{next:null,results:[]}}).candidates.length,0);assert.equal(planRecipients({...base,officialPayload:{next:null,results:[{...event,polygon:{...polygon,coordinates:[[[85,27],[86,27],[85,28],[85,27]]]}}]}}).candidates.length,0);assert.equal(planRecipients({...base,rows:[{...row,waterLevelOn:iso(now-1200001)}]}).candidates.length,0);console.log('5 synthetic integration scenarios passed. No delivery.');

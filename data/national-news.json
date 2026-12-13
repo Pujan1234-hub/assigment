@@ -1,77 +1,13 @@
 {
-  "generated_at": "2026-12-12T14:02:25.822361+05:45",
-  "updated_at_npt": "12 Dec 14:02 NPT",
+  "generated_at": "2026-12-13T06:02:00.216205+05:45",
+  "updated_at_npt": "13 Dec 06:02 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "सर्बियामा शक्तिशाली विस्फोट, ३०० जना घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611297/powerful-explosion-in-serbia-300-injured",
-      "published_at": "2026-12-12T14:01:27+05:45",
-      "flash": true
-    },
-    {
-      "title": "विश्वभर आक्रोशित जेनजी पुस्ता, अझै बढ्न सक्छ आन्दोलन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611285/genji-generation-outraged-around-the-world-movement-may-grow-further",
-      "published_at": "2026-12-12T14:00:00+05:45",
-      "flash": true
-    },
-    {
-      "title": "भारतको तेलंगानामा निपाह संक्रमणको आशंका, दुई जनाको मृत्यु भएको खबरपछि सतर्कता बढाइयो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611295/nipah-infection-suspected-in-telangana-india-alert-raised-after-two-deaths-reported",
-      "published_at": "2026-12-12T13:54:20+05:45",
-      "flash": true
-    },
-    {
-      "title": "बागमतीमा बादल लाग्न थाल्यो, पूर्वतर्फ बढ्दै मौसम प्रणाली",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611289/clouds-begin-to-form-over-bagmati-weather-system-moving-east",
-      "published_at": "2026-12-12T13:34:55+05:45",
-      "flash": true
-    },
-    {
-      "title": "बाजुरामा चितुवाको आक्रमणबाट ९ भेडा मरे, २ घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611286/9-sheep-killed-2-injured-in-leopard-attack-in-bajura",
-      "published_at": "2026-12-12T13:18:08+05:45",
-      "flash": true
-    },
-    {
-      "title": "बाघको आक्रमणबाट महिलाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611257/woman-dies-in-tiger-attack",
-      "published_at": "2026-12-12T11:13:55+05:45",
-      "flash": false
-    },
-    {
-      "title": "धनुषामा बसको ठक्करबाट स्कुटर चालकको मृत्यु, श्रीमती घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611251/scooter-driver-dies-wife-injured-after-being-hit-by-bus-in-dhanusha",
-      "published_at": "2026-12-12T10:32:15+05:45",
-      "flash": false
-    },
-    {
-      "title": "भोटेकोशी बाढी पीडितलाई कैलाश गाउँपालिकाको २ लाख सहयोग",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611241/kailash-rural-municipality-provides-rs-200000-assistance-to-bhotekoshi-flood-victims",
-      "published_at": "2026-12-12T09:38:26+05:45",
-      "flash": false
-    },
-    {
-      "title": "सडक दुर्घटनामा एक जनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611237/one-person-died-in-a-road-accident",
-      "published_at": "2026-12-12T09:04:42+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -84,8 +20,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 5,
-      "recent": 9
+      "flash": 0,
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,
@@ -95,7 +31,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

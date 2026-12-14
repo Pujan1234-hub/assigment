@@ -1,49 +1,63 @@
 {
-  "generated_at": "2026-12-13T19:22:47.492744+05:45",
-  "updated_at_npt": "13 Dec 19:22 NPT",
+  "generated_at": "2026-12-14T10:21:01.093905+05:45",
+  "updated_at_npt": "14 Dec 10:21 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "प्रहरीले के गर्ला जफत गरिएका कर्मचारीहरूको मोबाइल ?",
+      "title": "जी–२० गठनका प्रमुख सूत्रधार क्यानडाका पूर्वप्रधानमन्त्री पल मार्टिनको ८८ वर्षमा निधन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611519/what-will-the-police-do-with-the-confiscated-employees-mobile-phones",
-      "published_at": "2026-12-13T17:16:29+05:45",
+      "url": "https://www.ratopati.com/story/611620/former-canadian-prime-minister-paul-martin-a-key-figure-in-the-formation-of-the-g-20-dies-at-88",
+      "published_at": "2026-12-14T09:37:24+05:45",
+      "flash": true
+    },
+    {
+      "title": "अनशन र आश्वासनमै अल्झिँदै दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611614/dasharath-chand-university-of-health-sciences-is-caught-between-hunger-strike-and-assurances",
+      "published_at": "2026-12-14T09:30:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "इरानमाथि सैन्य कारबाही सीमित गरिए भिटो प्रयोग गर्ने ट्रम्पको चेतावनी १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611617/trump-threatens-to-veto-defense-bill-if-military-action-against-iran-is-limited",
+      "published_at": "2026-12-14T09:20:19+05:45",
       "flash": false
     },
     {
-      "title": "सहिद दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालयमा विभाग नै नबनी सिट निर्धारण, मूल्याङ्कन अङ्कमा समेत त्रुटि",
+      "title": "एक साताभित्र संसद्को हिउँदे अधिवेशन : असिम शाह",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611512/seat-allocation-without-forming-a-department-at-shaheed-dasharath-chand-health-sciences-university-errors-in-evaluation-scores",
-      "published_at": "2026-12-13T16:44:08+05:45",
+      "url": "https://www.ratopati.com/story/611615/winter-session-of-parliament-to-begin-within-a-week-asim-shah",
+      "published_at": "2026-12-14T09:14:58+05:45",
       "flash": false
     },
     {
-      "title": "बिनाप्रक्रिया मोबाइल जफत गर्दै प्रहरी : गोपनीयताको हकमाथि प्रश्न, कानुनविद्को आपत्ति",
+      "title": "चीनको गान्सु प्रान्तमा ५.८ म्याग्निच्युडको भूकम्प : कम्तीमा ३९ जनाको मृत्यु, दर्जनौँ घाइते",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611504/police-confiscate-mobile-phones-without-due-process-question-over-right-to-privacy-legal-experts-object",
-      "published_at": "2026-12-13T16:07:44+05:45",
+      "url": "https://www.ratopati.com/story/611610/58-magnitude-earthquake-hits-gansu-province-in-china-at-least-39-dead-dozens-injured",
+      "published_at": "2026-12-14T08:35:06+05:45",
       "flash": false
     },
     {
-      "title": "कोशी प्रदेश सरकारको नेतृत्व आलोपालो गर्न एमालेको परिपत्र, तीलकुमार मेयाङ्बोलाई मुख्यमन्त्री बनाउन निर्देशन",
+      "title": "सवारी दुर्घटनामा वृद्धको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611499/uml-circular-to-rotate-leadership-of-koshi-province-government-directs-tilkumar-meyangbo-to-be-made-chief-minister",
-      "published_at": "2026-12-13T15:51:26+05:45",
+      "url": "https://www.ratopati.com/story/611599/elderly-man-dies-in-road-accident",
+      "published_at": "2026-12-14T07:28:30+05:45",
       "flash": false
     },
     {
-      "title": "म रिटायर्ड भएको छैन, सर्वोच्चले पैसा खाँदैन : देउवा ३ घण्टा अगाडि",
+      "title": "नारायणगढ–मुग्लिन सडक बन्द हुने समय संशोधन, यस्तो छ नयाँ तालिका",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611498/i-am-not-retired-the-supreme-court-does-not-take-money-we-get-justice-deuba",
-      "published_at": "2026-12-13T15:44:21+05:45",
+      "url": "https://www.ratopati.com/story/611581/narayangadh-muglin-road-closure-time-revised-here-is-the-new-schedule",
+      "published_at": "2026-12-14T05:49:54+05:45",
       "flash": false
     },
     {
-      "title": "लुम्बिनी प्रदेशबाट कर्मचारीको १९ थान मोबाइल प्रहरीको नियन्त्रणमा",
+      "title": "सतर्कता केन्द्रलाई ‘रुल अफ द गन’ चलाउने अधिकार छैन : संविधानविद् अधिकारी",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611493/police-seize-19-mobile-phones-belonging-to-employees-from-lumbini-province",
-      "published_at": "2026-12-13T15:33:28+05:45",
+      "url": "https://www.ratopati.com/story/611580/vigilance-center-has-no-authority-to-enforce-rule-of-the-gun-constitutional-expert-adhikari",
+      "published_at": "2026-12-14T05:44:25+05:45",
       "flash": false
     }
   ],
@@ -63,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 7
+      "flash": 2,
+      "recent": 8
     },
     "Kathmandu Post": {
       "ok": true,
@@ -74,7 +88,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 6,
       "flash": 0,
       "recent": 0
     }

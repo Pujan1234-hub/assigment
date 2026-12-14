@@ -1,70 +1,35 @@
 {
-  "generated_at": "2026-12-14T10:21:01.093905+05:45",
-  "updated_at_npt": "14 Dec 10:21 NPT",
+  "generated_at": "2026-12-15T03:20:55.888458+05:45",
+  "updated_at_npt": "15 Dec 03:20 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "जी–२० गठनका प्रमुख सूत्रधार क्यानडाका पूर्वप्रधानमन्त्री पल मार्टिनको ८८ वर्षमा निधन",
+      "title": "गुनासो सुन्ने अधिकारीको विवरण तीन दिनभित्र अद्यावधिक गर्न निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611620/former-canadian-prime-minister-paul-martin-a-key-figure-in-the-formation-of-the-g-20-dies-at-88",
-      "published_at": "2026-12-14T09:37:24+05:45",
-      "flash": true
-    },
-    {
-      "title": "अनशन र आश्वासनमै अल्झिँदै दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611614/dasharath-chand-university-of-health-sciences-is-caught-between-hunger-strike-and-assurances",
-      "published_at": "2026-12-14T09:30:00+05:45",
-      "flash": true
-    },
-    {
-      "title": "इरानमाथि सैन्य कारबाही सीमित गरिए भिटो प्रयोग गर्ने ट्रम्पको चेतावनी १ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611617/trump-threatens-to-veto-defense-bill-if-military-action-against-iran-is-limited",
-      "published_at": "2026-12-14T09:20:19+05:45",
+      "url": "https://www.ratopati.com/story/611786/instructions-to-update-details-of-grievance-hearing-officer-within-three-days",
+      "published_at": "2026-12-14T22:20:31+05:45",
       "flash": false
     },
     {
-      "title": "एक साताभित्र संसद्को हिउँदे अधिवेशन : असिम शाह",
+      "title": "५० जलविद्युत् आयोजनाको विद्युत् खरिद प्रक्रियाअघि बढ्दै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611615/winter-session-of-parliament-to-begin-within-a-week-asim-shah",
-      "published_at": "2026-12-14T09:14:58+05:45",
+      "url": "https://www.ratopati.com/story/611784/power-procurement-process-for-50-hydropower-projects-moving-forward",
+      "published_at": "2026-12-14T22:15:45+05:45",
       "flash": false
     },
     {
-      "title": "चीनको गान्सु प्रान्तमा ५.८ म्याग्निच्युडको भूकम्प : कम्तीमा ३९ जनाको मृत्यु, दर्जनौँ घाइते",
+      "title": "१० बजे १० समाचार : मलेसिया प्रकरणको अभियोगपत्र अदालतमा, संसद् अधिवेशनको माग गर्दै राष्ट्रपति समक्ष समावेदन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611610/58-magnitude-earthquake-hits-gansu-province-in-china-at-least-39-dead-dozens-injured",
-      "published_at": "2026-12-14T08:35:06+05:45",
-      "flash": false
-    },
-    {
-      "title": "सवारी दुर्घटनामा वृद्धको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611599/elderly-man-dies-in-road-accident",
-      "published_at": "2026-12-14T07:28:30+05:45",
-      "flash": false
-    },
-    {
-      "title": "नारायणगढ–मुग्लिन सडक बन्द हुने समय संशोधन, यस्तो छ नयाँ तालिका",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611581/narayangadh-muglin-road-closure-time-revised-here-is-the-new-schedule",
-      "published_at": "2026-12-14T05:49:54+05:45",
-      "flash": false
-    },
-    {
-      "title": "सतर्कता केन्द्रलाई ‘रुल अफ द गन’ चलाउने अधिकार छैन : संविधानविद् अधिकारी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611580/vigilance-center-has-no-authority-to-enforce-rule-of-the-gun-constitutional-expert-adhikari",
-      "published_at": "2026-12-14T05:44:25+05:45",
+      "url": "https://www.ratopati.com/story/611777/10-am-10-news-malaysia-case-indictment-in-court-petition-to-the-president-demanding-a-parliament-session",
+      "published_at": "2026-12-14T22:00:00+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -77,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 8
+      "flash": 0,
+      "recent": 4
     },
     "Kathmandu Post": {
       "ok": true,
@@ -88,7 +53,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 6,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

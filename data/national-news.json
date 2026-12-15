@@ -1,35 +1,77 @@
 {
-  "generated_at": "2026-12-15T03:20:55.888458+05:45",
-  "updated_at_npt": "15 Dec 03:20 NPT",
+  "generated_at": "2026-12-15T21:26:26.990850+05:45",
+  "updated_at_npt": "15 Dec 21:26 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "गुनासो सुन्ने अधिकारीको विवरण तीन दिनभित्र अद्यावधिक गर्न निर्देशन",
+      "title": "पेट्रोलियम पदार्थको मूल्य यथावत् राख्ने निगमको निर्णय",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611786/instructions-to-update-details-of-grievance-hearing-officer-within-three-days",
-      "published_at": "2026-12-14T22:20:31+05:45",
+      "url": "https://www.ratopati.com/story/611990/npc-decides-to-keep-petroleum-product-prices-unchanged",
+      "published_at": "2026-12-15T21:04:54+05:45",
+      "flash": true
+    },
+    {
+      "title": "शुक्रराज ट्रपिकल तथा सरुवा रोग अस्पतालमा स्वास्थ्य अभिलेख डिजिटल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611987/health-records-digital-at-shukraraj-tropical-and-infectious-diseases-hospital",
+      "published_at": "2026-12-15T20:39:25+05:45",
+      "flash": true
+    },
+    {
+      "title": "इन्टर्न चिकित्सकको आन्दोलनमा नेविसंघको ऐक्यबद्धता, एकपक्षीय कार्यदल खारेज गर्न माग",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611986/navy-unions-solidarity-with-intern-doctors-protest-demand-to-abolish-unilateral-task-force",
+      "published_at": "2026-12-15T20:35:56+05:45",
+      "flash": true
+    },
+    {
+      "title": "झापामै हिक्मत एक्लिए, ९ मध्ये ८ सांसद पार्टी निर्णयको पक्षमा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611985/hikmat-alone-in-jhapa-8-out-of-9-mps-in-favor-of-party-decision",
+      "published_at": "2026-12-15T20:33:03+05:45",
+      "flash": true
+    },
+    {
+      "title": "३. संसद्को विशेष बैठक आह्वानपछि रास्वपाको तीन धारणा : विपक्षीले हतार गरे, संविधानको मर्म कदर गर्छौँ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611983/three-views-of-the-rsp-after-calling-a-special-session-of-parliament-the-opposition-rushed-we-respect-the-spirit-of-the-constitution",
+      "published_at": "2026-12-15T20:25:35+05:45",
       "flash": false
     },
     {
-      "title": "५० जलविद्युत् आयोजनाको विद्युत् खरिद प्रक्रियाअघि बढ्दै",
+      "title": "लुम्बिनीमा स्थानीयलाई निःशुल्क प्रवेश पास अनिवार्य गर्ने निर्णय स्थगित",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611784/power-procurement-process-for-50-hydropower-projects-moving-forward",
-      "published_at": "2026-12-14T22:15:45+05:45",
+      "url": "https://www.ratopati.com/story/611981/decision-to-make-free-entry-passes-mandatory-for-locals-in-lumbini-postponed",
+      "published_at": "2026-12-15T20:16:58+05:45",
       "flash": false
     },
     {
-      "title": "१० बजे १० समाचार : मलेसिया प्रकरणको अभियोगपत्र अदालतमा, संसद् अधिवेशनको माग गर्दै राष्ट्रपति समक्ष समावेदन",
+      "title": "विश्वविद्यालयको कुलपति प्रधानमन्त्रीलाई नबनाउन रास्वपा सांसदकै प्रस्ताव",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/611777/10-am-10-news-malaysia-case-indictment-in-court-petition-to-the-president-demanding-a-parliament-session",
-      "published_at": "2026-12-14T22:00:00+05:45",
+      "url": "https://www.ratopati.com/story/611966/rsvp-mp-proposes-not-to-appoint-prime-minister-as-university-chancellor",
+      "published_at": "2026-12-15T18:48:11+05:45",
+      "flash": false
+    },
+    {
+      "title": "२. राष्ट्रपतिले गरे प्रतिनिधि सभा अधिवेशन आह्वान",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611958/president-summons-house-of-representatives-session",
+      "published_at": "2026-12-15T18:16:28+05:45",
+      "flash": false
+    },
+    {
+      "title": "आनी छोइङ डोल्माको नियुक्तिविरुद्धको रिटमा सर्वोच्चले माग्यो मन्त्रिपरिषद्को निर्णय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/611924/supreme-court-seeks-cabinet-decision-on-writ-petition-against-ani-choing-dolmas-appointment",
+      "published_at": "2026-12-15T16:02:49+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 15,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     },
@@ -42,8 +84,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 4
+      "flash": 4,
+      "recent": 11
     },
     "Kathmandu Post": {
       "ok": true,
@@ -52,8 +94,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": true,
-      "candidates": 11,
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Read timed out. (read timeout=12)",
       "flash": 0,
       "recent": 0
     }

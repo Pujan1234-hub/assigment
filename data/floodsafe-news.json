@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:43:37.546603Z",
+  "generated_at": "2026-12-17T20:01:11.322360Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -12,35 +12,16 @@
   "sources": {
     "RONB Post": {
       "ok": true,
-      "items": 2
+      "items": 0
     },
     "Radio Nepal": {
       "ok": true,
-      "items": 1
+      "items": 0
     },
     "News24 Nepal": {
       "ok": true,
       "items": 0
     }
   },
-  "items": [
-    {
-      "title": "निर्वाचन आयोगद्वारा देउवा समूहको केन्द्रीय समिति अद्यावधिक गर्न अस्वीकार",
-      "url": "https://www.ronbpost.com/2026/12/22310/",
-      "published_at": "2026-12-17T15:24:54Z",
-      "source": "RONB Post"
-    },
-    {
-      "title": "सार्वजनिक यातायातका यात्रुलाई दुःख हैरानी दिने ३९ जना पक्राउ",
-      "url": "https://www.ronbpost.com/2026/12/22312/",
-      "published_at": "2026-12-17T15:20:25Z",
-      "source": "RONB Post"
-    },
-    {
-      "title": "अर्थमन्त्रीद्वारा आन्तरिक राजस्व कार्यालय पोखराको अनुगमन",
-      "url": "https://radionepalonline.com/2026/12/17/756997.html",
-      "published_at": "2026-12-17T15:13:59Z",
-      "source": "Radio Nepal"
-    }
-  ]
+  "items": []
 }

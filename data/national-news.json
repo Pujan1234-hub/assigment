@@ -1,91 +1,49 @@
 {
-  "generated_at": "2026-12-17T12:04:43.416181+05:45",
-  "updated_at_npt": "17 Dec 12:04 NPT",
+  "generated_at": "2026-12-17T19:17:46.502511+05:45",
+  "updated_at_npt": "17 Dec 19:17 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "आङ्देम्बेको प्रष्टीकरण– जनसरोकारका मुद्दा उठाउन समावेदनबाट संसद् अधिवेशन बोलाइएको हो",
+      "title": "कोशीका दुई मन्त्रीको राजीनामा स्वीकृत, रिक्त मन्त्रालयको जिम्मेवारी मुख्यमन्त्री कार्की र मन्त्री महतोलाई",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612327/angdembes-clarification-parliament-session-called-on-petition-to-raise-issues-of-public-concern",
-      "published_at": "2026-12-17T11:59:21+05:45",
+      "url": "https://www.ratopati.com/story/612448/resignations-of-two-koshi-ministers-accepted-responsibility-for-vacant-ministries-given-to-chief-minister-karki-and-minister-mahato",
+      "published_at": "2026-12-17T18:41:50+05:45",
       "flash": true
     },
     {
-      "title": "सिरियामा नेपाली शान्ति सैनिकमाथि भएको आक्रमणबारे प्रधानमन्त्रीलाई सेनाको ब्रिफिङ",
+      "title": "चार नेपाली शान्ति सैनिकको मृत्युप्रति एमाले अध्यक्ष ओलीद्वारा गहिरो दुःख व्यक्त",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612325/army-briefs-prime-minister-on-attack-on-nepali-peacekeepers-in-syria",
-      "published_at": "2026-12-17T11:50:03+05:45",
+      "url": "https://www.ratopati.com/story/612447/uml-chairman-oli-expresses-deep-sorrow-over-the-death-of-four-nepali-peacekeepers",
+      "published_at": "2026-12-17T18:31:51+05:45",
       "flash": true
     },
     {
-      "title": "भीमफेदी–कुलेखानी सुरुङमार्ग : लगानी फिर्ता र निर्माणमा संसदीय उपसमितिको कसरत",
+      "title": "८. रामहरि खतिवडालाई हिरासतमा राख्न अदालतले दिएन अनुमति",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612303/bhimphedi-kulekhani-tunnel-parliamentary-subcommittees-efforts-on-investment-recovery-and-construction",
-      "published_at": "2026-12-17T11:09:48+05:45",
-      "flash": true
-    },
-    {
-      "title": "तीन वर्षदेखि अलपत्र कुश्मा–फलेबास जोड्ने पुल, २५ प्रतिशत मात्रै काम",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612292/the-bridge-connecting-kushma-phalebas-has-been-abandoned-for-three-years-only-25-percent-completed",
-      "published_at": "2026-12-17T10:27:03+05:45",
+      "url": "https://www.ratopati.com/story/612420/court-refuses-to-grant-permission-to-detain-ramhari-khatiwada",
+      "published_at": "2026-12-17T16:46:58+05:45",
       "flash": false
     },
     {
-      "title": "निर्धारित समयभन्दा छ महिनाअगावै पुल निर्माण",
+      "title": "अदालत अगाडि युवतीले गरिन् आत्मदाह प्रयास",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612287/bridge-construction-completed-six-months-ahead-of-schedule",
-      "published_at": "2026-12-17T10:08:20+05:45",
+      "url": "https://www.ratopati.com/story/612394/a-young-woman-attempted-self-immolation-in-front-of-the-court",
+      "published_at": "2026-12-17T15:36:21+05:45",
       "flash": false
     },
     {
-      "title": "सिराहाको कर्जन्हामा कार र मिक्चर ठोक्किँदा दुईको मृत्यु, तीन घाइते",
+      "title": "कर्णाली नदीले घेरेको दुर्गम गाउँ, जहाँ १ अर्ब ३० करोडमा बन्दैछ पक्की सडक",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612285/two-killed-three-injured-in-car-mixer-collision-in-sirahas-karjanha",
-      "published_at": "2026-12-17T09:59:41+05:45",
-      "flash": false
-    },
-    {
-      "title": "तत्कालीन मेयर बालेन र वर्तमान प्रधानमन्त्री बालेनबिच विरोधाभास",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612265/contradictions-between-then-mayor-balen-and-current-prime-minister-balen",
-      "published_at": "2026-12-17T09:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "जनकपुरधाममा धमाधम विद्युत् तार भूमिगत गरिँदै",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612271/electricity-wires-are-being-buried-underground-in-janakpurdham",
-      "published_at": "2026-12-17T08:51:40+05:45",
-      "flash": false
-    },
-    {
-      "title": "सुनकोशी र देउमाई खोला पुल निर्माण अलपत्र : निर्माण व्यवसायीलाई १५ दिने अल्टिमेटम",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612254/sunkoshi-and-deumai-khola-bridge-construction-stalled-15-day-ultimatum-to-construction-entrepreneurs",
-      "published_at": "2026-12-17T07:19:16+05:45",
-      "flash": false
-    },
-    {
-      "title": "कैलालीका भन्सार नाकाबाट एक वर्षमा ४३१ जनाको उद्धार",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612248/431-people-rescued-from-kailali-customs-checkpoint-in-one-year",
-      "published_at": "2026-12-17T06:45:36+05:45",
-      "flash": false
-    },
-    {
-      "title": "८. सिरियामा इजरायली सेनाको आक्रमण, चार नेपाली शान्ति सेनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612243/israeli-military-attack-in-syria-four-nepali-peacekeepers-killed",
-      "published_at": "2026-12-17T06:09:13+05:45",
+      "url": "https://www.ratopati.com/story/612365/a-remote-village-surrounded-by-the-karnali-river-where-a-paved-road-is-being-built-at-a-cost-of-rs-13-billion",
+      "published_at": "2026-12-17T14:39:13+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     },
@@ -98,8 +56,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 3,
-      "recent": 11
+      "flash": 2,
+      "recent": 6
     },
     "Kathmandu Post": {
       "ok": true,
@@ -109,7 +67,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

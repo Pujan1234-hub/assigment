@@ -1,49 +1,63 @@
 {
-  "generated_at": "2026-12-17T19:17:46.502511+05:45",
-  "updated_at_npt": "17 Dec 19:17 NPT",
+  "generated_at": "2026-12-18T00:22:14.315884+05:45",
+  "updated_at_npt": "18 Dec 00:22 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
+    {
+      "title": "भोटेकोशी बाढी प्रभावित ६ परिवारलाई राहत",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612482/relief-for-families-affected-by-bhotekoshi-flood",
+      "published_at": "2026-12-17T22:01:59+05:45",
+      "flash": false
+    },
+    {
+      "title": "१० बजे १० समाचार : शशांक समूहलाई धक्कादेखि रामहरि खतिवडालाई राहतसम्म",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612478/10-news-at-10-from-a-setback-for-the-shashank-group-to-relief-for-ramhari-khatiwada",
+      "published_at": "2026-12-17T22:00:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "होटलमा प्रहरीको अनावश्यक हस्तक्षेप रोक्ने गृहमन्त्रीको प्रतिबद्धता, व्यवसायीले बुझाए पाहुना दर्ता फारम",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612481/home-ministers-commitment-to-stop-unnecessary-police-interference-in-hotels-businessmen-submit-guest-registration-forms",
+      "published_at": "2026-12-17T21:58:48+05:45",
+      "flash": false
+    },
+    {
+      "title": "बागमतीमा राष्ट्रपति रनिङ शिल्ड माघमा हुने, जिल्लामा छनोट प्रक्रिया अघि बढाउन निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612480/presidential-running-shield-to-be-held-in-bagmati-in-magh-instructions-to-move-ahead-with-selection-process-in-the-district",
+      "published_at": "2026-12-17T21:53:11+05:45",
+      "flash": false
+    },
+    {
+      "title": "जेनजी आन्दोलनका पीडितले रविलाई सम्झाए वाचा, मागे न्याय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612477/victims-of-the-genji-movement-reminded-ravi-of-his-promise-demanded-justice",
+      "published_at": "2026-12-17T21:35:32+05:45",
+      "flash": false
+    },
+    {
+      "title": "डुबेर एक पुरुषको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612473/a-man-died-by-drowning",
+      "published_at": "2026-12-17T21:21:05+05:45",
+      "flash": false
+    },
     {
       "title": "कोशीका दुई मन्त्रीको राजीनामा स्वीकृत, रिक्त मन्त्रालयको जिम्मेवारी मुख्यमन्त्री कार्की र मन्त्री महतोलाई",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/612448/resignations-of-two-koshi-ministers-accepted-responsibility-for-vacant-ministries-given-to-chief-minister-karki-and-minister-mahato",
       "published_at": "2026-12-17T18:41:50+05:45",
-      "flash": true
-    },
-    {
-      "title": "चार नेपाली शान्ति सैनिकको मृत्युप्रति एमाले अध्यक्ष ओलीद्वारा गहिरो दुःख व्यक्त",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612447/uml-chairman-oli-expresses-deep-sorrow-over-the-death-of-four-nepali-peacekeepers",
-      "published_at": "2026-12-17T18:31:51+05:45",
-      "flash": true
-    },
-    {
-      "title": "८. रामहरि खतिवडालाई हिरासतमा राख्न अदालतले दिएन अनुमति",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612420/court-refuses-to-grant-permission-to-detain-ramhari-khatiwada",
-      "published_at": "2026-12-17T16:46:58+05:45",
-      "flash": false
-    },
-    {
-      "title": "अदालत अगाडि युवतीले गरिन् आत्मदाह प्रयास",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612394/a-young-woman-attempted-self-immolation-in-front-of-the-court",
-      "published_at": "2026-12-17T15:36:21+05:45",
-      "flash": false
-    },
-    {
-      "title": "कर्णाली नदीले घेरेको दुर्गम गाउँ, जहाँ १ अर्ब ३० करोडमा बन्दैछ पक्की सडक",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612365/a-remote-village-surrounded-by-the-karnali-river-where-a-paved-road-is-being-built-at-a-cost-of-rs-13-billion",
-      "published_at": "2026-12-17T14:39:13+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -56,8 +70,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 6
+      "flash": 0,
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,

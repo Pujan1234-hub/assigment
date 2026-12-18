@@ -1,13 +1,35 @@
 {
-  "generated_at": "2026-12-18T04:14:14.612306+05:45",
-  "updated_at_npt": "18 Dec 04:14 NPT",
+  "generated_at": "2026-12-18T07:26:36.156550+05:45",
+  "updated_at_npt": "18 Dec 07:26 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "सिरियामा इजरायली आक्रमणमा बैतडीका विक्रम कार्कीको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612494/vikram-karki-of-baitadi-dies-in-israeli-attack-in-syria",
+      "published_at": "2026-12-18T07:21:04+05:45",
+      "flash": true
+    },
+    {
+      "title": "कोशीमा वर्षा र हिमपात, तीन प्रदेशमा हुरीको सम्भावना",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612492/rain-and-snowfall-in-koshi-possibility-of-storms-in-three-provinces",
+      "published_at": "2026-12-18T06:55:39+05:45",
+      "flash": true
+    },
+    {
+      "title": "राष्ट्रपति रामचन्द्र पौडेललाई पत्र",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612490/letter-to-president-ram-chandra-poudel",
+      "published_at": "2026-12-18T06:43:28+05:45",
+      "flash": true
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -20,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 0
+      "flash": 4,
+      "recent": 4
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +53,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     }

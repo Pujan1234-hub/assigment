@@ -1,29 +1,85 @@
 {
-  "generated_at": "2026-12-18T07:26:36.156550+05:45",
-  "updated_at_npt": "18 Dec 07:26 NPT",
+  "generated_at": "2026-12-18T13:00:55.405134+05:45",
+  "updated_at_npt": "18 Dec 13:00 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
+      "title": "साथीको कुटपिटपछि युवकको मृत्यु, एक पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612586/youth-dies-after-being-beaten-by-friend-one-arrested",
+      "published_at": "2026-12-18T12:57:34+05:45",
+      "flash": true
+    },
+    {
+      "title": "अमेरिकी सेनाद्वारा क्यारिबियन सागरमा डुङ्गामाथि आक्रमण, ३ जनाको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612584/us-military-attacks-in-caribbean-3-dead",
+      "published_at": "2026-12-18T12:55:34+05:45",
+      "flash": true
+    },
+    {
+      "title": "निर्वाचन आयोगले जिम्मेवारी लिन नचाहेर विषय अदालततर्फ देखायो : महत",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612583/election-commission-took-the-matter-to-court-instead-of-taking-responsibility-mahat",
+      "published_at": "2026-12-18T12:54:02+05:45",
+      "flash": true
+    },
+    {
+      "title": "सार्कका नवनियुक्त महासचिवद्वारा राष्ट्रपति पौडेलसँग भेट",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612580/newly-appointed-saarc-secretary-general-meets-president-poudel",
+      "published_at": "2026-12-18T12:48:44+05:45",
+      "flash": true
+    },
+    {
+      "title": "महन्थ ठाकुरको निधनमा मधेश प्रदेशभर सार्वजनिक बिदा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612539/public-holiday-declared-across-madhesh-province-on-the-death-of-mahant-thakur",
+      "published_at": "2026-12-18T10:42:49+05:45",
+      "flash": false
+    },
+    {
+      "title": "इजरायली दूतावासअगाडि प्रदर्शन, नेपाली शान्ति सैनिकको मृत्युप्रति जवाफदेहिता माग (तस्बिरहरु)",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612537/protest-in-front-of-israeli-embassy-demand-accountability-for-death-of-nepali-peacekeeper-photos",
+      "published_at": "2026-12-18T10:36:22+05:45",
+      "flash": false
+    },
+    {
+      "title": "सत्ताको आडमा सरुवा–बढुवा र प्रशासनमा हस्तक्षेप नगर्न कार्यकर्तालाई रवि लामिछानेको चेतावनी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612530/ravi-lamichhane-warns-cadres-not-to-interfere-in-transfers-and-promotions-and-administration-under-the-guise-of-power",
+      "published_at": "2026-12-18T10:15:15+05:45",
+      "flash": false
+    },
+    {
+      "title": "खिजीचण्डेश्वरी विमानस्थल खर्कमा परिणत हुँदै, तीन जिल्लाका बासिन्दा मारमा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612521/khijichandeshwori-airport-is-turning-into-a-wasteland-residents-of-three-districts-are-suffering",
+      "published_at": "2026-12-18T09:52:24+05:45",
+      "flash": false
+    },
+    {
+      "title": "बैतडीमा कुखुरा बोकेको जिप सडकबाट एक किलोमिटर तल खस्यो, दुई जना घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612517/jeep-carrying-chickens-falls-one-kilometer-off-road-in-baitadi-two-injured",
+      "published_at": "2026-12-18T09:32:27+05:45",
+      "flash": false
+    },
+    {
+      "title": "पोखराबाट लागूऔषध र प्रहरीको चुस्तासहित एक जना पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612513/one-arrested-with-drugs-and-police-uniform-from-pokhara",
+      "published_at": "2026-12-18T09:22:08+05:45",
+      "flash": false
+    },
+    {
       "title": "सिरियामा इजरायली आक्रमणमा बैतडीका विक्रम कार्कीको मृत्यु",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/612494/vikram-karki-of-baitadi-dies-in-israeli-attack-in-syria",
-      "published_at": "2026-12-18T07:21:04+05:45",
-      "flash": true
-    },
-    {
-      "title": "कोशीमा वर्षा र हिमपात, तीन प्रदेशमा हुरीको सम्भावना",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612492/rain-and-snowfall-in-koshi-possibility-of-storms-in-three-provinces",
-      "published_at": "2026-12-18T06:55:39+05:45",
-      "flash": true
-    },
-    {
-      "title": "राष्ट्रपति रामचन्द्र पौडेललाई पत्र",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612490/letter-to-president-ram-chandra-poudel",
-      "published_at": "2026-12-18T06:43:28+05:45",
-      "flash": true
+      "published_at": "2026-12-18T09:00:04+05:45",
+      "flash": false
     }
   ],
   "sources": {
@@ -43,7 +99,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 4,
-      "recent": 4
+      "recent": 11
     },
     "Kathmandu Post": {
       "ok": true,
@@ -53,7 +109,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

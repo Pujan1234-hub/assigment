@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:33:23.891795Z",
+  "generated_at": "2026-12-18T20:00:16.258993Z",
   "refresh_minutes": 5,
   "latest_window_minutes": 10,
   "archive_window_minutes": 20,
@@ -16,19 +16,12 @@
     },
     "Radio Nepal": {
       "ok": true,
-      "items": 1
+      "items": 0
     },
     "News24 Nepal": {
       "ok": true,
       "items": 0
     }
   },
-  "items": [
-    {
-      "title": "नेपाल–भारत द्विपक्षीय परामर्श समूहको बैठक सम्पन्न",
-      "url": "https://radionepalonline.com/2026/12/18/757316.html",
-      "published_at": "2026-12-18T15:07:17Z",
-      "source": "Radio Nepal"
-    }
-  ]
+  "items": []
 }

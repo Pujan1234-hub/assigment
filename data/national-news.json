@@ -1,24 +1,9 @@
 {
-  "generated_at": "2026-12-20T02:15:05.602253+05:45",
-  "updated_at_npt": "20 Dec 02:15 NPT",
+  "generated_at": "2026-12-20T05:10:35.603055+05:45",
+  "updated_at_npt": "20 Dec 05:10 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "गृहमन्त्री गुरुङद्वारा बाढी प्रभावित क्षेत्रको अवलोकन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612883/home-minister-gurung-inspects-flood-affected-areas",
-      "published_at": "2026-12-19T21:54:50+05:45",
-      "flash": false
-    },
-    {
-      "title": "बङ्गलादेशमा हसिनाका समर्थक र प्रहरीबिच झडप हुँदा ४ जनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612881/4-killed-in-clashes-between-hasina-supporters-and-police-in-bangladesh",
-      "published_at": "2026-12-19T21:32:23+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
@@ -36,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 2
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,

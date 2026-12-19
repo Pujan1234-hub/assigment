@@ -1,56 +1,70 @@
 {
-  "generated_at": "2026-12-19T18:48:54.057595+05:45",
-  "updated_at_npt": "19 Dec 18:48 NPT",
+  "generated_at": "2026-12-19T23:19:48.112091+05:45",
+  "updated_at_npt": "19 Dec 23:19 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "भीमफेदीमा पिकअप र हाइस ठोक्किँदा चार जना घाइते, एकको अवस्था गम्भीर",
+      "title": "गृहमन्त्री गुरुङद्वारा बाढी प्रभावित क्षेत्रको अवलोकन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612858/four-injured-one-in-critical-condition-after-pickup-and-pickup-collide-in-bhimphedi",
-      "published_at": "2026-12-19T18:43:40+05:45",
-      "flash": true
-    },
-    {
-      "title": "पार्टी निर्देशन कार्यान्वयन नभएको विषयमा गम्भीर समीक्षा गरिनेछ : शेरधन राई",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612853/serious-review-will-be-conducted-on-non-implementation-of-party-directives-sherdhan-rai",
-      "published_at": "2026-12-19T18:14:41+05:45",
-      "flash": true
-    },
-    {
-      "title": "स्थानीय तहलाई पनि संसदीय व्यवस्थामा लैजानुपर्छ : लक्ष्मणलाल कर्ण ४६ मिनेट अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612851/local-levels-should-also-be-brought-under-parliamentary-system-laxman-lal-karna",
-      "published_at": "2026-12-19T18:02:10+05:45",
-      "flash": true
-    },
-    {
-      "title": "स्थानीय चुनाव गैरदलीय हुनुपर्छ, रास्वपा वाचाबाट पछि हट्न मिल्दैन : महतो ५० मिनेट अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612850/local-elections-should-be-non-partisan-rsvp-cannot-back-down-from-its-promise-mahato",
-      "published_at": "2026-12-19T17:58:38+05:45",
-      "flash": true
-    },
-    {
-      "title": "‘निर्णायक कुरा सडक नै हुन्छ’ : सरकारविरुद्ध आन्दोलनमा उत्रिन प्रचण्डको आह्वान",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612839/the-decisive-factor-will-be-the-road-prachandas-call-to-join-the-movement-against-the-government",
-      "published_at": "2026-12-19T16:06:37+05:45",
+      "url": "https://www.ratopati.com/story/612883/home-minister-gurung-inspects-flood-affected-areas",
+      "published_at": "2026-12-19T21:54:50+05:45",
       "flash": false
     },
     {
-      "title": "प्रतिष्ठानका जग्गा र भवन जफत गर्न खोजिएको भन्दै पूर्वप्रधानमन्त्री नेपालको आपत्ति",
+      "title": "बङ्गलादेशमा हसिनाका समर्थक र प्रहरीबिच झडप हुँदा ४ जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612818/former-prime-minister-nepal-objects-to-attempts-to-seize-the-foundations-land-and-buildings",
-      "published_at": "2026-12-19T14:16:54+05:45",
+      "url": "https://www.ratopati.com/story/612881/4-killed-in-clashes-between-hasina-supporters-and-police-in-bangladesh",
+      "published_at": "2026-12-19T21:32:23+05:45",
+      "flash": false
+    },
+    {
+      "title": "बकैयामा अटो दुर्घटना हुँदा पाँच जना घाइते, एकको अवस्था गम्भीर",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612877/five-injured-in-auto-accident-in-bakaiya-one-in-critical-condition",
+      "published_at": "2026-12-19T20:06:55+05:45",
+      "flash": false
+    },
+    {
+      "title": "पोखरा विमानस्थलमा चीनबाट नियमित उडानका लागि राजदूत माओमिङसँग आग्रह",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612876/request-to-ambassador-maoming-for-regular-flights-from-china-to-pokhara-airport",
+      "published_at": "2026-12-19T20:01:16+05:45",
+      "flash": false
+    },
+    {
+      "title": "रवि लामिछानेको मुद्दा फिर्ता विवाद : सर्वोच्चको सुनुवाइमा निरन्तर ‘ब्रेक’",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612833/ravi-lamichhanes-case-withdrawal-controversy-continuous-breaks-in-supreme-court-hearing",
+      "published_at": "2026-12-19T20:00:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "बिर्तामोडको गरिमा मल्टिप्रपोज हार्डवेयरमा आगलागी, १५ करोडभन्दा बढीको क्षति",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612872/fire-breaks-out-at-garima-multipurpose-hardware-in-birtamod-damages-over-rs-150-million",
+      "published_at": "2026-12-19T19:53:01+05:45",
+      "flash": false
+    },
+    {
+      "title": "ठेक्का तोड्ने सूचनापछि तीन वर्षदेखि बेपत्ता ठेकेदार सम्पर्कमा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612870/contractor-missing-for-three-years-in-contact-after-notice-to-terminate-contract",
+      "published_at": "2026-12-19T19:45:37+05:45",
+      "flash": false
+    },
+    {
+      "title": "३. भीमफेदी दुर्घटना अपडेट : एक जनाको मृत्यु, तीन घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612865/bhimphedi-accident-update-one-person-dead-three-injured",
+      "published_at": "2026-12-19T19:24:53+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -63,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 4,
-      "recent": 6
+      "flash": 0,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,

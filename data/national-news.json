@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-19T04:15:00.254285+05:45",
-  "updated_at_npt": "19 Dec 04:15 NPT",
+  "generated_at": "2026-12-19T07:21:38.300029+05:45",
+  "updated_at_npt": "19 Dec 07:21 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "१२ बजे १२ समाचार : सैनिक मृत्यु घटनाबारे राष्ट्रसङ्घका महासचिवसँग टेलिफोन संवाद, माग सम्बाेधनमा शिक्षामन्त्रीको बेवास्ता",
+      "title": "काठमाडौँका यी क्षेत्रमा विद्युत सेवा अवरुद्ध हुने (तालिकासहित)",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612728/12-news-at-1200-pm",
-      "published_at": "2026-12-18T23:59:00+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/612736/electricity-service-to-be-disrupted-in-these-areas-of-kathmandu-with-table",
+      "published_at": "2026-12-19T06:49:51+05:45",
+      "flash": true
     },
     {
-      "title": "प्रधानमन्त्री शाह र राष्ट्रसङ्घका महासचिवबिच टेलिफोन संवाद : शान्ति सैनिक मृत्यु घटनाबारे के–के भयो कुराकानी ?",
+      "title": "पश्चिमी वायुको आंशिक प्रभाव, कस्तो रहला आजको मौसम ?",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612727/peacekeeper-death-incident-telephone-conversation-between-prime-minister-shah-and-un-secretary-general",
-      "published_at": "2026-12-18T22:49:49+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/612732/partial-influence-of-the-westerly-wind-what-will-the-weather-be-like-today",
+      "published_at": "2026-12-19T06:27:21+05:45",
+      "flash": true
     }
   ],
   "sources": {
@@ -35,7 +35,7 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
+      "flash": 2,
       "recent": 2
     },
     "Kathmandu Post": {
@@ -46,7 +46,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

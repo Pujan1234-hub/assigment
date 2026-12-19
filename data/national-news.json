@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T23:19:48.112091+05:45",
-  "updated_at_npt": "19 Dec 23:19 NPT",
+  "generated_at": "2026-12-20T02:15:05.602253+05:45",
+  "updated_at_npt": "20 Dec 02:15 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
@@ -16,48 +16,6 @@
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/612881/4-killed-in-clashes-between-hasina-supporters-and-police-in-bangladesh",
       "published_at": "2026-12-19T21:32:23+05:45",
-      "flash": false
-    },
-    {
-      "title": "बकैयामा अटो दुर्घटना हुँदा पाँच जना घाइते, एकको अवस्था गम्भीर",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612877/five-injured-in-auto-accident-in-bakaiya-one-in-critical-condition",
-      "published_at": "2026-12-19T20:06:55+05:45",
-      "flash": false
-    },
-    {
-      "title": "पोखरा विमानस्थलमा चीनबाट नियमित उडानका लागि राजदूत माओमिङसँग आग्रह",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612876/request-to-ambassador-maoming-for-regular-flights-from-china-to-pokhara-airport",
-      "published_at": "2026-12-19T20:01:16+05:45",
-      "flash": false
-    },
-    {
-      "title": "रवि लामिछानेको मुद्दा फिर्ता विवाद : सर्वोच्चको सुनुवाइमा निरन्तर ‘ब्रेक’",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612833/ravi-lamichhanes-case-withdrawal-controversy-continuous-breaks-in-supreme-court-hearing",
-      "published_at": "2026-12-19T20:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "बिर्तामोडको गरिमा मल्टिप्रपोज हार्डवेयरमा आगलागी, १५ करोडभन्दा बढीको क्षति",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612872/fire-breaks-out-at-garima-multipurpose-hardware-in-birtamod-damages-over-rs-150-million",
-      "published_at": "2026-12-19T19:53:01+05:45",
-      "flash": false
-    },
-    {
-      "title": "ठेक्का तोड्ने सूचनापछि तीन वर्षदेखि बेपत्ता ठेकेदार सम्पर्कमा",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612870/contractor-missing-for-three-years-in-contact-after-notice-to-terminate-contract",
-      "published_at": "2026-12-19T19:45:37+05:45",
-      "flash": false
-    },
-    {
-      "title": "३. भीमफेदी दुर्घटना अपडेट : एक जनाको मृत्यु, तीन घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612865/bhimphedi-accident-update-one-person-dead-three-injured",
-      "published_at": "2026-12-19T19:24:53+05:45",
       "flash": false
     }
   ],
@@ -78,7 +36,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 10
+      "recent": 2
     },
     "Kathmandu Post": {
       "ok": true,

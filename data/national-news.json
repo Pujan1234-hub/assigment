@@ -1,22 +1,78 @@
 {
-  "generated_at": "2026-12-19T07:21:38.300029+05:45",
-  "updated_at_npt": "19 Dec 07:21 NPT",
+  "generated_at": "2026-12-19T12:42:36.886731+05:45",
+  "updated_at_npt": "19 Dec 12:42 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
+    {
+      "title": "ग्रामीण पर्यटनको नयाँ गन्तव्य बन्दै लमजुङको 'पुरानोकोट' (तस्बिर)",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612792/puranokot-in-lamjung-is-becoming-a-new-destination-for-rural-tourism-photo",
+      "published_at": "2026-12-19T12:34:43+05:45",
+      "flash": true
+    },
+    {
+      "title": "इक्वेडरमा भीषण बाढी : ११ जनाको मृत्यु, १२ जना अझै बेपत्ता",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612789/severe-flooding-in-ecuador-11-dead-12-still-missing",
+      "published_at": "2026-12-19T12:22:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "निर्माणाधीन सिद्धबाबा सुरुङमार्ग आसपास क्षेत्रमा दैनिक सात घण्टा सडक अवरुद्ध हुँदै",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612784/roads-are-being-blocked-for-seven-hours-a-day-in-the-area-around-the-under-construction-siddha-baba-tunnel",
+      "published_at": "2026-12-19T12:09:25+05:45",
+      "flash": true
+    },
+    {
+      "title": "विश्वमा शान्तिको सन्देश दिन नेपालको अग्रणी भूमिका आवश्यक छ : राष्ट्रपति पौडेल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612774/nepals-leading-role-is-essential-in-giving-a-message-of-peace-to-the-world-president-poudel",
+      "published_at": "2026-12-19T11:21:52+05:45",
+      "flash": false
+    },
+    {
+      "title": "रौतहटमा बियरको बोतल प्रहारबाट एक जनाको मृत्यु, संलग्न पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612772/one-person-dies-after-being-hit-with-a-beer-bottle-in-rautahat-suspect-arrested",
+      "published_at": "2026-12-19T11:06:52+05:45",
+      "flash": false
+    },
+    {
+      "title": "लुम्बिनी सरकारद्वारा जेनजीसहितका आन्दोलनका घाइतेहरूलाई निःशुल्क उपचार",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612769/lumbini-government-provides-free-treatment-to-those-injured-in-the-protests-including-genji",
+      "published_at": "2026-12-19T10:19:33+05:45",
+      "flash": false
+    },
+    {
+      "title": "साथीले चलाएको गोली लागेर एक जनाको मृत्यु, चार जना नियन्त्रणमा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612762/one-person-dies-after-being-shot-by-friend-four-arrested",
+      "published_at": "2026-12-19T09:35:27+05:45",
+      "flash": false
+    },
+    {
+      "title": "देशभरका पालिकामा नेकपा (एमाले)काे आज अधिवेशन हुँदै",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612759/cpn-uml-conventions-are-being-held-in-municipalities-across-the-country-today",
+      "published_at": "2026-12-19T09:14:40+05:45",
+      "flash": false
+    },
+    {
+      "title": "आलोचना बढेपछि सरकारले भन्यो - बाढी प्रभावितलाई एक अर्ब रुपैयाँ निकासा गरेका छौँ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/612749/after-criticism-the-government-said-we-have-released-one-billion-rupees-for-flood-victims",
+      "published_at": "2026-12-19T08:08:04+05:45",
+      "flash": false
+    },
     {
       "title": "काठमाडौँका यी क्षेत्रमा विद्युत सेवा अवरुद्ध हुने (तालिकासहित)",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/612736/electricity-service-to-be-disrupted-in-these-areas-of-kathmandu-with-table",
       "published_at": "2026-12-19T06:49:51+05:45",
-      "flash": true
-    },
-    {
-      "title": "पश्चिमी वायुको आंशिक प्रभाव, कस्तो रहला आजको मौसम ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612732/partial-influence-of-the-westerly-wind-what-will-the-weather-be-like-today",
-      "published_at": "2026-12-19T06:27:21+05:45",
-      "flash": true
+      "flash": false
     }
   ],
   "sources": {
@@ -35,8 +91,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 2
+      "flash": 3,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,
@@ -46,7 +102,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

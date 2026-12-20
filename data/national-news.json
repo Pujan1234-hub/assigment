@@ -1,98 +1,49 @@
 {
-  "generated_at": "2026-12-20T20:22:40.440593+05:45",
-  "updated_at_npt": "20 Dec 20:22 NPT",
+  "generated_at": "2026-12-21T00:34:41.448130+05:45",
+  "updated_at_npt": "21 Dec 00:34 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "किन अझै इजरायली सेना सिरियामा छ ?",
+      "title": "१२ बजे १२ समाचार : शशांक समूहको आपत्तिदेखि काठमाडौँ प्रहरीको त्रुटिपूर्ण कार्यशैलीसम्म",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613023/why-are-israeli-troops-still-in-syria",
-      "published_at": "2026-12-20T19:00:00+05:45",
+      "url": "https://www.ratopati.com/story/613087/12-oclock-12-news-the-working-style-of-the-old-parties-has-not-improved-the-minister-of-education-does-not-seem-serious",
+      "published_at": "2026-12-20T23:59:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "कास्की कांग्रेसमा कसैले ल्याएन बहुमत, अर्को चुनाव सोमबार हुने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613086/no-one-won-a-majority-in-kaski-congress-next-election-to-be-held-on-monday",
+      "published_at": "2026-12-20T22:51:25+05:45",
       "flash": false
     },
     {
-      "title": "झापामा एक महिनामा १३३ सवारी दुर्घटना",
+      "title": "जेनजी विद्रोहको सन्दर्भ जोड्दै सीबी साहको चेतावनी : मधेसमा पनि असन्तुष्टि विस्फोट हुन सक्छ",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613046/133-vehicle-accidents-in-jhapa-in-a-month",
-      "published_at": "2026-12-20T18:34:42+05:45",
+      "url": "https://www.ratopati.com/story/613081/cb-sah-warns-referring-to-the-genji-rebellion-dissatisfaction-may-explode-in-madhesh-too",
+      "published_at": "2026-12-20T22:13:40+05:45",
       "flash": false
     },
     {
-      "title": "युनिशा बनिन् नमुना बाल संसद्की प्रधानमन्त्री २ घण्टा अगाडि",
+      "title": "अर्घाखाँचीमा कार दुर्घटना हुँदा एक जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613034/yunisha-becomes-prime-minister-of-model-childrens-parliament",
-      "published_at": "2026-12-20T17:39:30+05:45",
+      "url": "https://www.ratopati.com/story/613079/one-person-dies-in-car-accident-in-arghakhanchi",
+      "published_at": "2026-12-20T21:38:12+05:45",
       "flash": false
     },
     {
-      "title": "चिनियाँ नागरिक पक्राउ प्रकरण : काठमाडौं प्रहरीको कार्यशैलीमा त्रुटि, संलग्नलाई कारबाही सिफारिस",
+      "title": "भोटेकोशी बाढीमा मृत्यु भएकामध्ये २४ जनाको पहिचान, परिवारलाई सम्पर्कमा आउन आग्रह ३ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613021/chinese-national-arrest-case-kathmandu-police-found-flaws-in-its-working-style-action-recommended-against-those-involved",
-      "published_at": "2026-12-20T17:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "पूर्वाधार स्तरोन्नतिका लागि विद्युत् कटौती कि अघोषित लोडसेडिङको बहाना ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613005/power-cuts-for-infrastructure-upgrades-or-an-excuse-for-unannounced-load-shedding",
-      "published_at": "2026-12-20T16:30:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "बालाजु सबस्टेसन मर्मत हुँदै, आज साँझसम्म विद्युत् आपूर्ति सुचारु हुने ३ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613018/balaju-substation-undergoing-repairs-power-supply-to-resume-by-this-evening",
-      "published_at": "2026-12-20T16:27:46+05:45",
-      "flash": false
-    },
-    {
-      "title": "मध्यावधि निर्वाचन गरेर प्रधानमन्त्री प्रत्यक्ष चुन्ने व्यवस्था गर्नुपर्छ : हर्क साम्पाङ",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613016/arrangements-should-be-made-to-directly-elect-the-prime-minister-through-mid-term-elections-hark-sampang",
-      "published_at": "2026-12-20T16:25:01+05:45",
-      "flash": false
-    },
-    {
-      "title": "संगठन विस्तारसँगै चुनावलक्षित गतिविधिमा प्रमुख दलको ध्यान केन्द्रित",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613003/major-parties-focus-on-election-oriented-activities-along-with-organizational-expansion",
-      "published_at": "2026-12-20T15:48:53+05:45",
-      "flash": false
-    },
-    {
-      "title": "दोधारा चाँदनी झोलुङ्गे पुल पुनर्निर्माणका लागि प्राविधिक टोली खटाइँदै",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612993/technical-team-being-deployed-for-reconstruction-of-dodhara-chandni-suspension-bridge",
-      "published_at": "2026-12-20T15:20:23+05:45",
-      "flash": false
-    },
-    {
-      "title": "विशेष अधिवेशनका एजेण्डा कार्यव्यवस्था समितिमा पेस गर्ने विपक्षी दलको निर्णय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612991/opposition-partys-decision-to-submit-the-agenda-of-the-special-session-to-the-business-committee",
-      "published_at": "2026-12-20T15:17:45+05:45",
-      "flash": false
-    },
-    {
-      "title": "पार्टीका कार्यक्रममा नेताको स्वागतमा खादा–माला प्रयोग नगर्ने राप्रपाको निर्णय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612986/rpp-decides-not-to-use-food-and-garlands-to-welcome-leaders-at-party-events",
-      "published_at": "2026-12-20T15:07:03+05:45",
-      "flash": false
-    },
-    {
-      "title": "५. सचिवालयले पत्र पठाएपछि राष्ट्रपति कार्यालयले पठायो समावेदन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/612978/after-the-secretariat-sent-a-letter-the-presidents-office-sent-a-petition",
-      "published_at": "2026-12-20T14:46:12+05:45",
+      "url": "https://www.ratopati.com/story/613068/24-people-killed-in-bhotekoshi-flood-identified-families-urged-to-contact-them",
+      "published_at": "2026-12-20T21:08:55+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     },
@@ -105,8 +56,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 12
+      "flash": 2,
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,

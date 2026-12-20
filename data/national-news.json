@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T00:34:41.448130+05:45",
-  "updated_at_npt": "21 Dec 00:34 NPT",
+  "generated_at": "2026-12-21T03:43:32.089405+05:45",
+  "updated_at_npt": "21 Dec 03:43 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
@@ -9,7 +9,7 @@
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/613087/12-oclock-12-news-the-working-style-of-the-old-parties-has-not-improved-the-minister-of-education-does-not-seem-serious",
       "published_at": "2026-12-20T23:59:00+05:45",
-      "flash": true
+      "flash": false
     },
     {
       "title": "कास्की कांग्रेसमा कसैले ल्याएन बहुमत, अर्को चुनाव सोमबार हुने",
@@ -23,20 +23,6 @@
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/613081/cb-sah-warns-referring-to-the-genji-rebellion-dissatisfaction-may-explode-in-madhesh-too",
       "published_at": "2026-12-20T22:13:40+05:45",
-      "flash": false
-    },
-    {
-      "title": "अर्घाखाँचीमा कार दुर्घटना हुँदा एक जनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613079/one-person-dies-in-car-accident-in-arghakhanchi",
-      "published_at": "2026-12-20T21:38:12+05:45",
-      "flash": false
-    },
-    {
-      "title": "भोटेकोशी बाढीमा मृत्यु भएकामध्ये २४ जनाको पहिचान, परिवारलाई सम्पर्कमा आउन आग्रह ३ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613068/24-people-killed-in-bhotekoshi-flood-identified-families-urged-to-contact-them",
-      "published_at": "2026-12-20T21:08:55+05:45",
       "flash": false
     }
   ],
@@ -56,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 7
+      "flash": 0,
+      "recent": 4
     },
     "Kathmandu Post": {
       "ok": true,

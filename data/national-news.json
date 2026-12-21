@@ -1,35 +1,28 @@
 {
-  "generated_at": "2026-12-21T03:43:32.089405+05:45",
-  "updated_at_npt": "21 Dec 03:43 NPT",
+  "generated_at": "2026-12-21T06:50:36.208168+05:45",
+  "updated_at_npt": "21 Dec 06:50 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "१२ बजे १२ समाचार : शशांक समूहको आपत्तिदेखि काठमाडौँ प्रहरीको त्रुटिपूर्ण कार्यशैलीसम्म",
+      "title": "इक्वेडरमा एल निनोको वर्षाले वितण्डा, बाढी र पहिरोमा १९ जनाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613087/12-oclock-12-news-the-working-style-of-the-old-parties-has-not-improved-the-minister-of-education-does-not-seem-serious",
-      "published_at": "2026-12-20T23:59:00+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/613099/el-nino-rains-in-ecuador-kill-19-in-floods-landslides",
+      "published_at": "2026-12-21T06:27:38+05:45",
+      "flash": true
     },
     {
-      "title": "कास्की कांग्रेसमा कसैले ल्याएन बहुमत, अर्को चुनाव सोमबार हुने",
+      "title": "सोमबार देशभर आंशिक बादल, बिहानीपख हुस्सु र कुहिरो",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613086/no-one-won-a-majority-in-kaski-congress-next-election-to-be-held-on-monday",
-      "published_at": "2026-12-20T22:51:25+05:45",
-      "flash": false
-    },
-    {
-      "title": "जेनजी विद्रोहको सन्दर्भ जोड्दै सीबी साहको चेतावनी : मधेसमा पनि असन्तुष्टि विस्फोट हुन सक्छ",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613081/cb-sah-warns-referring-to-the-genji-rebellion-dissatisfaction-may-explode-in-madhesh-too",
-      "published_at": "2026-12-20T22:13:40+05:45",
+      "url": "https://www.ratopati.com/story/613089/partly-cloudy-across-the-country-on-monday-with-morning-mist-and-fog",
+      "published_at": "2026-12-21T05:34:56+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     },
@@ -42,8 +35,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 4
+      "flash": 1,
+      "recent": 2
     },
     "Kathmandu Post": {
       "ok": true,
@@ -53,7 +46,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

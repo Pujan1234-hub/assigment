@@ -1,28 +1,70 @@
 {
-  "generated_at": "2026-12-21T06:50:36.208168+05:45",
-  "updated_at_npt": "21 Dec 06:50 NPT",
+  "generated_at": "2026-12-21T12:56:56.283119+05:45",
+  "updated_at_npt": "21 Dec 12:56 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "इक्वेडरमा एल निनोको वर्षाले वितण्डा, बाढी र पहिरोमा १९ जनाको मृत्यु",
+      "title": "शहीद दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालयको आठौँ सभा सुरु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613099/el-nino-rains-in-ecuador-kill-19-in-floods-landslides",
-      "published_at": "2026-12-21T06:27:38+05:45",
+      "url": "https://www.ratopati.com/story/613180/the-eighth-convocation-of-shaheed-dasharath-chand-university-of-health-sciences-begins",
+      "published_at": "2026-12-21T12:16:25+05:45",
       "flash": true
     },
     {
-      "title": "सोमबार देशभर आंशिक बादल, बिहानीपख हुस्सु र कुहिरो",
+      "title": "निर्वाचन आयोगको निर्णयविरुद्ध कांग्रेसको शशांक समूह आज सर्वोच्च जाने १ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613089/partly-cloudy-across-the-country-on-monday-with-morning-mist-and-fog",
-      "published_at": "2026-12-21T05:34:56+05:45",
+      "url": "https://www.ratopati.com/story/613164/congress-shashank-group-to-move-supreme-court-today-against-election-commissions-decision",
+      "published_at": "2026-12-21T11:14:23+05:45",
+      "flash": false
+    },
+    {
+      "title": "काठमाडौंमा प्रहरीको स्विप अपरेसन : एक सातामा ८ सय १९ जना पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613155/police-sweep-operation-in-kathmandu-819-people-arrested-in-one-week",
+      "published_at": "2026-12-21T10:32:34+05:45",
+      "flash": false
+    },
+    {
+      "title": "नेपाली कांग्रेस संसदीय दलको बैठक आज बस्दै ३ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613141/nepali-congress-parliamentary-party-meeting-to-be-held-today",
+      "published_at": "2026-12-21T09:36:32+05:45",
+      "flash": false
+    },
+    {
+      "title": "रास्वपा जेनजी आन्दोलनको उत्तराधिकारी होइन, अवसरवादीको झुण्ड हो : सुदर्शन बराल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613139/rsvp-is-not-the-successor-of-the-genji-movement-but-a-bunch-of-opportunists-sudarshan-baral",
+      "published_at": "2026-12-21T09:23:31+05:45",
+      "flash": false
+    },
+    {
+      "title": "उपत्यकामा विद्युत् प्रणाली मर्मतसम्भार तथा स्तरोन्नतिको काम स्थगित, अब बत्ती नजाने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613135/electricity-system-maintenance-and-upgrading-work-in-the-valley-suspended-no-more-lights",
+      "published_at": "2026-12-21T09:16:22+05:45",
+      "flash": false
+    },
+    {
+      "title": "कलेज बसलाई ट्रकले ठक्कर दिँदा चालकसहित २१ जना घाइते ३ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613131/21-people-including-driver-injured-when-truck-hits-college-bus",
+      "published_at": "2026-12-21T08:57:50+05:45",
+      "flash": false
+    },
+    {
+      "title": "प्रधानमन्त्री शाहकी आमाद्वारा मानवसेवा आश्रममा भोजनसेवा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613117/pm-shahs-mother-serves-food-at-manav-sewa-ashram",
+      "published_at": "2026-12-21T07:29:09+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -35,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 2
+      "flash": 2,
+      "recent": 9
     },
     "Kathmandu Post": {
       "ok": true,
@@ -46,7 +88,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

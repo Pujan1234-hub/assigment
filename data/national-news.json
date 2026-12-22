@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T23:56:00.832495+05:45",
-  "updated_at_npt": "22 Dec 23:56 NPT",
+  "generated_at": "2026-12-23T04:55:10.471854+05:45",
+  "updated_at_npt": "23 Dec 04:55 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
@@ -9,48 +9,6 @@
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/613575/maradona-death-case-6-healthcare-workers-involved-in-treatment-found-guilty-sentenced-to-10-years-in-prison",
       "published_at": "2026-12-22T23:02:18+05:45",
-      "flash": true
-    },
-    {
-      "title": "भोटेकोशी बाढीपीडितलाई रसुवामा १३ करोड २९ लाखभन्दा बढी राहत वितरण",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613574/over-rs-1329-million-in-relief-distributed-to-bhotekoshi-flood-victims-in-rasuwa",
-      "published_at": "2026-12-22T22:53:54+05:45",
-      "flash": false
-    },
-    {
-      "title": "कर्णालीमा मङ्सिरमा ५६ बालबालिका हराए, ११ अझै बेपत्ता",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613571/56-children-went-missing-in-karnali-in-november-11-still-missing",
-      "published_at": "2026-12-22T22:41:09+05:45",
-      "flash": false
-    },
-    {
-      "title": "बीपी राजमार्गको पुनर्निर्माण तोकिएकै समयमा सक्ने सहमति, ‘विशेष मूल्य समायोजन’ कार्यान्वयन गर्न आग्रह",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613568/bp-highway-reconstruction-agreed-to-be-completed-on-time-urges-implementation-of-special-price-adjustment",
-      "published_at": "2026-12-22T22:24:55+05:45",
-      "flash": false
-    },
-    {
-      "title": "कर्णालीमा मङ्सिरमा १६३ सवारी दुर्घटना, १६ जनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613561/163-vehicle-accidents-in-karnali-in-mangsir-16-people-killed",
-      "published_at": "2026-12-22T21:48:35+05:45",
-      "flash": false
-    },
-    {
-      "title": "यस्तो छ प्रहरीले चोलेन्द्रलाई काटेको पत्र",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613535/this-is-the-letter-the-police-cut-to-cholendra",
-      "published_at": "2026-12-22T19:37:20+05:45",
-      "flash": false
-    },
-    {
-      "title": "रास्वपाले बाेलायाे संसदीय दलको बैठक, मन्त्रीहरूले ब्रिफिङ गर्ने",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613534/rsp-calls-parliamentary-party-meeting-ministers-to-hold-briefing",
-      "published_at": "2026-12-22T19:29:33+05:45",
       "flash": false
     }
   ],
@@ -70,8 +28,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 7
+      "flash": 0,
+      "recent": 2
     },
     "Kathmandu Post": {
       "ok": true,

@@ -1,21 +1,63 @@
 {
-  "generated_at": "2026-12-22T05:12:49.871748+05:45",
-  "updated_at_npt": "22 Dec 05:12 NPT",
+  "generated_at": "2026-12-22T09:50:43.397254+05:45",
+  "updated_at_npt": "22 Dec 09:50 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "१२ बजे १२ समाचार : विशेष अधिवेशनको तयारीमा जुटे दल, मधेसमा चार वर्षमै सातौँ सरकार बन्दै",
+      "title": "डडेल्धुरामा स्वास्थ्य बिमा सुरु भएको सात वर्ष: ७५ प्रतिशत नागरिक अझै पहुँच बाहिर",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613331/12-news-at-1200-pm",
-      "published_at": "2026-12-21T23:59:00+05:45",
+      "url": "https://www.ratopati.com/story/613378/seven-years-after-the-launch-of-health-insurance-in-dadeldhura-75-percent-of-citizens-still-out-of-reach",
+      "published_at": "2026-12-22T09:49:01+05:45",
+      "flash": true
+    },
+    {
+      "title": "बंगलादेश फर्कने मिति तोकिन् शेख हसिनाले, अवामी लिगको आन्दोलन चर्किँदो",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613367/sheikh-hasina-sets-date-for-return-to-bangladesh-awami-league-protests-intensify",
+      "published_at": "2026-12-22T08:45:23+05:45",
+      "flash": false
+    },
+    {
+      "title": "भारतमा सडक दुर्घटनाबाट दैनिक औसत ५०६ जनाको मृत्यु १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613363/an-average-of-506-people-die-every-day-in-road-accidents-in-india",
+      "published_at": "2026-12-22T08:28:27+05:45",
+      "flash": false
+    },
+    {
+      "title": "आजदेखि सिद्धार्थ राजमार्ग राति दैनिक सात घण्टा बन्द हुने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613361/siddhartha-highway-to-be-closed-for-seven-hours-daily-from-today",
+      "published_at": "2026-12-22T08:14:40+05:45",
+      "flash": false
+    },
+    {
+      "title": "पहिरो र सडक मर्मतले यी राजमार्ग प्रभावित",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613358/landslides-and-road-repairs-affect-these-highways",
+      "published_at": "2026-12-22T07:53:59+05:45",
+      "flash": false
+    },
+    {
+      "title": "विमानस्थलमा धनी सुदूरपश्चिमः अधिकांशमा उड्दैनन् जहाज",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613351/airport-rich-far-west-most-planes-dont-fly",
+      "published_at": "2026-12-22T07:22:14+05:45",
+      "flash": false
+    },
+    {
+      "title": "प्राविधिकतर्फ प्रहरी नायव निरीक्षक पदमा बढुवाका लागि सिफारिस (सूची)",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613336/recommendation-list-for-promotion-to-the-post-of-deputy-inspector-of-police-in-the-technical-sector",
+      "published_at": "2026-12-22T05:59:17+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 15,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -28,8 +70,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 1
+      "flash": 1,
+      "recent": 7
     },
     "Kathmandu Post": {
       "ok": true,
@@ -38,8 +80,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": false,
-      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutEr",
+      "ok": true,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     }

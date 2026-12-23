@@ -1,21 +1,91 @@
 {
-  "generated_at": "2026-12-23T04:55:10.471854+05:45",
-  "updated_at_npt": "23 Dec 04:55 NPT",
+  "generated_at": "2026-12-23T09:04:44.182122+05:45",
+  "updated_at_npt": "23 Dec 09:04 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "म्याराडोनाको मृत्यु प्रकरण : उपचारमा संलग्न ६ स्वास्थ्यकर्मी दोषी ठहर, १० वर्षसम्म जेल सजाय",
+      "title": "कोशी प्रदेशमा २० औँ पटक मन्त्रिपरिषद् विस्तारको तयारी",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613575/maradona-death-case-6-healthcare-workers-involved-in-treatment-found-guilty-sentenced-to-10-years-in-prison",
-      "published_at": "2026-12-22T23:02:18+05:45",
+      "url": "https://www.ratopati.com/story/613610/preparations-underway-for-20th-cabinet-expansion-in-koshi-province",
+      "published_at": "2026-12-23T08:30:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "मन्त्री लम्सालको निर्देशनपछि ठेक्का तोड्ने प्रक्रिया सुरु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613578/contract-termination-process-begins-after-minister-lamsals-directive",
+      "published_at": "2026-12-23T08:00:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "सर्लाहीमा दुई मोटरसाइकल एकापसमा ठोक्किँदा तीन जनाको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613605/three-killed-as-two-motorcycles-collide-in-sarlahi",
+      "published_at": "2026-12-23T07:50:25+05:45",
+      "flash": false
+    },
+    {
+      "title": "डा. गोविन्द केसीको जीवन रक्षाका लागि देशभरका चिकित्सक आज एक घण्टा धर्नामा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613603/doctors-across-the-country-hold-one-hour-sit-in-today-to-save-dr-govinda-kcs-life",
+      "published_at": "2026-12-23T07:26:47+05:45",
+      "flash": false
+    },
+    {
+      "title": "बाढीले भत्काएको बेनी–दरवाङ सडक अझै अलपत्र",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613602/beni-darwang-road-destroyed-by-floods-still-in-a-state-of-disrepair",
+      "published_at": "2026-12-23T07:24:29+05:45",
+      "flash": false
+    },
+    {
+      "title": "नेपाल र भारतबिच रक्षा तथा सुरक्षा सहकार्य थप सुदृढ बनाउने सहमति : भारतीय विदेश मन्त्रालय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613600/nepal-india-agree-to-further-strengthen-defense-and-security-cooperation-indian-ministry-of-external-affairs",
+      "published_at": "2026-12-23T07:19:30+05:45",
+      "flash": false
+    },
+    {
+      "title": "अमेरिकाका विद्यालयमा रोकिएन बन्दुक हिंसा : एकै वर्षमा ६८ गोलीकाण्ड १ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613596/gun-violence-in-us-schools-continues-unabated-68-shootings-in-one-year",
+      "published_at": "2026-12-23T07:07:24+05:45",
+      "flash": false
+    },
+    {
+      "title": "विभिन्न राजमार्गमा अवरोध, यस्तो छ पछिल्लो विवरण २ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613591/obstructions-on-various-highways-here-are-the-latest-details",
+      "published_at": "2026-12-23T06:46:30+05:45",
+      "flash": false
+    },
+    {
+      "title": "उपाधि रक्षा गर्ने नेपाल पुलिस क्लबको लक्ष्य",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613566/nepal-police-club-aims-to-defend-title",
+      "published_at": "2026-12-23T06:30:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "संसद्का तीन समितिको बैठक : प्रस्तावित राजदूतको सुनुवाइ प्रक्रियादेखि विधेयकमाथिको छलफलसम्म",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613585/meeting-of-three-parliamentary-committees-from-the-hearing-process-of-the-proposed-ambassador-to-the-discussion-on-the-bill",
+      "published_at": "2026-12-23T06:06:53+05:45",
+      "flash": false
+    },
+    {
+      "title": "इन्टर्न चिकित्सकको निर्वाहभत्ता विवादबारे मन्त्रालयको छलफल आज, प्रत्यक्ष प्रसारण हुने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613583/ministrys-discussion-on-intern-doctors-subsistence-allowance-dispute-to-be-broadcast-live-today",
+      "published_at": "2026-12-23T05:54:59+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 15,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -28,8 +98,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 2
+      "flash": 1,
+      "recent": 12
     },
     "Kathmandu Post": {
       "ok": true,
@@ -39,7 +109,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

@@ -1,91 +1,70 @@
 {
-  "generated_at": "2026-12-23T09:04:44.182122+05:45",
-  "updated_at_npt": "23 Dec 09:04 NPT",
+  "generated_at": "2026-12-23T16:17:14.030667+05:45",
+  "updated_at_npt": "23 Dec 16:17 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "कोशी प्रदेशमा २० औँ पटक मन्त्रिपरिषद् विस्तारको तयारी",
+      "title": "विशेष अधिवेशन छिटो टुङ्ग्याएर नियमित अधिवेशनमा जानुपर्ने रास्वपा संसदीय दलको निष्कर्ष",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613610/preparations-underway-for-20th-cabinet-expansion-in-koshi-province",
-      "published_at": "2026-12-23T08:30:00+05:45",
+      "url": "https://www.ratopati.com/story/613744/the-rsp-parliamentary-party-concludes-that-the-special-session-should-be-concluded-quickly-and-the-regular-session-should-be-held",
+      "published_at": "2026-12-23T16:10:08+05:45",
       "flash": true
     },
     {
-      "title": "मन्त्री लम्सालको निर्देशनपछि ठेक्का तोड्ने प्रक्रिया सुरु",
+      "title": "‘आमसञ्चार विधेयक’ मस्यौदामाथि सञ्चार मन्त्रालयद्वारा सुझाव माग",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613578/contract-termination-process-begins-after-minister-lamsals-directive",
-      "published_at": "2026-12-23T08:00:00+05:45",
+      "url": "https://www.ratopati.com/story/613742/ministry-of-communications-seeks-suggestions-on-draft-mass-communications-bill",
+      "published_at": "2026-12-23T16:05:33+05:45",
+      "flash": true
+    },
+    {
+      "title": "प्रधानमन्त्रीले लिए सिरिया पुगेर फर्केको परराष्ट्रमन्त्रीको टोलीसँग ब्रिफिङ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613734/prime-minister-holds-briefing-with-foreign-ministers-team-returning-from-syria",
+      "published_at": "2026-12-23T15:50:22+05:45",
+      "flash": true
+    },
+    {
+      "title": "पत्रकार महासङ्घका पदाधिकारीमाथि प्रहरीको धरपकड",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613731/police-intervention-against-officials-of-the-federation-of-journalists",
+      "published_at": "2026-12-23T15:45:41+05:45",
+      "flash": true
+    },
+    {
+      "title": "नेपालको भोटेकोशी बाढी विपत्ति : अहंकार र राजनीतिले थपेको महाविनाश",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613701/nepals-bhotekoshi-flood-disaster-arrogance-and-politics-fueled-the-devastation",
+      "published_at": "2026-12-23T15:30:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "संसद् बैठक प्रतिनिधि सभा बैठक पुस १३ गतेसम्मका लागि स्थगित",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613726/house-of-representatives-meeting-adjourned-until-december-13",
+      "published_at": "2026-12-23T15:25:11+05:45",
+      "flash": true
+    },
+    {
+      "title": "दुई अधिकृत मधेसको उत्कृष्ट प्रहरी घोषित",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613713/two-officers-named-best-police-officers-in-madhesh",
+      "published_at": "2026-12-23T14:43:25+05:45",
       "flash": false
     },
     {
-      "title": "सर्लाहीमा दुई मोटरसाइकल एकापसमा ठोक्किँदा तीन जनाको मृत्यु",
+      "title": "आगलागीबाट एक वृद्धा घाइते",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613605/three-killed-as-two-motorcycles-collide-in-sarlahi",
-      "published_at": "2026-12-23T07:50:25+05:45",
-      "flash": false
-    },
-    {
-      "title": "डा. गोविन्द केसीको जीवन रक्षाका लागि देशभरका चिकित्सक आज एक घण्टा धर्नामा",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613603/doctors-across-the-country-hold-one-hour-sit-in-today-to-save-dr-govinda-kcs-life",
-      "published_at": "2026-12-23T07:26:47+05:45",
-      "flash": false
-    },
-    {
-      "title": "बाढीले भत्काएको बेनी–दरवाङ सडक अझै अलपत्र",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613602/beni-darwang-road-destroyed-by-floods-still-in-a-state-of-disrepair",
-      "published_at": "2026-12-23T07:24:29+05:45",
-      "flash": false
-    },
-    {
-      "title": "नेपाल र भारतबिच रक्षा तथा सुरक्षा सहकार्य थप सुदृढ बनाउने सहमति : भारतीय विदेश मन्त्रालय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613600/nepal-india-agree-to-further-strengthen-defense-and-security-cooperation-indian-ministry-of-external-affairs",
-      "published_at": "2026-12-23T07:19:30+05:45",
-      "flash": false
-    },
-    {
-      "title": "अमेरिकाका विद्यालयमा रोकिएन बन्दुक हिंसा : एकै वर्षमा ६८ गोलीकाण्ड १ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613596/gun-violence-in-us-schools-continues-unabated-68-shootings-in-one-year",
-      "published_at": "2026-12-23T07:07:24+05:45",
-      "flash": false
-    },
-    {
-      "title": "विभिन्न राजमार्गमा अवरोध, यस्तो छ पछिल्लो विवरण २ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613591/obstructions-on-various-highways-here-are-the-latest-details",
-      "published_at": "2026-12-23T06:46:30+05:45",
-      "flash": false
-    },
-    {
-      "title": "उपाधि रक्षा गर्ने नेपाल पुलिस क्लबको लक्ष्य",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613566/nepal-police-club-aims-to-defend-title",
-      "published_at": "2026-12-23T06:30:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "संसद्का तीन समितिको बैठक : प्रस्तावित राजदूतको सुनुवाइ प्रक्रियादेखि विधेयकमाथिको छलफलसम्म",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613585/meeting-of-three-parliamentary-committees-from-the-hearing-process-of-the-proposed-ambassador-to-the-discussion-on-the-bill",
-      "published_at": "2026-12-23T06:06:53+05:45",
-      "flash": false
-    },
-    {
-      "title": "इन्टर्न चिकित्सकको निर्वाहभत्ता विवादबारे मन्त्रालयको छलफल आज, प्रत्यक्ष प्रसारण हुने",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613583/ministrys-discussion-on-intern-doctors-subsistence-allowance-dispute-to-be-broadcast-live-today",
-      "published_at": "2026-12-23T05:54:59+05:45",
+      "url": "https://www.ratopati.com/story/613666/an-elderly-woman-was-injured-in-the-fire",
+      "published_at": "2026-12-23T12:43:02+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -98,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 12
+      "flash": 6,
+      "recent": 8
     },
     "Kathmandu Post": {
       "ok": true,
@@ -109,7 +88,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     }

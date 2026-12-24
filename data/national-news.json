@@ -1,28 +1,49 @@
 {
-  "generated_at": "2026-12-24T03:52:25.287889+05:45",
-  "updated_at_npt": "24 Dec 03:52 NPT",
+  "generated_at": "2026-12-24T08:19:54.016947+05:45",
+  "updated_at_npt": "24 Dec 08:19 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "संसद् पुगेका पत्रकारलाई बाहिर पठाइएको घटनाप्रति मिडिया लयर्स एसोसिएसनको आपत्ति",
+      "title": "उँधौलीमा प्रधानमन्त्रीको शुभकामना : ‘प्रकृति र मान्छेबिचको सम्बन्ध सुमधुर बनोस्’",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613825/media-lawyers-association-objects-to-the-incident-where-journalists-who-had-reached-parliament-were-sent-out",
-      "published_at": "2026-12-23T22:10:36+05:45",
+      "url": "https://www.ratopati.com/story/613863/prime-ministers-best-wishes-in-undhauli-may-the-relationship-between-nature-and-humans-be-harmonious",
+      "published_at": "2026-12-24T08:19:07+05:45",
+      "flash": true
+    },
+    {
+      "title": "प्रधानमन्त्री बालेनलाई रक्षा बमको व्यङ्ग्य: ‘अब सल्टाउन बाँकी सायद सेना होला’",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613856/raksha-bomb-sarcasm-to-prime-minister-balen-now-the-only-thing-left-to-solve-is-probably-the-army",
+      "published_at": "2026-12-24T07:45:01+05:45",
+      "flash": true
+    },
+    {
+      "title": "विविधतायुक्त समाजलाई मौलिक अभ्यासले एकताबद्ध बनाउँछ: प्रधानमन्त्री",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613852/original-practices-unite-a-diverse-society-prime-minister",
+      "published_at": "2026-12-24T07:23:30+05:45",
+      "flash": true
+    },
+    {
+      "title": "मध्यकालीगण्डकी जलविद्युत् आयोजना तीन महिनापछि सञ्चालन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/613844/madhya-kali-gandaki-hydropower-project-to-be-operational-after-three-months",
+      "published_at": "2026-12-24T06:44:22+05:45",
       "flash": false
     },
     {
-      "title": "भूमि व्यवस्था मन्त्रालयद्वारा ६ प्रमुख नापी अधिकृतको सरुवा",
+      "title": "सरकारभन्दा ठेकदार बलियो : म्याद सकिएको ३ वर्ष बित्यो, ४ करोडको पुल पिलरमा सीमित",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/613824/ministry-of-land-management-transfers-6-chief-surveyors",
-      "published_at": "2026-12-23T22:07:26+05:45",
+      "url": "https://www.ratopati.com/story/613728/contractors-are-stronger-than-the-government-3-years-have-passed-since-the-deadline-the-bridge-worth-rs-40-million-is-limited-to-pillars",
+      "published_at": "2026-12-24T06:00:00+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -35,8 +56,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 2
+      "flash": 3,
+      "recent": 5
     },
     "Kathmandu Post": {
       "ok": true,
@@ -46,7 +67,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 6,
       "flash": 0,
       "recent": 0
     }

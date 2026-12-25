@@ -1,56 +1,21 @@
 {
-  "generated_at": "2026-12-25T21:30:06.491610+05:45",
-  "updated_at_npt": "25 Dec 21:30 NPT",
+  "generated_at": "2026-12-26T02:40:47.479032+05:45",
+  "updated_at_npt": "26 Dec 02:40 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "२. मन्त्री सुनिल लम्सालले ल्याएको सडक–पुलको नयाँ मापदण्डमा किन झस्किए ठेकदार ?",
+      "title": "१२ बजे १२ समाचार : नेकपासँग एमाले असन्तुष्ट, घेराबन्दीमा ऊर्जामन्त्री",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614185/why-were-contractors-shocked-by-the-new-road-and-bridge-standards-introduced-by-minister-sunil-lamsal",
-      "published_at": "2026-12-25T19:00:00+05:45",
+      "url": "https://www.ratopati.com/story/614232/12-news-at-12-uml-dissatisfied-with-ncp-energy-minister-under-siege",
+      "published_at": "2026-12-25T23:59:00+05:45",
       "flash": false
     },
     {
-      "title": "सीपयुक्त युवा नै समृद्ध नेपालको आधार : उपराष्ट्रपति यादव ३ घण्टा अगाडि",
+      "title": "अमेरिकी चिप निर्यात प्रतिबन्धको जवाफमा कडा कदम चाल्ने चीनको चेतावनी",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614210/skilled-youth-are-the-foundation-of-a-prosperous-nepal",
-      "published_at": "2026-12-25T18:26:11+05:45",
-      "flash": false
-    },
-    {
-      "title": "एमाले स्थायी कमिटी बैठक : फागुन ७ देखि हुलाकी यात्रा सञ्चालनको निर्णय ३ घण्टा अगाडि",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614200/uml-standing-committee-decision-to-operate-postal-service-from-falgun-7",
-      "published_at": "2026-12-25T18:23:27+05:45",
-      "flash": false
-    },
-    {
-      "title": "वंशजको नागरिकताको सुनिश्चितता गर्न गैरसरकारी विधेयक अघि बढाउन सांसदहरूलाई राप्रपाको निर्देशन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614204/rpp-instructs-lawmakers-to-advance-non-governmental-bill-to-ensure-citizenship-of-descendants",
-      "published_at": "2026-12-25T18:11:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "गृहमन्त्री सुधन गुरुङ पोखरामा, ल्होसार महोत्सवको उद्घाटनदेखि सुरक्षा ब्रिफिङसम्मका कार्यक्रम तय",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614202/home-minister-sudhan-gurung-in-pokhara",
-      "published_at": "2026-12-25T17:59:45+05:45",
-      "flash": false
-    },
-    {
-      "title": "व्यस्त सडकमा गुपचुप निस्किए प्रधानमन्त्री बालेन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614191/prime-minister-balen-secretly-stepped-out-on-a-busy-street",
-      "published_at": "2026-12-25T17:03:39+05:45",
-      "flash": false
-    },
-    {
-      "title": "विधायिकी सर्वोच्चतामाथिको संवैधानिक प्रश्न",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614118/constitutional-question-on-legislative-supremacy",
-      "published_at": "2026-12-25T16:00:00+05:45",
+      "url": "https://www.ratopati.com/story/614230/china-warns-of-strong-action-in-response-to-us-chip-export-ban",
+      "published_at": "2026-12-25T22:37:31+05:45",
       "flash": false
     }
   ],
@@ -71,7 +36,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 8
+      "recent": 2
     },
     "Kathmandu Post": {
       "ok": true,

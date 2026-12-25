@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-25T03:18:40.583798+05:45",
-  "updated_at_npt": "25 Dec 03:18 NPT",
+  "generated_at": "2026-12-25T07:30:10.735445+05:45",
+  "updated_at_npt": "25 Dec 07:30 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "अलपत्र पुल र सडकको ठेक्का रद्द गर्न मन्त्री लम्सालको निर्देशन",
+      "title": "सरकारलाई गगनको आग्रह–मलाई होइन, सुकुमबासी र बाढीपीडितलाई माया देखाऊ",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614039/minister-lamsal-directs-to-cancel-contracts-for-abandoned-bridges-and-roads",
-      "published_at": "2026-12-24T21:57:13+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/614053/gagans-appeal-to-the-government-show-love-to-the-squatters-and-flood-victims-not-to-me",
+      "published_at": "2026-12-25T07:26:29+05:45",
+      "flash": true
     },
     {
-      "title": "फ्रान्सविरुद्धका शत्रुतापूर्ण गतिविधि रोक्न इरानलाई राष्ट्रपति म्याक्रोँको आग्रह",
+      "title": "पश्चिमी न्यूनचापीय प्रणालीको आंशिक प्रभाव : आज यी तीन प्रदेशमा वर्षा र हिमपातको सम्भावना",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614038/president-macron-urges-iran-to-stop-hostile-actions-against-france",
-      "published_at": "2026-12-24T21:54:57+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/614047/partial-impact-of-western-low-pressure-system-chance-of-rain-and-snowfall-in-these-three-provinces-today",
+      "published_at": "2026-12-25T06:30:26+05:45",
+      "flash": true
     }
   ],
   "sources": {
@@ -35,7 +35,7 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
+      "flash": 2,
       "recent": 2
     },
     "Kathmandu Post": {
@@ -46,7 +46,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     }

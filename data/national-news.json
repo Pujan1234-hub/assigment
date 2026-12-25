@@ -1,28 +1,77 @@
 {
-  "generated_at": "2026-12-25T07:30:10.735445+05:45",
-  "updated_at_npt": "25 Dec 07:30 NPT",
+  "generated_at": "2026-12-25T13:56:02.810550+05:45",
+  "updated_at_npt": "25 Dec 13:56 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "सरकारलाई गगनको आग्रह–मलाई होइन, सुकुमबासी र बाढीपीडितलाई माया देखाऊ",
+      "title": "रास्वपाले मधेसमा पालिका र वडा समिति विघटन नगर्ने, काम गर्न निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614053/gagans-appeal-to-the-government-show-love-to-the-squatters-and-flood-victims-not-to-me",
-      "published_at": "2026-12-25T07:26:29+05:45",
+      "url": "https://www.ratopati.com/story/614138/rashtriya-swayamsevak-sangh-rss-will-not-dissolve-municipalities-and-ward-committees-in-madhesh-instructs-them-to-work",
+      "published_at": "2026-12-25T13:47:15+05:45",
       "flash": true
     },
     {
-      "title": "पश्चिमी न्यूनचापीय प्रणालीको आंशिक प्रभाव : आज यी तीन प्रदेशमा वर्षा र हिमपातको सम्भावना",
+      "title": "बिपुल क्षेत्रीको कन्सर्टमा टीभीएस एनटर्क १५० को अनावरण",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614047/partial-impact-of-western-low-pressure-system-chance-of-rain-and-snowfall-in-these-three-provinces-today",
-      "published_at": "2026-12-25T06:30:26+05:45",
+      "url": "https://www.ratopati.com/story/614137/tvs-ntorq-150-unveiled-at-bipul-chhetris-concert",
+      "published_at": "2026-12-25T13:44:30+05:45",
       "flash": true
+    },
+    {
+      "title": "भोटेकोशी बाढीमा बगेका १५ जनाको शव परिवारलाई हस्तान्तरण",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614133/bodies-of-15-people-swept-away-in-bhotekoshi-flood-handed-over-to-families",
+      "published_at": "2026-12-25T13:29:29+05:45",
+      "flash": true
+    },
+    {
+      "title": "संसद्‌मा बर्खे अधिवेशन अन्त्य भएपछि ४ संशोधन र एउटा नयाँ विधेयक दर्ता",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614129/four-amendments-and-one-new-bill-registered-in-parliament-after-the-end-of-the-previous-session",
+      "published_at": "2026-12-25T13:22:26+05:45",
+      "flash": true
+    },
+    {
+      "title": "प्राकृतिक चिकित्साको केन्द्र बन्दै रजहर, आगामी वर्षदेखि स्नातक पढाइको लक्ष्य",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614109/rajahar-is-becoming-a-center-for-naturopathy-aiming-for-graduate-studies-from-next-year",
+      "published_at": "2026-12-25T12:03:20+05:45",
+      "flash": false
+    },
+    {
+      "title": "जग्गा प्राप्तिबारे क्याबिनेट निर्णय : कार्यान्वयनको प्रतीक्षामा प्रभावित र स्थानीय तह",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614106/cabinet-decision-on-land-acquisition-affected-and-local-levels-awaiting-implementation",
+      "published_at": "2026-12-25T12:00:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "कर्णाली स्वास्थ्य विज्ञान प्रतिष्ठानको ‘ओपीडी’ सेवा सार्वजनिक बिदामा पनि सञ्चालन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614107/karnali-institute-of-health-sciences-opd-service-to-operate-even-on-public-holidays",
+      "published_at": "2026-12-25T11:57:32+05:45",
+      "flash": false
+    },
+    {
+      "title": "भोटेकोशी बाढीका बेपत्ताका परिवारलाई लुम्बिनी सरकारको २ करोड २३ लाख राहत",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614102/lumbini-government-provides-rs-223-million-relief-to-families-of-those-missing-in-bhotekoshi-floods",
+      "published_at": "2026-12-25T11:37:19+05:45",
+      "flash": false
+    },
+    {
+      "title": "भरुवा बन्दुक र छर्रासहित एक जना पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614092/one-arrested-with-loaded-gun-and-pellets",
+      "published_at": "2026-12-25T10:47:24+05:45",
+      "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     },
@@ -35,8 +84,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 2
+      "flash": 5,
+      "recent": 11
     },
     "Kathmandu Post": {
       "ok": true,
@@ -46,7 +95,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     }

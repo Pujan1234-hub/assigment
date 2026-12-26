@@ -1,13 +1,63 @@
 {
-  "generated_at": "2026-12-26T06:43:28.071750+05:45",
-  "updated_at_npt": "26 Dec 06:43 NPT",
+  "generated_at": "2026-12-26T12:53:37.917340+05:45",
+  "updated_at_npt": "26 Dec 12:53 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "प्रधानमन्त्री सांसदसँग संवाद गर्न तयार छैनन् : बर्तौला",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614290/prime-minister-not-ready-to-talk-to-mps-bartaula",
+      "published_at": "2026-12-26T12:46:35+05:45",
+      "flash": true
+    },
+    {
+      "title": "मन्त्री चौधरीद्वारा बाघको आक्रमणमा परी मृत्यु भएका देवकोटा परिवारसँग भेट",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614287/minister-chaudhary-meets-devkota-family-who-died-in-tiger-attack",
+      "published_at": "2026-12-26T12:14:35+05:45",
+      "flash": true
+    },
+    {
+      "title": "अनुभवले परिपूर्ण ज्येष्ठ नागरिक प्रेरणाका स्रोत हुन्: राष्ट्रपति पौडेल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614286/senior-citizens-full-of-experience-are-a-source-of-inspiration-president-poudel",
+      "published_at": "2026-12-26T12:13:14+05:45",
+      "flash": true
+    },
+    {
+      "title": "मुख्यमन्त्री आचार्यद्वारा रोल्पाको बाझाबाङ खोला पुल उद्घाटन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614285/chief-minister-acharya-inaugurates-bajhabang-khola-bridge-in-rolpa",
+      "published_at": "2026-12-26T12:06:57+05:45",
+      "flash": true
+    },
+    {
+      "title": "८. आजदेखि चार दिनसम्म वर्षा, भारी हिमपात र अत्यधिक चिसोको चेतावनी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614268/warning-of-rain-heavy-snowfall-and-extreme-cold-for-four-days-from-today",
+      "published_at": "2026-12-26T10:27:50+05:45",
+      "flash": false
+    },
+    {
+      "title": "शहीद दशरथ चन्द स्वास्थ्य विज्ञान विश्वविद्यालयका उपकुलपति र रजिष्ट्रारलाई हटाइने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614259/vice-chancellor-and-registrar-of-shaheed-dashrath-chand-university-of-health-sciences-to-be-removed",
+      "published_at": "2026-12-26T09:34:09+05:45",
+      "flash": false
+    },
+    {
+      "title": "अन्तिम चरणमा व्यास–ऋषिङ जोड्ने सेती नदीको पुल",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614252/seti-river-bridge-connecting-beas-rishing-in-final-phase",
+      "published_at": "2026-12-26T08:05:33+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 6,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     },
@@ -20,8 +70,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 0
+      "flash": 5,
+      "recent": 9
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +81,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

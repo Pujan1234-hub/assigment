@@ -1,84 +1,35 @@
 {
-  "generated_at": "2026-12-26T19:54:41.499113+05:45",
-  "updated_at_npt": "26 Dec 19:54 NPT",
+  "generated_at": "2026-12-27T00:36:57.484466+05:45",
+  "updated_at_npt": "27 Dec 00:36 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
+    {
+      "title": "१० बजे १० समाचार : फेरिएको मधेसको समीकरणदेखि राहत माग्न जाँदा अपमानसम्म",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614375/10-news-at-10",
+      "published_at": "2026-12-26T22:01:55+05:45",
+      "flash": false
+    },
     {
       "title": "शहीद मार्गको सिस्ने खोला पुल मुख्यमन्त्री आचार्यद्वारा उद्घाटन",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/614360/chief-minister-acharya-inaugurates-sisne-khola-bridge-on-shaheed-marg",
       "published_at": "2026-12-26T19:06:45+05:45",
-      "flash": true
+      "flash": false
     },
     {
       "title": "बाघको आक्रमणबाट एक महिलाको मृत्यु",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/614359/one-person-dies-in-tiger-attack",
       "published_at": "2026-12-26T18:57:18+05:45",
-      "flash": true
-    },
-    {
-      "title": "बाढीले सर्वस्व बगायो, सरकारी संयन्त्र पाइला–पाइलामा खोज्दैछ ‘सक्कल प्रमाण’!",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614322/the-flood-washed-away-everything-the-government-machinery-is-searching-for-solid-evidence-step-by-step",
-      "published_at": "2026-12-26T18:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "आगलागीमा परी एक महिला घाइते",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614348/a-woman-was-injured-in-a-fire",
-      "published_at": "2026-12-26T17:43:21+05:45",
-      "flash": false
-    },
-    {
-      "title": "मतदाता भेटघाटमा व्यस्त रवि, प्रधानमन्त्रीसँगको भेट अनिश्चित",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614342/ravi-busy-meeting-voters-meeting-with-prime-minister-uncertain",
-      "published_at": "2026-12-26T17:15:59+05:45",
-      "flash": false
-    },
-    {
-      "title": "स्थानीय चुनावअघि नै सडकमा उत्रिने धवलशम्सेरको घोषणा",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614338/dhawal-shamsher-announces-to-take-to-the-streets-before-local-elections",
-      "published_at": "2026-12-26T17:00:39+05:45",
-      "flash": false
-    },
-    {
-      "title": "पपुलिस्टहरूलाई परास्त गर्न आगामी तीनै तहको निर्वाचन जित्नुपर्छ: रामबहादुर थापा",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614329/to-defeat-the-policemen-we-must-win-all-three-levels-of-elections-ram-bahadur-thapa",
-      "published_at": "2026-12-26T16:20:32+05:45",
-      "flash": false
-    },
-    {
-      "title": "४. काठमाडौँको ज्ञानेश्वरमा यात्रुवाहक बस दुर्घटना",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614318/passenger-bus-accident-in-dnyaneshwor-kathmandu",
-      "published_at": "2026-12-26T15:07:27+05:45",
-      "flash": false
-    },
-    {
-      "title": "दैलेखमा बोलेरो जिपले किच्दा एक बालिकाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614312/a-girl-died-after-being-hit-by-a-bolero-jeep-in-dailekh",
-      "published_at": "2026-12-26T14:52:47+05:45",
-      "flash": false
-    },
-    {
-      "title": "प्रधानमन्त्री, प्रधानसेनापति र रविको चितवन भ्रमण रहस्यमय : महेश बस्नेत",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614308/prime-minister-army-chief-and-ravis-chitwan-visit-mysterious-mahesh-basnet",
-      "published_at": "2026-12-26T14:37:59+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     },
@@ -91,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 3,
-      "recent": 11
+      "flash": 0,
+      "recent": 4
     },
     "Kathmandu Post": {
       "ok": true,

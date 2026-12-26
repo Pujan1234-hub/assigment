@@ -1,28 +1,13 @@
 {
-  "generated_at": "2026-12-26T02:40:47.479032+05:45",
-  "updated_at_npt": "26 Dec 02:40 NPT",
+  "generated_at": "2026-12-26T06:43:28.071750+05:45",
+  "updated_at_npt": "26 Dec 06:43 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "१२ बजे १२ समाचार : नेकपासँग एमाले असन्तुष्ट, घेराबन्दीमा ऊर्जामन्त्री",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614232/12-news-at-12-uml-dissatisfied-with-ncp-energy-minister-under-siege",
-      "published_at": "2026-12-25T23:59:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "अमेरिकी चिप निर्यात प्रतिबन्धको जवाफमा कडा कदम चाल्ने चीनको चेतावनी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614230/china-warns-of-strong-action-in-response-to-us-chip-export-ban",
-      "published_at": "2026-12-25T22:37:31+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 5,
+      "candidates": 6,
       "flash": 0,
       "recent": 0
     },
@@ -36,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 2
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,
@@ -46,7 +31,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     }

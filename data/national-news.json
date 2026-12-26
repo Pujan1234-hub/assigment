@@ -1,31 +1,9 @@
 {
-  "generated_at": "2026-12-27T00:36:57.484466+05:45",
-  "updated_at_npt": "27 Dec 00:36 NPT",
+  "generated_at": "2026-12-27T04:18:55.470019+05:45",
+  "updated_at_npt": "27 Dec 04:18 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "१० बजे १० समाचार : फेरिएको मधेसको समीकरणदेखि राहत माग्न जाँदा अपमानसम्म",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614375/10-news-at-10",
-      "published_at": "2026-12-26T22:01:55+05:45",
-      "flash": false
-    },
-    {
-      "title": "शहीद मार्गको सिस्ने खोला पुल मुख्यमन्त्री आचार्यद्वारा उद्घाटन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614360/chief-minister-acharya-inaugurates-sisne-khola-bridge-on-shaheed-marg",
-      "published_at": "2026-12-26T19:06:45+05:45",
-      "flash": false
-    },
-    {
-      "title": "बाघको आक्रमणबाट एक महिलाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614359/one-person-dies-in-tiger-attack",
-      "published_at": "2026-12-26T18:57:18+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
@@ -43,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 4
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,

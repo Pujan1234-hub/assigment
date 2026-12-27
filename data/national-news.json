@@ -1,70 +1,56 @@
 {
-  "generated_at": "2026-12-27T21:05:03.610176+05:45",
-  "updated_at_npt": "27 Dec 21:05 NPT",
+  "generated_at": "2026-12-28T01:39:07.420432+05:45",
+  "updated_at_npt": "28 Dec 01:39 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
+    {
+      "title": "मुख्यमन्त्री आचार्यद्वारा सुलिचौर–थवाङ सडक छिटो सम्पन्न गर्न निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614577/chief-minister-acharya-directs-to-complete-sulichaur-thawang-road-at-the-earliest",
+      "published_at": "2026-12-27T22:24:15+05:45",
+      "flash": false
+    },
+    {
+      "title": "१० बजे १० समाचार : दोलखामा हेलिकप्टर दुर्घटना, मधेसका मुख्यमन्त्रीले पाए विश्वासको मत",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614568/10-news-at-10-helicopter-crash-in-dolakha-madhes-chief-minister-gets-vote-of-confidence",
+      "published_at": "2026-12-27T22:01:19+05:45",
+      "flash": false
+    },
+    {
+      "title": "पाकिस्तान : बलुचिस्तानमा सन् २०२६ मा कोइलाखानी दुर्घटनाबाट ९१ कामदारको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614569/pakistan-91-workers-killed-in-coal-mine-accident-in-balochistan-in-2026",
+      "published_at": "2026-12-27T21:53:05+05:45",
+      "flash": false
+    },
+    {
+      "title": "दूरसञ्चार सेवाको गुणस्तर एक वर्षभित्र सुधार गर्न सञ्चारमन्त्रीको निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614565/communications-minister-directs-to-improve-quality-of-telecommunication-services-within-one-year",
+      "published_at": "2026-12-27T21:35:15+05:45",
+      "flash": false
+    },
     {
       "title": "ट्राफिक प्रहरीलाई उद्धार उपकरणसम्बन्धी अनुशिक्षण",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/614554/training-on-rescue-equipment-for-traffic-police",
       "published_at": "2026-12-27T20:50:20+05:45",
-      "flash": true
-    },
-    {
-      "title": "‘बङ्गलादेशकी पूर्वप्रधानमन्त्री हसिना कोलकातामा ’",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614552/former-bangladesh-prime-minister-hasina-in-kolkata",
-      "published_at": "2026-12-27T20:44:30+05:45",
-      "flash": true
+      "flash": false
     },
     {
       "title": "राजमार्गमा पार्किङ शुल्क नउठाउन प्रशासनको निर्देशन",
       "source": "Ratopati",
       "url": "https://www.ratopati.com/story/614546/administration-directs-not-to-charge-parking-fees-on-highways",
       "published_at": "2026-12-27T20:16:42+05:45",
-      "flash": true
-    },
-    {
-      "title": "भिटेनको कन्सर्टस्थलभित्र युवकको मृत्यु नभएको आयोजकको दाबी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614532/organizers-claim-that-the-young-man-did-not-die-inside-the-vt-concert-venue",
-      "published_at": "2026-12-27T19:13:37+05:45",
-      "flash": false
-    },
-    {
-      "title": "मधेसका मुख्यमन्त्रीलाई सर्वसम्मत विश्वासको मत, ६ सदस्यीय मन्त्रिपरिषद् प्रस्ताव",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614521/unanimous-vote-of-confidence-for-madhesh-chief-minister-6-member-council-of-ministers-proposed",
-      "published_at": "2026-12-27T17:58:54+05:45",
-      "flash": false
-    },
-    {
-      "title": "नेपाली आकाशमा शृङ्खलाबद्ध त्रासदी, दोलखा दुर्घटनाले फेरि सम्झायो हवाई सुरक्षाको सवाल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614504/serial-tragedies-in-nepali-skies-dolakha-crash-once-again-reminds-us-of-the-issue-of-air-safety",
-      "published_at": "2026-12-27T16:51:15+05:45",
-      "flash": false
-    },
-    {
-      "title": "पहिरोबाट प्रभावित १० परिवारलाई राहत सिफारिस",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614493/relief-recommended-for-10-families-affected-by-landslide",
-      "published_at": "2026-12-27T16:03:23+05:45",
-      "flash": false
-    },
-    {
-      "title": "गृहमन्त्री गुरुङद्वारा गण्डकीका सुरक्षा निकायका प्रमुखसँग छलफल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614490/home-minister-gurung-holds-discussions-with-the-chief-of-security-agencies-in-gandaki",
-      "published_at": "2026-12-27T15:56:16+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 16,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -77,8 +63,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 3,
-      "recent": 8
+      "flash": 0,
+      "recent": 6
     },
     "Kathmandu Post": {
       "ok": true,

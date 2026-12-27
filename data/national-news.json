@@ -1,13 +1,35 @@
 {
-  "generated_at": "2026-12-27T04:18:55.470019+05:45",
-  "updated_at_npt": "27 Dec 04:18 NPT",
+  "generated_at": "2026-12-27T07:38:22.317939+05:45",
+  "updated_at_npt": "27 Dec 07:38 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "बलिदानी दिवसको अवसर पारेर अग्रगामी मोर्चाले आन्दोलन घोषणा गर्ने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614391/the-progressive-front-will-announce-a-movement-on-the-occasion-of-the-martyrdom-day",
+      "published_at": "2026-12-27T06:59:23+05:45",
+      "flash": true
+    },
+    {
+      "title": "फ्लोरिडामा आफ्नै परिवारमाथि छुरा प्रहार, तीन बालबालिकासहित चारको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614387/four-people-including-three-children-killed-in-stabbing-attack-on-family-in-florida",
+      "published_at": "2026-12-27T06:44:52+05:45",
+      "flash": true
+    },
+    {
+      "title": "देशभर बदली कायमै, हिमाली भेगमा वर्षा र हिमपातको सम्भावना",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614383/cloudy-weather-continues-across-the-country-possibility-of-rain-and-snowfall-in-the-mountainous-regions",
+      "published_at": "2026-12-27T06:25:42+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -20,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 0
+      "flash": 2,
+      "recent": 3
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +53,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 7,
       "flash": 0,
       "recent": 0
     }

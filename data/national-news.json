@@ -1,56 +1,13 @@
 {
-  "generated_at": "2026-12-28T01:39:07.420432+05:45",
-  "updated_at_npt": "28 Dec 01:39 NPT",
+  "generated_at": "2026-12-28T05:15:05.731694+05:45",
+  "updated_at_npt": "28 Dec 05:15 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "मुख्यमन्त्री आचार्यद्वारा सुलिचौर–थवाङ सडक छिटो सम्पन्न गर्न निर्देशन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614577/chief-minister-acharya-directs-to-complete-sulichaur-thawang-road-at-the-earliest",
-      "published_at": "2026-12-27T22:24:15+05:45",
-      "flash": false
-    },
-    {
-      "title": "१० बजे १० समाचार : दोलखामा हेलिकप्टर दुर्घटना, मधेसका मुख्यमन्त्रीले पाए विश्वासको मत",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614568/10-news-at-10-helicopter-crash-in-dolakha-madhes-chief-minister-gets-vote-of-confidence",
-      "published_at": "2026-12-27T22:01:19+05:45",
-      "flash": false
-    },
-    {
-      "title": "पाकिस्तान : बलुचिस्तानमा सन् २०२६ मा कोइलाखानी दुर्घटनाबाट ९१ कामदारको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614569/pakistan-91-workers-killed-in-coal-mine-accident-in-balochistan-in-2026",
-      "published_at": "2026-12-27T21:53:05+05:45",
-      "flash": false
-    },
-    {
-      "title": "दूरसञ्चार सेवाको गुणस्तर एक वर्षभित्र सुधार गर्न सञ्चारमन्त्रीको निर्देशन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614565/communications-minister-directs-to-improve-quality-of-telecommunication-services-within-one-year",
-      "published_at": "2026-12-27T21:35:15+05:45",
-      "flash": false
-    },
-    {
-      "title": "ट्राफिक प्रहरीलाई उद्धार उपकरणसम्बन्धी अनुशिक्षण",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614554/training-on-rescue-equipment-for-traffic-police",
-      "published_at": "2026-12-27T20:50:20+05:45",
-      "flash": false
-    },
-    {
-      "title": "राजमार्गमा पार्किङ शुल्क नउठाउन प्रशासनको निर्देशन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614546/administration-directs-not-to-charge-parking-fees-on-highways",
-      "published_at": "2026-12-27T20:16:42+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 13,
       "flash": 0,
       "recent": 0
     },
@@ -64,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 6
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,

@@ -1,105 +1,42 @@
 {
-  "generated_at": "2026-12-28T17:25:36.013010+05:45",
-  "updated_at_npt": "28 Dec 17:25 NPT",
+  "generated_at": "2026-12-29T03:26:59.295370+05:45",
+  "updated_at_npt": "29 Dec 03:26 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "चिसोमा सुकुम्बासीलाई थप विस्थापित नगर्न र तीन महिनाभित्र स्थायी पुनर्स्थापना गर्न संसद्‌मा जरुरी प्रस्ताव",
+      "title": "प्रहरी कर्मचारीका गुनासो अब डिजिटल प्रणालीमा",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614752/urgent-proposal-in-parliament-to-prevent-further-displacement-of-squatters-in-cold-weather-and-to-permanently-resettle-them-within-three-months",
-      "published_at": "2026-12-28T16:44:16+05:45",
-      "flash": true
-    },
-    {
-      "title": "संसद्‍मा अर्थमन्त्रीले पेस गरे महँगी नियन्त्रणको संरचनागत खाका",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614751/finance-minister-presents-structural-framework-for-inflation-control-in-parliament",
-      "published_at": "2026-12-28T16:32:50+05:45",
-      "flash": true
-    },
-    {
-      "title": "डा. गोविन्द केसीले फिर्ता लिए सर्वोच्चको निवेदन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614749/after-reaching-an-agreement-with-the-government-dr-govinda-kc-withdrew-the-supreme-court-petition",
-      "published_at": "2026-12-28T16:25:42+05:45",
-      "flash": true
-    },
-    {
-      "title": "संसद्‍मा जरुरी सार्वजनिक महत्वको प्रस्ताव प्रस्तुत गर्दै विपक्षी दलहरूले के भने ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614748/what-did-the-opposition-parties-say-while-presenting-a-motion-of-urgent-public-importance-in-parliament",
-      "published_at": "2026-12-28T16:21:36+05:45",
+      "url": "https://www.ratopati.com/story/614818/complaints-from-police-personnel-now-in-digital-system",
+      "published_at": "2026-12-28T22:50:27+05:45",
       "flash": false
     },
     {
-      "title": "महँगी नियन्त्रण र अप्रत्यक्ष करको भार पुनरावलोकन गर्न माग गर्दै संसद्‌मा जरुरी प्रस्ताव",
+      "title": "जर्मनीमा आवासीय भवन भत्किँदा दुई जनाको मृत्यु, केही बेपत्ता",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614727/urgent-proposal-in-parliament-demanding-review-of-inflation-control-and-indirect-tax-burden",
-      "published_at": "2026-12-28T14:57:43+05:45",
+      "url": "https://www.ratopati.com/story/614817/two-dead-several-missing-after-residential-building-collapses-in-germany",
+      "published_at": "2026-12-28T22:33:08+05:45",
       "flash": false
     },
     {
-      "title": "८. प्रधानमन्त्रीका प्रमुख सल्लाहकारलाई जिम्मेवारीबाट हटाएर छानबिन गर्न माग",
+      "title": "हेटौँडाका होटल र ग्यारेजबाट सात जना बालश्रमिकको उद्धार",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614692/demand-for-investigation-and-removal-of-the-prime-ministers-chief-advisor",
-      "published_at": "2026-12-28T14:45:00+05:45",
+      "url": "https://www.ratopati.com/story/614816/seven-child-laborers-rescued-from-hetauda-hotel-and-garage",
+      "published_at": "2026-12-28T22:25:20+05:45",
       "flash": false
     },
     {
-      "title": "अमेरिकी हमलापछि क्युबाको चेतावनी, ‘मातृभूमि वा मृत्यु, हाम्रो जित हुनेछ’",
+      "title": "उपचारका क्रममा ३५ वर्षे पोथी गैँडाको मृत्यु",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614722/cuba-warns-after-us-attack-motherland-or-death-victory-will-be-ours",
-      "published_at": "2026-12-28T14:43:14+05:45",
-      "flash": false
-    },
-    {
-      "title": "हिमपात र वर्षाले हुम्लाको जनजीवन प्रभावित, तापक्रम माइनस ९ डिग्री",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614719/snowfall-and-rain-affect-normal-life-in-humla-temperature-drops-to-minus-9-degrees",
-      "published_at": "2026-12-28T14:34:01+05:45",
-      "flash": false
-    },
-    {
-      "title": "मकवानपुरमा सवारी दुर्घटनाबाट ४ महिनामा ३६ जनाको मृत्यु",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614717/36-people-die-in-road-accidents-in-makawanpur-in-4-months",
-      "published_at": "2026-12-28T14:32:27+05:45",
-      "flash": false
-    },
-    {
-      "title": "लुम्बिनी विकास कोषका उपाध्यक्ष आनी छोइङसहित सदस्यको नियुक्ति फाइल झिकाउन सर्वोच्चको आदेश",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614695/supreme-court-orders-withdrawal-of-appointment-files-of-lumbini-development-fund-members-including-vice-chair-ani-choing",
-      "published_at": "2026-12-28T14:30:36+05:45",
-      "flash": false
-    },
-    {
-      "title": "श्रम संस्कृति पार्टीले माग्यो ‘चिकन नेक’ सहमति र सीमा विवादबारे सदनमा जवाफ",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614705/labor-culture-party-demands-answers-in-the-house-on-chicken-neck-agreement-and-border-dispute",
-      "published_at": "2026-12-28T13:41:40+05:45",
-      "flash": false
-    },
-    {
-      "title": "संसद् बैठक ‘लोकप्रिय हुनु र लोकतान्त्रिक हुनु फरक कुरा हो, हिटलर पनि लोकप्रियताको शिखरमै थियो’",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614701/being-popular-and-being-democratic-are-different-things-even-hitler-was-at-the-peak-of-popularity",
-      "published_at": "2026-12-28T13:24:22+05:45",
-      "flash": false
-    },
-    {
-      "title": "चाचलघाट लघुजलविद्युत् आयोजना राष्ट्रिय प्रसारण लाइनमा जाेडियाे",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614687/chachalghat-micro-hydropower-project-connected-to-national-transmission-line",
-      "published_at": "2026-12-28T12:52:41+05:45",
+      "url": "https://www.ratopati.com/story/614813/35-year-old-female-rhino-dies-during-treatment",
+      "published_at": "2026-12-28T21:36:16+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     },
@@ -112,8 +49,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 3,
-      "recent": 13
+      "flash": 0,
+      "recent": 5
     },
     "Kathmandu Post": {
       "ok": true,
@@ -123,7 +60,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 11,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     }

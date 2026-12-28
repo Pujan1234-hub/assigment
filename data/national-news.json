@@ -1,13 +1,35 @@
 {
-  "generated_at": "2026-12-28T05:15:05.731694+05:45",
-  "updated_at_npt": "28 Dec 05:15 NPT",
+  "generated_at": "2026-12-28T08:57:16.050643+05:45",
+  "updated_at_npt": "28 Dec 08:57 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "सम्पर्कविहीन १८ प्रहरी कर्मचारीलाई सेवाबाट हटाउने तयारी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614596/preparations-to-remove-18-uncontacted-police-personnel-from-service",
+      "published_at": "2026-12-28T07:05:39+05:45",
+      "flash": false
+    },
+    {
+      "title": "शेख हसिनाको ‘स्वदेश फिर्ती’ : सबैको आँखा भारत-बंगलादेश सीमामा",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614594/sheikh-hasinas-return-to-home-all-eyes-on-india-bangladesh-border",
+      "published_at": "2026-12-28T06:29:30+05:45",
+      "flash": false
+    },
+    {
+      "title": "बाढीमा बुबाआमा बग्नुभयो, घर पुरियो : प्रहरीलाई कहाँबाट ल्याइदिने ‘सक्कल नागरिकता’ ?",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614579/parents-were-swept-away-in-the-flood-their-house-was-destroyed-where-will-the-police-get-full-citizenship",
+      "published_at": "2026-12-28T06:00:00+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -21,7 +43,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 0
+      "recent": 3
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +53,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 6,
+      "candidates": 7,
       "flash": 0,
       "recent": 0
     }

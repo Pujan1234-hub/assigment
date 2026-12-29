@@ -1,42 +1,63 @@
 {
-  "generated_at": "2026-12-29T03:26:59.295370+05:45",
-  "updated_at_npt": "29 Dec 03:26 NPT",
+  "generated_at": "2026-12-29T09:46:35.072082+05:45",
+  "updated_at_npt": "29 Dec 09:46 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "प्रहरी कर्मचारीका गुनासो अब डिजिटल प्रणालीमा",
+      "title": "मुस्ताङमा हिमपात, सडक अवरुद्ध",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614818/complaints-from-police-personnel-now-in-digital-system",
-      "published_at": "2026-12-28T22:50:27+05:45",
+      "url": "https://www.ratopati.com/story/614845/snowfall-in-mustang-roads-blocked",
+      "published_at": "2026-12-29T09:25:58+05:45",
+      "flash": true
+    },
+    {
+      "title": "प्रधानमन्त्री शाहले बोलाए मन्त्रिपरिषद् बैठक",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614839/prime-minister-shah-calls-cabinet-meeting",
+      "published_at": "2026-12-29T08:42:36+05:45",
       "flash": false
     },
     {
-      "title": "जर्मनीमा आवासीय भवन भत्किँदा दुई जनाको मृत्यु, केही बेपत्ता",
+      "title": "२. अदालतको वारेन्ट बिना मलाई गिरफ्तार गरियो : प्रा.डा. सिंह",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614817/two-dead-several-missing-after-residential-building-collapses-in-germany",
-      "published_at": "2026-12-28T22:33:08+05:45",
+      "url": "https://www.ratopati.com/story/614838/i-was-arrested-without-a-court-warrant-prof-dr-singh",
+      "published_at": "2026-12-29T08:29:57+05:45",
       "flash": false
     },
     {
-      "title": "हेटौँडाका होटल र ग्यारेजबाट सात जना बालश्रमिकको उद्धार",
+      "title": "तल्लो सेती जलविद्युत् आयोजनाको अन्वेषण सुरुङ निर्माण पुनः सुरु गरिँदै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614816/seven-child-laborers-rescued-from-hetauda-hotel-and-garage",
-      "published_at": "2026-12-28T22:25:20+05:45",
+      "url": "https://www.ratopati.com/story/614828/construction-of-the-lower-seti-hydropower-projects-exploration-tunnel-is-being-resumed",
+      "published_at": "2026-12-29T07:21:47+05:45",
       "flash": false
     },
     {
-      "title": "उपचारका क्रममा ३५ वर्षे पोथी गैँडाको मृत्यु",
+      "title": "सर्वोच्चमा अड्किए सत्ता र शक्तिका मुद्दा",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614813/35-year-old-female-rhino-dies-during-treatment",
-      "published_at": "2026-12-28T21:36:16+05:45",
+      "url": "https://www.ratopati.com/story/614786/issues-of-power-and-authority-stuck-in-the-supreme-court",
+      "published_at": "2026-12-29T07:00:42+05:45",
+      "flash": false
+    },
+    {
+      "title": "सुरक्षाकर्मीलाई भत्किएका संरचनामा खोज तथा उद्धारसम्बन्धी तालिम ३ घण्टा अगाडि",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614823/security-personnel-trained-in-search-and-rescue-in-collapsed-structures",
+      "published_at": "2026-12-29T06:38:17+05:45",
+      "flash": false
+    },
+    {
+      "title": "पश्चिमी न्यूनचापीय प्रणालीको प्रभाव : आज यी ६ प्रदेशमा वर्षा र हिमपातको सम्भावना",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/614821/impact-of-western-low-pressure-system-chance-of-rain-and-snowfall-in-these-6-provinces-today",
+      "published_at": "2026-12-29T06:23:19+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -49,8 +70,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 5
+      "flash": 2,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,
@@ -60,7 +81,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     }

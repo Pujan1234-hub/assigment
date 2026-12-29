@@ -1,84 +1,21 @@
 {
-  "generated_at": "2026-12-29T18:04:46.776196+05:45",
-  "updated_at_npt": "29 Dec 18:04 NPT",
+  "generated_at": "2026-12-30T01:58:22.588198+05:45",
+  "updated_at_npt": "30 Dec 01:58 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "राज्यशक्तिको दुरुपयोग रोक्न संसदीय छानबिन आवश्यक छ : प्रमेश हमाल",
+      "title": "डीडीसीमा साढे २४ करोड घोटाला, ५१ जनाविरुद्ध मुद्दा ५ घण्टा अगाडि",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615003/parliamentary-investigation-necessary-to-prevent-abuse-of-state-power-pramesh-hamal",
-      "published_at": "2026-12-29T17:16:15+05:45",
-      "flash": true
-    },
-    {
-      "title": "कर्णाली मन्त्रिपरिषद् बैठकका दुई निर्णय सार्वजनिक",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614998/two-decisions-of-karnali-council-of-ministers-meeting-made-public",
-      "published_at": "2026-12-29T17:03:02+05:45",
-      "flash": false
-    },
-    {
-      "title": "७. राष्ट्रपतिद्वारा नियमित अधिवेशन आह्वान",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614986/president-calls-regular-session",
-      "published_at": "2026-12-29T16:36:50+05:45",
-      "flash": false
-    },
-    {
-      "title": "पुनर्संरचना र प्रविधि सुधारको दबाबमा नेप्से, अर्थ मन्त्रालय भन्छ : पहिले आफै सुध्रिनू",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614972/nepse-under-pressure-for-restructuring-and-technological-improvements-ministry-of-finance-says-improve-yourself-first",
-      "published_at": "2026-12-29T16:06:59+05:45",
-      "flash": false
-    },
-    {
-      "title": "विपक्षीलाई सरकारको जवाफ : अध्यादेशहरू बन्द कोठामा तयार गरिएको होइन",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614971/governments-response-to-opposition-ordinances-were-not-prepared-in-a-closed-room",
-      "published_at": "2026-12-29T16:00:39+05:45",
-      "flash": false
-    },
-    {
-      "title": "३. अस्थायी बसोबास भएकै वडाबाट जन्म, मृत्यु र विवाह दर्ता गर्ने बाटो खुल्यो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614969/birth-death-and-marriage-registration-opened-in-the-ward-where-one-has-temporary-residence",
-      "published_at": "2026-12-29T15:51:34+05:45",
-      "flash": false
-    },
-    {
-      "title": "कांग्रेस रुकुम पश्चिममा विवाद, पार्टी कार्यालयमा तालाबन्दी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614964/congress-rukum-west-controversy-party-office-locked",
-      "published_at": "2026-12-29T15:37:27+05:45",
-      "flash": false
-    },
-    {
-      "title": "कर्णालीमा हिमपात र वर्षा : जनजीवन प्रभावित, किसानलाई राहत",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614960/snowfall-and-rain-in-karnali-normal-life-affected-relief-for-farmers",
-      "published_at": "2026-12-29T15:22:08+05:45",
-      "flash": false
-    },
-    {
-      "title": "काठमाडौं कांग्रेसको चुनावी सरगर्मी बढ्यो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614935/kathmandu-congress-election-campaign-momentum-increases",
-      "published_at": "2026-12-29T14:17:46+05:45",
-      "flash": false
-    },
-    {
-      "title": "अर्घाखाँचीका दुई सडक मर्मत ठेक्का तोड्ने चेतावनी, निर्माण व्यवसायीलाई १५ दिनभित्र जवाफ माग",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/614910/warning-of-termination-of-two-road-repair-contracts-in-arghakhanchi-construction-entrepreneurs-asked-to-respond-within-15-days",
-      "published_at": "2026-12-29T13:11:11+05:45",
+      "url": "https://www.ratopati.com/story/615047/ddc-scam-worth-rs-245-crore-cases-against-51-people",
+      "published_at": "2026-12-29T20:12:53+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -91,8 +28,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 12
+      "flash": 0,
+      "recent": 1
     },
     "Kathmandu Post": {
       "ok": true,
@@ -102,7 +39,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     }

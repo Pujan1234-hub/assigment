@@ -1,63 +1,14 @@
 {
-  "generated_at": "2026-12-30T21:54:03.602387+05:45",
-  "updated_at_npt": "30 Dec 21:54 NPT",
+  "generated_at": "2026-12-31T03:49:37.458954+05:45",
+  "updated_at_npt": "31 Dec 03:49 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "नेपाल–भारत सीमा सुरक्षा र निर्वाचन समन्वयबारे बैठक, सूचना आदानप्रदानमा जोड",
+      "title": "१० बजे १० समाचार : प्रधानमन्त्रीदेखि मन्त्रीको भूमिकामाथि प्रश्न, रोकियो नेप्से प्लस",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615290/nepal-india-meeting-on-border-security-and-election-coordination-emphasis-on-information-exchange",
-      "published_at": "2026-12-30T21:46:56+05:45",
-      "flash": true
-    },
-    {
-      "title": "पश्चिम एसियाको तनावको असर सिंगापुरसम्म, विद्युत् र ग्यासको महसुल बढाइयो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615283/west-asian-tensions-affect-singapore-electricity-and-gas-tariffs-increase",
-      "published_at": "2026-12-30T21:24:26+05:45",
-      "flash": true
-    },
-    {
-      "title": "‘राजनीतिक लाभका लागि हामीले संसद्को विशेष अधिवेशन बोलाएका होइनौँ’",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615214/we-did-not-call-a-special-session-of-parliament-for-political-gain",
-      "published_at": "2026-12-30T20:05:19+05:45",
-      "flash": false
-    },
-    {
-      "title": "एडिबी र नर्वे सरकारको सहयोगमा जनकपुरधाममा विद्युतीय तार भूमिगत गरिँदै",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615247/electrical-wires-are-being-laid-underground-in-janakpurdham-with-the-support-of-adb-and-the-norwegian-government",
-      "published_at": "2026-12-30T18:48:32+05:45",
-      "flash": false
-    },
-    {
-      "title": "कैलालीको सुखड प्रहरी हिरासतबाट थुनुवा फरार",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615246/detainee-escapes-from-kailalis-sukhod-police-custody",
-      "published_at": "2026-12-30T18:40:32+05:45",
-      "flash": false
-    },
-    {
-      "title": "धनगढी एफसीमा सुदूरपश्चिमको दबदबा : गोलपोस्टदेखि अग्रपङ्क्तिसम्म ६ स्थानीय खेलाडी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615228/far-west-dominates-dhangadhi-fc-6-local-players-from-goalpost-to-front-row",
-      "published_at": "2026-12-30T18:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "कांग्रेसले उठायो प्रधानमन्त्री, सभामुख र ३ मन्त्रीको भूमिकामाथि प्रश्न",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615224/congress-questions-the-role-of-the-prime-minister-speaker-and-3-ministers",
-      "published_at": "2026-12-30T17:16:03+05:45",
-      "flash": false
-    },
-    {
-      "title": "प्रहरीलाई छलेर भागेको कारबाट २६३ किलो गाँजा बरामद, १९ वर्षीय युवक समातिए",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615211/263-kg-of-marijuana-recovered-from-car-that-evaded-police-19-year-old-arrested",
-      "published_at": "2026-12-30T16:03:05+05:45",
+      "url": "https://www.ratopati.com/story/615258/10-news-at-10",
+      "published_at": "2026-12-30T22:00:00+05:45",
       "flash": false
     }
   ],
@@ -77,8 +28,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 2,
-      "recent": 8
+      "flash": 0,
+      "recent": 1
     },
     "Kathmandu Post": {
       "ok": true,

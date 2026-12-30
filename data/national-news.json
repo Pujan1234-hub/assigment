@@ -1,35 +1,84 @@
 {
-  "generated_at": "2026-12-30T07:07:08.464457+05:45",
-  "updated_at_npt": "30 Dec 07:07 NPT",
+  "generated_at": "2026-12-30T13:56:09.276120+05:45",
+  "updated_at_npt": "30 Dec 13:56 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "तमु ल्होसार मौलिक संस्कृति र पहिचानसँग जोडिएको पर्व होः राष्ट्रपति पौडेल",
+      "title": "भोटेकोशी बाढीले भत्काएका दुई पुल निर्माणका लागि ठेक्का आह्वान",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615071/tamu-lhosar-is-a-festival-linked-to-original-culture-and-identity-president-poudel",
-      "published_at": "2026-12-30T06:37:47+05:45",
+      "url": "https://www.ratopati.com/story/615152/tenders-invited-for-construction-of-two-bridges-destroyed-by-bhotekoshi-floods",
+      "published_at": "2026-12-30T13:18:54+05:45",
       "flash": true
     },
     {
-      "title": "मुलुकको सुन्दरता विविधको सहअस्तित्वमा निहित छः उपराष्ट्रपति",
+      "title": "भोटेकोशी बाढीको तथ्याङ्कमा एकरूपता नहुँदा पुनर्निर्माण अन्योलमा : प्रमुख सचिव भट्टराई",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615070/the-beauty-of-the-country-lies-in-the-coexistence-of-diversity-vice-president",
-      "published_at": "2026-12-30T06:35:02+05:45",
+      "url": "https://www.ratopati.com/story/615149/reconstruction-in-confusion-due-to-lack-of-uniformity-in-bhotekoshi-flood-data-chief-secretary-bhattarai",
+      "published_at": "2026-12-30T12:57:47+05:45",
       "flash": true
     },
     {
-      "title": "पश्चिमी न्यूनचापीय प्रणालीको प्रभाव कायमै, आज यी पाँच प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
+      "title": "साना जलविद्युत् आयोजना सरकारको प्राथमिकतामा, जलाशययुक्त र अर्धजलाशययुक्त परियोजना अझै अलमलमै",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615069/the-influence-of-the-western-low-pressure-system-continues-with-light-rain-and-snowfall-likely-in-these-five-provinces-today",
-      "published_at": "2026-12-30T06:25:03+05:45",
-      "flash": true
+      "url": "https://www.ratopati.com/story/615137/small-hydropower-projects-a-priority-for-the-government-reservoir-based-and-semi-reservoir-based-projects-still-in-limbo",
+      "published_at": "2026-12-30T12:13:47+05:45",
+      "flash": false
+    },
+    {
+      "title": "भोटेकोशी बाढी पीडितलाई राहत लिन आग्रह",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615135/bhotekoshi-flood-victims-urged-to-seek-relief",
+      "published_at": "2026-12-30T12:11:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "ठुला जलविद्युत् आयोजनाको पीपीए, लाइसेन्स र कनेक्सन एग्रिमेन्ट रोकेर ऊर्जा समृद्धि आउँदैन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615131/energy-prosperity-will-not-come-by-stopping-ppas-licenses-and-connection-agreements-for-large-hydropower-projects",
+      "published_at": "2026-12-30T11:57:59+05:45",
+      "flash": false
+    },
+    {
+      "title": "हिमपातले मध्यपहाडी लोकमार्ग अवरुद्ध, यात्रु अलपत्र",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615114/snowfall-blocks-mid-hill-highway-leaving-passengers-stranded",
+      "published_at": "2026-12-30T10:51:29+05:45",
+      "flash": false
+    },
+    {
+      "title": "मोटरसाइकल दुर्घटनामा परेका युवकको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615108/youth-dies-in-motorcycle-accident",
+      "published_at": "2026-12-30T10:42:54+05:45",
+      "flash": false
+    },
+    {
+      "title": "सुर्खेतमा भाइको चक्कु प्रहारबाट दाइको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615100/brother-dies-after-being-stabbed-by-brother-in-surkhet",
+      "published_at": "2026-12-30T10:14:21+05:45",
+      "flash": false
+    },
+    {
+      "title": "अर्घाखाँचीको प्रमुख पर्यटकीय गन्तव्य बन्दै रक गार्डेन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615092/rock-garden-becoming-a-major-tourist-destination-in-arghakhanchi",
+      "published_at": "2026-12-30T09:19:25+05:45",
+      "flash": false
+    },
+    {
+      "title": "जुम्लामा हिमपात, किसानलाई राहत",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615080/snowfall-in-jumla-relief-for-farmers",
+      "published_at": "2026-12-30T07:58:24+05:45",
+      "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 9,
       "flash": 0,
       "recent": 0
     },
@@ -42,8 +91,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 4,
-      "recent": 4
+      "flash": 2,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,
@@ -53,7 +102,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     }

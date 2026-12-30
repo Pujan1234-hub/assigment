@@ -1,21 +1,35 @@
 {
-  "generated_at": "2026-12-30T01:58:22.588198+05:45",
-  "updated_at_npt": "30 Dec 01:58 NPT",
+  "generated_at": "2026-12-30T07:07:08.464457+05:45",
+  "updated_at_npt": "30 Dec 07:07 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "डीडीसीमा साढे २४ करोड घोटाला, ५१ जनाविरुद्ध मुद्दा ५ घण्टा अगाडि",
+      "title": "तमु ल्होसार मौलिक संस्कृति र पहिचानसँग जोडिएको पर्व होः राष्ट्रपति पौडेल",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615047/ddc-scam-worth-rs-245-crore-cases-against-51-people",
-      "published_at": "2026-12-29T20:12:53+05:45",
-      "flash": false
+      "url": "https://www.ratopati.com/story/615071/tamu-lhosar-is-a-festival-linked-to-original-culture-and-identity-president-poudel",
+      "published_at": "2026-12-30T06:37:47+05:45",
+      "flash": true
+    },
+    {
+      "title": "मुलुकको सुन्दरता विविधको सहअस्तित्वमा निहित छः उपराष्ट्रपति",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615070/the-beauty-of-the-country-lies-in-the-coexistence-of-diversity-vice-president",
+      "published_at": "2026-12-30T06:35:02+05:45",
+      "flash": true
+    },
+    {
+      "title": "पश्चिमी न्यूनचापीय प्रणालीको प्रभाव कायमै, आज यी पाँच प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615069/the-influence-of-the-western-low-pressure-system-continues-with-light-rain-and-snowfall-likely-in-these-five-provinces-today",
+      "published_at": "2026-12-30T06:25:03+05:45",
+      "flash": true
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 15,
+      "candidates": 14,
       "flash": 0,
       "recent": 0
     },
@@ -28,8 +42,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 1
+      "flash": 4,
+      "recent": 4
     },
     "Kathmandu Post": {
       "ok": true,

@@ -1,21 +1,13 @@
 {
-  "generated_at": "2026-12-31T03:49:37.458954+05:45",
-  "updated_at_npt": "31 Dec 03:49 NPT",
+  "generated_at": "2026-12-31T08:19:26.600253+05:45",
+  "updated_at_npt": "31 Dec 08:19 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "१० बजे १० समाचार : प्रधानमन्त्रीदेखि मन्त्रीको भूमिकामाथि प्रश्न, रोकियो नेप्से प्लस",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615258/10-news-at-10",
-      "published_at": "2026-12-30T22:00:00+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 12,
+      "candidates": 10,
       "flash": 0,
       "recent": 0
     },
@@ -29,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 1
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,
@@ -39,7 +31,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

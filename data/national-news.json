@@ -1,77 +1,21 @@
 {
-  "generated_at": "2026-12-31T23:20:11.899235+05:45",
-  "updated_at_npt": "31 Dec 23:20 NPT",
+  "generated_at": "2027-01-01T04:35:42.755702+05:45",
+  "updated_at_npt": "01 Jan 04:35 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "अर्थ मन्त्रालयका सबै कागजात अब हुलाकमार्फत देशभर पुर्‍याइने",
+      "title": "१२ बजे १२ समाचार : धरौटी बुझाएर रिहा भए माधव नेपाल, कर्णालीमा संसदीय समिति ‘पेन्डुलम’",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615521/all-documents-of-the-ministry-of-finance-will-now-be-delivered-nationwide-via-post",
-      "published_at": "2026-12-31T21:57:41+05:45",
-      "flash": false
-    },
-    {
-      "title": "रियल मड्रिडका गोलरक्षक थिबाउट कुर्तुवा घाइते, तीन साता मैदानबाहिर रहने",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615518/real-madrid-goalkeeper-thibaut-courtois-injured-out-for-three-weeks",
-      "published_at": "2026-12-31T21:33:10+05:45",
-      "flash": false
-    },
-    {
-      "title": "पूर्वप्रधानमन्त्री माधवकुमार नेपालसँग के आधारमा मागियाे एक करोड धरौटी ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615508/on-what-basis-was-a-bail-of-rs-10-million-demanded-from-former-prime-minister-madhav-kumar-nepal",
-      "published_at": "2026-12-31T20:30:13+05:45",
-      "flash": false
-    },
-    {
-      "title": "ग्रामथानका ९ कर्मचारीको नियुक्ति कार्यान्वयन नगर्न उच्च अदालतको अन्तरिम आदेश",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615506/high-court-issues-interim-order-not-to-implement-appointment-of-9-grama-than-employees",
-      "published_at": "2026-12-31T20:22:12+05:45",
-      "flash": false
-    },
-    {
-      "title": "करिब ३९ अर्ब वैदेशिक लगानी प्रतिबद्धता, तर बाढीपछि सुस्तायो गति",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615457/nearly-39-billion-foreign-investment-commitments-but-pace-slowed-after-floods",
-      "published_at": "2026-12-31T20:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "‘मन्त्रालयका सचिवले फोन ब्लक गरे, ठेकदारले रेस्पोन्स गरेनन्, तर पत्र लेखेपछि काम सुरु भयो’",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615499/the-ministry-secretary-blocked-the-phone-the-contractor-did-not-respond-but-after-writing-a-letter-the-work-started",
-      "published_at": "2026-12-31T19:30:10+05:45",
-      "flash": false
-    },
-    {
-      "title": "प्रहरी हुँ भन्दै धम्क्याउने बाउन्सर पक्राउ",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615497/bouncer-arrested-for-threatening-by-claiming-to-be-a-police-officer",
-      "published_at": "2026-12-31T19:26:48+05:45",
-      "flash": false
-    },
-    {
-      "title": "३. सरकारी सवारी रोक्ने र कर्मचारीलाई दुर्व्यवहार गर्नेलाई कारबाही गर्ने प्रशासनको चेतावनी",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615492/administration-warns-of-action-against-those-who-stop-authorized-government-vehicles-and-misbehave-with-employees",
-      "published_at": "2026-12-31T19:07:16+05:45",
-      "flash": false
-    },
-    {
-      "title": "तनहुँ जलविद्युत् आयोजनाबाट प्रभावित सांस्कृतिक सम्पदा स्थानान्तरणबारे छलफल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615485/discussion-on-the-relocation-of-cultural-heritage-affected-by-the-tanahun-hydropower-project",
-      "published_at": "2026-12-31T18:34:33+05:45",
+      "url": "https://www.ratopati.com/story/615527/12-oclock-12-news-madhav-kumar-nepal-released-on-bail",
+      "published_at": "2026-12-31T23:59:00+05:45",
       "flash": false
     }
   ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 13,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     },
@@ -85,7 +29,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 9
+      "recent": 1
     },
     "Kathmandu Post": {
       "ok": true,

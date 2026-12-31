@@ -1,13 +1,84 @@
 {
-  "generated_at": "2026-12-31T08:19:26.600253+05:45",
-  "updated_at_npt": "31 Dec 08:19 NPT",
+  "generated_at": "2026-12-31T15:35:05.498273+05:45",
+  "updated_at_npt": "31 Dec 15:35 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "महिला उद्यमीलाई डिजिटल उद्यमशीलतामा जोड्दै महिला मन्त्रालय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615433/ministry-of-women-connecting-women-entrepreneurs-to-digital-entrepreneurship",
+      "published_at": "2026-12-31T15:34:35+05:45",
+      "flash": true
+    },
+    {
+      "title": "कश्मीरमा भीषण हिमपहिरो : २८ जनाको मृत्यु, ६० भन्दा बढी बेपत्ता",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615429/massive-avalanche-in-kashmir-28-dead-over-60-missing",
+      "published_at": "2026-12-31T15:17:44+05:45",
+      "flash": true
+    },
+    {
+      "title": "विपद् जोखिम न्यूनीकरण परिषद् बैठक : १७ निर्णय के- के हुन् ?",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615428/disaster-risk-reduction-council-meeting-what-are-the-17-decisions",
+      "published_at": "2026-12-31T15:15:35+05:45",
+      "flash": true
+    },
+    {
+      "title": "सेनाको साथ रहेसम्म मात्रै बालेन शक्तिमा रहन्छन् : दुर्गा प्रसाईं",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615427/balen-will-remain-in-power-only-as-long-as-the-army-is-with-him-durga-prasai",
+      "published_at": "2026-12-31T15:14:29+05:45",
+      "flash": true
+    },
+    {
+      "title": "वित्तीय शोषणविरुद्ध संघर्ष गर्ने किसान–मजदुर संगठनको निर्णय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615419/farmer-laborer-organizations-decision-to-fight-against-financial-exploitation",
+      "published_at": "2026-12-31T14:54:30+05:45",
+      "flash": true
+    },
+    {
+      "title": "अब ड्रोन र एआईबाट राजमार्गका पुलको निगरानी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615410/highway-bridges-now-monitored-with-drones-and-ai",
+      "published_at": "2026-12-31T14:38:41+05:45",
+      "flash": true
+    },
+    {
+      "title": "सुनकोसी–मरिण डाइभर्सनको ठेक्का एक महिनाभित्र पुनः सुरु गर्न संसदीय समितिको निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615393/parliamentary-committee-directs-to-resume-sunkoshi-marin-diversion-contract-within-a-month",
+      "published_at": "2026-12-31T14:00:34+05:45",
+      "flash": false
+    },
+    {
+      "title": "प्रधानमन्त्री दैवी प्रकोप सहायता कोषको नाम परिवर्तन गर्न निर्णय",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615391/decision-to-change-the-name-of-the-prime-ministers-disaster-relief-fund",
+      "published_at": "2026-12-31T13:55:58+05:45",
+      "flash": false
+    },
+    {
+      "title": "नागढुंगा-पिप्लामोड सडकखण्ड ४ दिन दैनिक ५ घण्टा बन्द हुने",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615389/nagdhunga-piplamod-road-section-to-be-closed-for-5-hours-daily-for-4-days",
+      "published_at": "2026-12-31T13:35:33+05:45",
+      "flash": false
+    },
+    {
+      "title": "हेटौँडा–९ र १४ जोड्ने पुलको शिलान्यास, समयमै काम सम्पन्न गर्न मेयर लामाको आग्रह",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615359/foundation-stone-laid-for-bridge-connecting-hetauda-9-and-14-mayor-lama-urges-timely-completion-of-work",
+      "published_at": "2026-12-31T11:10:28+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 15,
       "flash": 0,
       "recent": 0
     },
@@ -20,8 +91,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 0
+      "flash": 6,
+      "recent": 10
     },
     "Kathmandu Post": {
       "ok": true,
@@ -30,8 +101,8 @@
       "recent": 0
     },
     "The Rising Nepal": {
-      "ok": true,
-      "candidates": 11,
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='risingnepaldaily.com', port=443): Read timed out. (read timeout=12)",
       "flash": 0,
       "recent": 0
     }

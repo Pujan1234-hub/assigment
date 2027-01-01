@@ -1,49 +1,70 @@
 {
-  "generated_at": "2027-01-01T09:08:40.253643+05:45",
-  "updated_at_npt": "01 Jan 09:08 NPT",
+  "generated_at": "2027-01-01T17:23:13.156284+05:45",
+  "updated_at_npt": "01 Jan 17:23 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
   "items": [
     {
-      "title": "साइबर सुरक्षा र व्यक्तिगत गोपनीयताको चुनौती",
+      "title": "सुशील भट्टलाई १० लाख रुपैयाँ धरौटी माग्ने अदालतको आदेश",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615549/the-challenge-of-cybersecurity-and-personal-privacy",
-      "published_at": "2027-01-01T08:19:21+05:45",
+      "url": "https://www.ratopati.com/story/615689/court-orders-bail-of-rs-1-million-for-sushil-bhatta",
+      "published_at": "2027-01-01T17:00:41+05:45",
       "flash": true
     },
     {
-      "title": "नागढुङ्गा–पिप्लामोड सडक खण्ड आजदेखि दिउँसो पूर्ण रूपमा बन्द हुने १ घण्टा अगाडि",
+      "title": "भदौ २३–२४ को सुरक्षा प्रतिवेदन कार्यान्वयनबारे जानकारी दिन प्रधानमन्त्री कार्यालयको अस्वीकार",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615546/nagdhunga-piplamod-road-section-to-be-completely-closed-from-today-at-noon",
-      "published_at": "2027-01-01T07:51:46+05:45",
+      "url": "https://www.ratopati.com/story/615687/prime-ministers-office-refuses-to-provide-information-on-implementation-of-bhadra-23-24-security-report",
+      "published_at": "2027-01-01T16:51:10+05:45",
+      "flash": true
+    },
+    {
+      "title": "मन्त्रालयका काम द्रुतगतिमा अगाडि बढाउन मुख्यमन्त्री कार्कीको निर्देशन",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615680/chief-minister-karki-directs-to-expedite-the-work-of-the-ministry",
+      "published_at": "2027-01-01T16:20:47+05:45",
       "flash": false
     },
     {
-      "title": "मधेसको ‘लाइफलाइन’ हुलाकी राजमार्ग निर्माण वर्षौंदेखि अधुरै",
+      "title": "निजी स्वास्थ्य संस्थालाई दर्ता तथा नवीकरण गर्न निर्देशन",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615542/construction-of-the-postal-highway-the-lifeline-of-madhes-has-been-incomplete-for-years",
-      "published_at": "2027-01-01T06:56:38+05:45",
+      "url": "https://www.ratopati.com/story/615665/instructions-for-registration-and-renewal-of-private-health-institutions",
+      "published_at": "2027-01-01T15:45:34+05:45",
       "flash": false
     },
     {
-      "title": "परराष्ट्रमन्त्री खनालमार्फत सिरियाली राष्ट्रपतिले पठाए इजरायललाई सुरक्षा वार्ताको सन्देश",
+      "title": "ग्रे लिस्टबाट उम्किने कसरतमा सरकार, नियमनकारी निकायलाई एक साताको समयसीमा",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615540/syrian-president-sends-message-of-security-talks-to-israel-through-foreign-minister-khanal",
-      "published_at": "2027-01-01T06:48:13+05:45",
+      "url": "https://www.ratopati.com/story/615654/government-gives-regulatory-bodies-one-week-deadline-to-escape-grey-list",
+      "published_at": "2027-01-01T15:27:33+05:45",
       "flash": false
     },
     {
-      "title": "ढोरवाराही मन्दिरको सुरक्षामा आधुनिक प्रविधि २ घण्टा अगाडि",
+      "title": "सुन्धारा होटलमा हत्या प्रकरण : यस्तो छ प्रहरीको अनुसन्धान निष्कर्ष",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615534/modern-technology-in-the-security-of-dhorbarahi-temple",
-      "published_at": "2027-01-01T06:34:51+05:45",
+      "url": "https://www.ratopati.com/story/615650/sundhara-hotel-case-this-is-the-conclusion-of-the-police-investigation",
+      "published_at": "2027-01-01T15:21:02+05:45",
       "flash": false
     },
     {
-      "title": "पश्चिमी वायुको प्रभाव : आज यी दुई प्रदेशमा हल्का वर्षा र हिमपातको सम्भावना",
+      "title": "धीरेन्द्र बम विरूद्ध जबरजस्ती करणी र हत्यामा अभियोग दायर गर्न प्रहरीको राय",
       "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615531/impact-of-westerly-winds-light-rain-and-snowfall-likely-in-these-two-provinces-today",
-      "published_at": "2027-01-01T06:23:52+05:45",
+      "url": "https://www.ratopati.com/story/615649/polices-opinion-on-filing-charges-of-rape-and-murder-against-dhirendra-bam",
+      "published_at": "2027-01-01T15:14:50+05:45",
+      "flash": false
+    },
+    {
+      "title": "जेनजी आन्दोलनका नाममा भएको हिंसा नेपाल विरुद्धको षड्यन्त्र हो : केपी ओली",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615637/violence-in-the-name-of-genji-movement-is-a-conspiracy-against-nepal-kp-oli",
+      "published_at": "2027-01-01T14:27:02+05:45",
+      "flash": false
+    },
+    {
+      "title": "उद्धार गरिएका सर्पलाई व्यवस्थापनमा समस्या",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615597/problems-in-managing-rescued-snakes",
+      "published_at": "2027-01-01T12:16:18+05:45",
       "flash": false
     }
   ],
@@ -63,8 +84,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 1,
-      "recent": 6
+      "flash": 2,
+      "recent": 9
     },
     "Kathmandu Post": {
       "ok": true,
@@ -74,7 +95,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 10,
+      "candidates": 11,
       "flash": 0,
       "recent": 0
     }

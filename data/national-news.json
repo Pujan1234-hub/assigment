@@ -1,56 +1,13 @@
 {
-  "generated_at": "2027-01-02T00:47:21.876805+05:45",
-  "updated_at_npt": "02 Jan 00:47 NPT",
+  "generated_at": "2027-01-02T06:22:19.698683+05:45",
+  "updated_at_npt": "02 Jan 06:22 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [
-    {
-      "title": "१० बजे १० समाचार : पूर्वमन्त्री र पूर्वमुख्यसचिव थुनामा, सुन्धारा घटनामा यस्तो छ प्रहरीको अनुसन्धान निष्कर्ष",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615745/10-news-at-10",
-      "published_at": "2027-01-01T22:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "बङ्गलादेशका प्रधानमन्त्रीले बालेनलाई अंग्रेजी नयाँ वर्षकाे शुभकामना दिँदै भने– मिलेर काम गराैँ",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615746/bangladesh-prime-minister-wishes-balen-a-happy-english-new-year-and-says-lets-work-together",
-      "published_at": "2027-01-01T21:54:52+05:45",
-      "flash": false
-    },
-    {
-      "title": "सूचना तथा सञ्चार मन्त्रालयमा अदालतका फैसला कार्यान्वयनबारे छलफल",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615744/discussion-on-implementation-of-court-decisions-at-the-ministry-of-information-and-communications",
-      "published_at": "2027-01-01T21:47:13+05:45",
-      "flash": false
-    },
-    {
-      "title": "अंग्रेजी नयाँ वर्ष २०२७ को स्वागतमा बन्दीपुरमा पर्यटकको घुइँचो",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615742/tourists-flock-to-bandipur-to-welcome-the-english-new-year-2027",
-      "published_at": "2027-01-01T21:41:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "पूर्वप्रधानमन्त्री माधवकुमार नेपालको दुई वटा भ्रष्टाचार मुद्दामा के भइरहेको छ ?",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615697/what-is-happening-in-the-two-corruption-cases-involving-former-prime-minister-madhav-kumar-nepal",
-      "published_at": "2027-01-01T21:00:00+05:45",
-      "flash": false
-    },
-    {
-      "title": "रसुवाका भोटेकोशी बाढी प्रभावितलाई २८ करोड भन्दा बढी राहत वितरण",
-      "source": "Ratopati",
-      "url": "https://www.ratopati.com/story/615734/more-than-280-million-rupees-in-relief-distributed-to-flood-victims-in-bhotekoshi-rasuwa",
-      "published_at": "2027-01-01T20:48:03+05:45",
-      "flash": false
-    }
-  ],
+  "items": [],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 9,
+      "candidates": 8,
       "flash": 0,
       "recent": 0
     },
@@ -64,7 +21,7 @@
       "ok": true,
       "candidates": 16,
       "flash": 0,
-      "recent": 7
+      "recent": 0
     },
     "Kathmandu Post": {
       "ok": true,

@@ -1,13 +1,70 @@
 {
-  "generated_at": "2027-01-02T06:22:19.698683+05:45",
-  "updated_at_npt": "02 Jan 06:22 NPT",
+  "generated_at": "2027-01-02T12:53:21.247920+05:45",
+  "updated_at_npt": "02 Jan 12:53 NPT",
   "flash_window_minutes": 60,
   "recent_window_minutes": 360,
-  "items": [],
+  "items": [
+    {
+      "title": "अमेरिकी–इजरायली आक्रमणको इरानी राष्ट्रपतिद्वारा निन्दा, ‘कडा जवाफ दिने’ चेतावनी",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615817/iranian-president-condemns-us-israeli-attacks-warns-of-strong-response",
+      "published_at": "2027-01-02T12:37:56+05:45",
+      "flash": true
+    },
+    {
+      "title": "अमेरिका- इजरायल आक्रमण : दक्षिणी इरानमा १३ जनाको मृत्यु",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615816/us-and-israeli-attacks-13-killed-in-southern-iran",
+      "published_at": "2027-01-02T12:32:28+05:45",
+      "flash": true
+    },
+    {
+      "title": "एक बेपत्ताका पिताका सम्झनाहरू– ४",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615812/memories-of-a-father-of-a-disappeared-person-4",
+      "published_at": "2027-01-02T12:30:00+05:45",
+      "flash": true
+    },
+    {
+      "title": "अबुधाबीमा हवाई प्रतिरक्षा प्रणालीको अवशेष खस्दा नेपाली नागरिक घाइते",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615811/nepali-citizen-injured-after-air-defense-system-debris-falls-in-abu-dhabi",
+      "published_at": "2027-01-02T12:19:33+05:45",
+      "flash": true
+    },
+    {
+      "title": "‘प्रहरी हुँ’ भन्दै धम्की दिएर रकम असुल्न खोज्ने युवक पक्राउ",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615791/man-arrested-for-trying-to-extort-money-by-threatening-to-say-im-a-police-officer",
+      "published_at": "2027-01-02T10:45:53+05:45",
+      "flash": false
+    },
+    {
+      "title": "रियान्स ढकाल मृत्यु प्रकरण : ‘पहिले नै खोजिएको अनकन्टार जंगलमा पछि शव फालिएको’ आशंका",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615774/ryans-dhakal-death-case-suspicion-that-the-body-was-later-dumped-in-an-unknown-forest-which-had-already-been-searched-for",
+      "published_at": "2027-01-02T10:30:00+05:45",
+      "flash": false
+    },
+    {
+      "title": "१२ वर्षदेखि निर्माणाधीन बुटार-चुमखोला पुल : ठेक्का तोडेपछि काम धमाधम (तस्बिरहरू)",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615776/butar-chumkhola-bridge-under-construction-for-12-years-work-in-full-swing-after-contract-termination-photos",
+      "published_at": "2027-01-02T09:36:26+05:45",
+      "flash": false
+    },
+    {
+      "title": "सडक विस्तारको कामले धनगढीमा आज सात घण्टा विद्युत् कटौती",
+      "source": "Ratopati",
+      "url": "https://www.ratopati.com/story/615770/seven-hour-power-outage-in-dhangadhi-today-due-to-road-expansion-work",
+      "published_at": "2027-01-02T08:44:31+05:45",
+      "flash": false
+    }
+  ],
   "sources": {
     "OnlineKhabar": {
       "ok": true,
-      "candidates": 8,
+      "candidates": 16,
       "flash": 0,
       "recent": 0
     },
@@ -20,8 +77,8 @@
     "Ratopati": {
       "ok": true,
       "candidates": 16,
-      "flash": 0,
-      "recent": 0
+      "flash": 4,
+      "recent": 8
     },
     "Kathmandu Post": {
       "ok": true,
@@ -31,7 +88,7 @@
     },
     "The Rising Nepal": {
       "ok": true,
-      "candidates": 14,
+      "candidates": 12,
       "flash": 0,
       "recent": 0
     }
